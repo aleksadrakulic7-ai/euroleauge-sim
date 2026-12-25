@@ -757,7 +757,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
 
   /* ---------- live match ---------- */
   var L = null, lvTimer = null, LIVE_OV = null;
-  var HB = 3.2, KADV = 0.0035;
+  var HB = 3.2, KADV = 0.0042;
   var BIGS = {}, GUARDS = {};
   ['walter tavares', 'nikola milutinov', 'mathias lessort', 'josh nebo', 'jaime pradilla', 'usman garuba', 'olek balcerowski', 'yoan makoundou', 'donta hall', 'tyrique jones', 'moustapha fall', 'damian jones', 'olivier sarr', 'johannes thiemann', 'jonas valanciunas', 'daniel theis', 'alex len', 'ante zizic', 'kevarrius hayes', 'aliou diarra', 'moses wright', 'bruno fernando', 'daniel oturu', 'mfiondu kabengele', 'kenneth faried', 'johannes voigtmann', 'austin wiley', 'mam jaiteh', 'chris silva', 'armando bacot'].forEach(function (n) { BIGS[n] = 1; });
   ['theo maledon', 'andres feliz', 'facundo campazzo', 'sergio llull', 'kevin punter', 'justin robinson', 'juan nunez', 'dario brizuela', 'jean montero', 'tyler dorsey', 'cory joseph', 'kostas sloukas', 'sylvain francisco', 'kendrick nunn', 'jerian grant', 'shane larkin', 'wade baldwin iv', 'mike james', 'matthew strazel', 'patty mills', 'yam madar', 'vasilije micic', 'tj shorts', 'nadir hifi', 'markus howard', 'carlik jones', 'luca vildoza', 'marcus carr', 'rokas jokubaitis', 'lorenzo brown', 'jared butler', 'maodo lo', 'tremont waters', 'scottie wilbekin', 'devon dotson', 'frank ntilikina'].forEach(function (n) { GUARDS[n] = 1; });
@@ -788,7 +788,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   function lvNew(fx) {
     var fill = clamp(0.82 + (T[fx.h].r - 72) * 0.006 + gauss() * 0.04, 0.6, 1);
-    return { fx: fx, sd: [lvMk(fx.h, fx.h === S.me), lvMk(fx.a, fx.a === S.me)], q: 1, clock: 600, t: 0, pos: 0, tip: Math.random() < 0.5 ? 0 : 1, phase: 'pre', run: false, speed: 0,
+    return { fx: fx, sd: [lvMk(fx.h, fx.h === S.me), lvMk(fx.a, fx.a === S.me)], q: 1, clock: QL, t: 0, pos: 0, tip: Math.random() < 0.5 ? 0 : 1, phase: 'pre', run: false, speed: 0,
       feed: [], fill: fill, hb: fx.neutral ? 0 : HB * (0.7 + 0.6 * fill) / 1.2, cont: 0, auto: true, confirm: false, res: null, sumShown: false, sel: -1, plSig: '', ev: null, evN: 0, drawn: -1, arena: lvArena(fx, fill) };
   }
   function lvClock(c) { c = Math.max(0, Math.ceil(c)); var m = Math.floor(c / 60), s = c % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
@@ -798,8 +798,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     L.sd.forEach(function (s) {
       var f = [0.92, 1, 1.1][s.tac[0]] * [1, 1, 1.1][s.tac[2]] * (s.user ? [0.8, 1, 1.2][S.int] : 1);
       s.ro.forEach(function (x) {
-        if (x.on) { x.st.sec += dur; x.en = Math.max(0, x.en - 2.1 * f * dur / 60); }
-        else if (!x.out) x.en = Math.min(100, x.en + 1.5 * dur / 60);
+        if (x.on) { x.st.sec += dur; x.en = Math.max(0, x.en - 2.1 * f * dur / 60 / QF); }
+        else if (!x.out) x.en = Math.min(100, x.en + 1.5 * dur / 60 / QF);
       });
     });
   }
@@ -817,7 +817,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (s.user || true) say(x.ab + ' fouls out (' + x.st.pf + ' fouls).', 'ev');
   }
   function lvFT(o, d, sh, n) {
-    var made = 0, p = clamp(0.66 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), lastMade = false;
+    var made = 0, p = clamp(0.61 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), lastMade = false;
     for (var i = 0; i < n; i++) { sh.st.fta++; lastMade = Math.random() < p; if (lastMade) { sh.st.ftm++; sh.st.pts++; made++; lvScoreAdd(o, d, 1); } }
     say(sh.ab + ' makes ' + made + ' of ' + n + ' free throws.');
     if (lastMade) L.pos = 1 - L.pos; else lvReb(o, d, 0.14);
@@ -840,7 +840,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (dur > L.clock) dur = L.clock;
     L.clock -= dur; L.t += dur; lvTime(dur);
     if (o.calm > 0) o.calm--; if (d.calm > 0) d.calm--;
-    if (cont !== 2 && Math.random() < clamp(0.165 - adv * 0.0009 + [-0.015, 0, 0.015][ot[0]] + [-0.02, 0, 0.035][dt] - calmO * 0.02 + calmD * 0.01, 0.05, 0.24)) {
+    if (cont !== 2 && Math.random() < clamp(0.19 - adv * 0.0009 + [-0.015, 0, 0.015][ot[0]] + [-0.02, 0, 0.035][dt] - calmO * 0.02 + calmD * 0.01, 0.05, 0.24)) {
       var th = pick(ou, wUse); th.st.to++; L.ev.sh = th; L.ev.k = 'to';
       var sl = Math.random() < 0.5 ? pick(du, wUse) : null; if (sl) { sl.st.stl++; L.fast = true; L.ev.stl = sl; }
       say(th.ab + ' turns it over' + (sl ? ', stolen by ' + sl.ab : '') + '.');
@@ -853,9 +853,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       return;
     }
     var sh = pick(ou, wUse), three = cont !== 2 && Math.random() < clamp(0.30 * sh.tr.three * [0.7, 1, 1.35][ot[1]], 0.03, 0.65);
-    var p = (three ? 0.335 : 0.495) + adv * KADV + (lr(sh) - lvUnit(o)) * (three ? 0.0014 : 0.0018) + (cont === 2 ? 0.09 : 0) + (fastB ? 0.03 : 0) + calmO * 0.02 - calmD * 0.02 +
+    var p = (three ? 0.29 : 0.43) + adv * KADV + (lr(sh) - lvUnit(o)) * (three ? 0.0014 : 0.0018) + (cont === 2 ? 0.09 : 0) + (fastB ? 0.03 : 0) + calmO * 0.02 - calmD * 0.02 +
       (!three && ot[1] === 0 ? 0.008 : 0) + (three && ot[1] === 2 ? 0.012 : 0) + [0.012, 0, -0.006][dt];
-    p = clamp(p, 0.2, three ? 0.5 : 0.78);
+    p = clamp(p, 0.14, three ? 0.46 : 0.72);
     L.ev.sh = sh; L.ev.three = three; L.ev.k = 'shot'; L.ev.play = lvPlayName(L.ev, sh, three, cont);
     var made = Math.random() < p, foul = Math.random() < (three ? 0.04 : 0.2 + [-0.03, 0, 0.06][dt] + (ot[1] === 0 ? 0.03 : 0)), pts = three ? 3 : 2;
     if (foul) {
@@ -879,8 +879,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   function lvVal(x, closing, blow) {
     if (x.out) return -999;
-    var v = lr(x) - Math.max(0, 90 - x.en) * 0.35, f = x.st.pf, q = L.q, plan = x.k < 10 ? MINS[x.k] : 2;
-    if (!closing) { v += plan * 0.22; var mn = x.st.sec / 60, tg = plan + 1; if (mn > tg) v -= (mn - tg) * 0.7; if (blow && x.k < 5) v -= 8; }
+    var v = lr(x) - Math.max(0, 90 - x.en) * 0.35, f = x.st.pf, q = L.q, plan = (x.k < 10 ? MINS[x.k] : 2) * QF;
+    if (!closing) { v += plan * 0.22; var mn = x.st.sec / 60, tg = plan + 0.5; if (mn > tg) v -= (mn - tg) * 0.7; if (blow && x.k < 5) v -= 8; }
     var pen = f >= 5 ? 40 : f === 4 ? (q < 4 ? 18 : 9) : f === 3 ? (q <= 2 ? 9 : q === 3 ? 3 : 0) : (f === 2 && q === 1) ? 6 : 0;
     return v - (closing ? pen / 2 : pen);
   }
@@ -889,9 +889,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (s.user) say(inn.ab + ' checks in for ' + out.ab + '.', 'mut');
   }
   function lvSubs(s) {
-    var diff = Math.abs(L.sd[0].score - L.sd[1].score), closing = L.q >= 4 && L.clock < 300 && diff <= 10, blow = L.q === 4 && L.clock < 360 && diff >= 18;
+    var diff = Math.abs(L.sd[0].score - L.sd[1].score), closing = L.q >= 4 && L.clock < 300 * QF && diff <= 10, blow = L.q === 4 && L.clock < 360 * QF && diff >= 18;
     for (var n = 0; n < 2; n++) {
-      var bn = s.ro.filter(function (x) { return !x.on && !x.out && L.t - x.chg > 75; }), on = lvOn(s).filter(function (x) { return L.t - x.chg > 75; });
+      var bn = s.ro.filter(function (x) { return !x.on && !x.out && L.t - x.chg > 40; }), on = lvOn(s).filter(function (x) { return L.t - x.chg > 40; });
       if (!bn.length || !on.length) return;
       var w = on.reduce(function (m, x) { return lvVal(x, closing, blow) < lvVal(m, closing, blow) ? x : m; });
       var b = bn.reduce(function (m, x) { return lvVal(x, closing, blow) > lvVal(m, closing, blow) ? x : m; });
@@ -902,7 +902,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     L.sd.forEach(function (s, i) {
       if (s.user) return;
       var diff = s.score - L.sd[1 - i].score;
-      s.tac = (L.q >= 4 && L.clock < 180) ? (diff <= -6 ? [2, 1, 2] : diff >= 6 ? [0, 1, 0] : [1, 1, 1]) : [1, 1, 1];
+      s.tac = (L.q >= 4 && L.clock < 180 * QF) ? (diff <= -6 ? [2, 1, 2] : diff >= 6 ? [0, 1, 0] : [1, 1, 1]) : [1, 1, 1];
     });
   }
   function lvAfter() {
@@ -920,7 +920,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     a.qs.push(a.score - a.qs.reduce(function (x, y) { return x + y; }, 0)); b.qs.push(b.score - b.qs.reduce(function (x, y) { return x + y; }, 0));
     say('End of ' + qLabel(q) + '. ' + T[a.ti].s + ' ' + a.score + ', ' + T[b.ti].s + ' ' + b.score + '.', 'ev');
     if (q >= 4 && a.score !== b.score) { L.phase = 'over'; lvFinish(); return; }
-    L.q++; L.clock = q >= 4 ? 300 : 600; L.phase = 'qbreak';
+    L.q++; L.clock = q >= 4 ? OTL : QL; L.phase = 'qbreak';
     L.sd.forEach(function (s) { s.ro.forEach(function (x) { x.en = Math.min(100, x.en + (q === 2 ? 10 : 4)); }); });
   }
   function lvQStart() {
@@ -941,8 +941,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       r[k === 'h' ? 'hx' : 'ax'] = pl.map(function (x) { return x.st.reb + 'r ' + x.st.ast + 'a'; });
       r[k === 'h' ? 'th' : 'ta'] = { n: surname(pl[0].n), p: pl[0].st.pts };
       r.live[k] = pl.map(function (x) { return [x.n, x.st.pts]; });
-      r.lvs.push({ ti: s.ti, mins: s.ro.map(function (x) { return x.st.sec / 60; }), mult: s.ro.map(function (x) {
-        var m = x.st.sec / 60; if (m < 1) return 1;
+      r.lvs.push({ ti: s.ti, mins: s.ro.map(function (x) { return x.st.sec / 60 / QF; }), mult: s.ro.map(function (x) {
+        var m = x.st.sec / 60; if (m < QF) return 1;
         return clamp(1 + (lvEval(x) / (m * (0.3 + (x.p.r - 60) * 0.018)) - 1) * 0.5, 0.6, 1.4);
       }) });
     });
@@ -952,7 +952,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     L.res = r;
   }
   function lvStop() { if (lvTimer) clearInterval(lvTimer); lvTimer = null; if (L) L.run = false; sndBed(0.012); }
-  var SPD = [2800, 1100, 260], CAMF = true; try { CAMF = localStorage.getItem('els_cam') !== '0'; } catch (e) {}
+  var QL = 300, OTL = 120, QF = QL / 600, SPD = [2800, 1100, 260], CAMF = true; try { CAMF = localStorage.getItem('els_cam') !== '0'; } catch (e) {}
   function lvArm() { if (lvTimer) clearInterval(lvTimer); lvTimer = setInterval(lvTick, SPD[L.speed]); }
   function lvTick() { if (!L || !L.run) { lvStop(); return; } if (L.ia) { if (lvTimer) clearInterval(lvTimer); lvTimer = null; return; } if (L.phase === 'play' && L.speed < 2 && (L.sd[L.pos].user ? PLY : DEFN)) { lvIStart(); return; } var ph = L.phase; lvStep(); if (ph === 'play' && L.phase !== 'play') { sndTone(215, 1.0, 'sawtooth', 0.05); sndNoise('bandpass', 700, 0.5, 0.1, 0.2, 1.4); } if (L && L.speed < 2) { lvCourtUpdate(); setTimeout(function () { if (L) lvUpdate(); }, SPD[L.speed] * 0.8); } else lvUpdate(); sndBed(lvBedLevel()); if (L && L.phase !== 'play') lvStop(); }
   function lvGo() {
@@ -976,7 +976,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
 
   /* ---------- you play the attack ---------- */
   var PLY = true, DEFN = true, METER = true; try { METER = localStorage.getItem('els_met') !== '0'; PLY = localStorage.getItem('els_ply') !== '0'; DEFN = localStorage.getItem('els_def') !== '0'; } catch (e) {}
-  var GS = 1.7, RIM = [869, 320], IJ = { x: 0, y: 0, sprint: false, keys: {} }, SLOTS = [[735, 190], [735, 450], [858, 122], [822, 335]];
+  var GS = 2.2, RIM = [869, 320], IJ = { x: 0, y: 0, sprint: false, keys: {} }, SLOTS = [[735, 190], [735, 450], [858, 122], [822, 335]];
   function lvIThree(x, y) { return x <= 850 ? Math.hypot(869 - x, 320 - y) >= 214 : Math.abs(y - 320) >= 211; }
   function lvIdent(g, x) {
     if (g.__n === x.n) return; g.__n = x.n; var ne = g.querySelector('.no'); if (ne) ne.textContent = String(1 + Math.floor(hh(x.n, 3) * 30)); var pn = g.querySelector('.pn'); if (pn) pn.textContent = surname(x.n);
@@ -1124,7 +1124,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (ia.grace <= 0) {
       var rate = 0; for (j = 0; j < ia.q.length; j++) {
         var dd = Math.hypot(ia.q[j][0] - hp[0], ia.q[j][1] - hp[1]);
-        if (dd < 20) rate += 0.55 * clamp(1 + (lr(du[j]) - lr(hx)) * 0.012, 0.5, 1.6);
+        if (dd < 20) rate += 0.7 * clamp(1 + (lr(du[j]) - lr(hx)) * 0.012, 0.5, 1.6);
       }
       rate *= ia.def ? 0.8 : (mag < 0.2 ? 1.35 : (IJ.sprint ? 0.7 : 1)) * [0.8, 1, 1.3][ia.d.tac[2]];
       if (rate > 0 && Math.random() < rate * dt) lvITO(ia, 'steal', ci);
@@ -1183,7 +1183,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     var ia = L && L.ia; if (!ia || ia.st !== 'ft') return;
     if (ia.ftT > 0 && ia.fc < 0.4) return;
     var sh = ia.ou[ia.h], o = ia.o, d = ia.d, ev = L.ev, q = 1 - Math.min(1, Math.abs(ia.nx - 0.5) / 0.5);
-    var base = clamp(0.66 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), pr = clamp(base + (q - 0.5) * 0.35, 0.3, 0.97), m = Math.random() < pr;
+    var base = clamp(0.61 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), pr = clamp(base + (q - 0.5) * 0.35, 0.3, 0.97), m = Math.random() < pr;
     sh.st.fta++; if (m) { sh.st.ftm++; sh.st.pts++; lvScoreAdd(o, d, 1); ia.fm++; }
     ia.fi++; ia.fwait = 7; ia.fc = 0; ia.lastFt = m; lvIMsg(m ? 'Good!' : 'Missed'); ia.ftT = 0.4;
     if (L.run) lvSound({ k: 'shot', made: m, three: false, s: ia.att, sh: sh, f: null });
@@ -1230,7 +1230,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       var man = ia.p[j], vx = RIM[0] - man[0], vy = RIM[1] - man[1], n = Math.hypot(vx, vy) || 1, gap = j === h ? 24 : 34, tx = man[0] + vx / n * gap, ty = man[1] + vy / n * gap;
       if (j !== h) { tx += (hp[0] - tx) * 0.12; ty += (hp[1] - ty) * 0.12; }
       tx = Math.max(tx, 495);
-      var sp = clamp(100 + (lr(ia.du[j]) - 70) * 0.9, 92, 132) * [0.96, 1, 1.06][ia.d.tac[2]];
+      var sp = clamp(108 + (lr(ia.du[j]) - 70) * 0.9, 98, 138) * [0.96, 1, 1.06][ia.d.tac[2]];
       lvIMove(ia.q[j], tx, ty, sp, dt);
     }
   }
@@ -1269,9 +1269,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   function lvIShotP(ia, sh, dist, three, cd) {
     var o = ia.o, adv = lvUnit(o) - lvUnit(ia.d) + (L.pos === 0 ? L.hb : -L.hb) + (ia.def ? -1 : 1) * [-1.7, 0, 1.7][S.int];
-    var b = three ? 0.345 : dist < 45 ? 0.64 : dist < 130 ? 0.56 - (dist - 45) * 0.0006 : 0.47 - (dist - 130) * 0.0012;
+    var b = three ? 0.30 : dist < 45 ? 0.57 : dist < 130 ? 0.49 - (dist - 45) * 0.0006 : 0.40 - (dist - 130) * 0.0012;
     b += adv * KADV + (lr(sh) - lvUnit(o)) * (three ? 0.0014 : 0.0018) + (three ? (sh.tr.three - 1) * 0.05 : 0);
-    b += cd < 20 ? -0.17 : cd < 38 ? -0.09 : cd < 65 ? -0.03 : cd < 100 ? 0 : 0.045;
+    b += cd < 20 ? -0.21 : cd < 38 ? -0.11 : cd < 65 ? -0.05 : cd < 100 ? -0.01 : 0.03;
     if (ia.cont === 2) b += 0.05; if (ia.fast) b += 0.03; if (!ia.def && IJ.sprint) b -= 0.03;
     return clamp(b, 0.08, three ? 0.55 : 0.82);
   }
