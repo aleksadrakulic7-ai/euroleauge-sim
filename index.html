@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0a1630">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Euroleague sim</title>
+<title>EL manager</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -162,7 +162,7 @@ button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); 
 .lvqs td:first-child, .lvqs th:first-child, .lvbox td:first-child, .lvbox th:first-child { text-align: left; }
 .lvqs th, .lvbox th { color: var(--muted); font-weight: 600; font-size: 0.7rem; } .lvqs td, .lvqs th, .lvbox td, .lvbox th { padding: 3px 6px; }
 .lvbox { overflow-x: auto; }
-.arena { border-radius: 14px; overflow: hidden; background: #141a33; color: #dbe1f5; }
+.arena { position: relative; border-radius: 14px; overflow: hidden; background: #141a33; color: #dbe1f5; }
 .arinfo { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 12px; font-size: 0.8rem; } .arinfo b { font-weight: 700; } .arinfo span { opacity: 0.8; }
 #lvSvg { display: block; width: 100%; height: auto; max-height: 74vh; --tr: 0.9s; }
 .tr.clk { cursor: pointer; } .fdr { display: inline-flex; gap: 2px; margin-left: 6px; align-items: center; } .fd { font-style: normal; font-size: 0.6rem; font-weight: 700; width: 13px; height: 13px; border-radius: 3px; display: inline-grid; place-items: center; color: #fff; } .fd.w { background: #1f9d55; } .fd.l { background: #d64545; } .pr2 .fdr { margin: 0; gap: 3px; } .pr2 .fd { width: 18px; height: 18px; font-size: 0.7rem; }
@@ -177,6 +177,20 @@ button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); 
 .playtag { font-style: normal; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; background: #f26a21; color: #fff; border-radius: 999px; padding: 2px 10px; }
 @keyframes crowd { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-9px); } 60% { transform: translateY(2px); } }
 @media (prefers-reduced-motion: reduce) { #lvSvg .dot, #lvSvg #lvBallG { transition: none; } #lvSvg .cr.cheer, #lvSvg .fl, #lvSvg .sw, #lvSvg .dr, #lvSvg .cr, #lvSvg #lvBall.arc, #lvSvg .swish { animation: none; } }
+#lvPad { position: absolute; inset: 0; pointer-events: none; z-index: 5; } #lvPad[hidden] { display: none; }
+#lvJoy { position: absolute; left: 12px; bottom: 12px; width: 112px; height: 112px; border-radius: 50%; background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.4); pointer-events: auto; touch-action: none; }
+#lvKnob { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255,255,255,0.6); pointer-events: none; }
+#lvBtns { position: absolute; right: 10px; bottom: 12px; display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
+#lvBtns button { touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 50%; border: 3px solid #fff; color: #fff; font-weight: 800; letter-spacing: 0.04em; padding: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#lvShoot { width: 86px; height: 86px; background: #f26a21; font-size: 0.95rem; } #lvPass { width: 64px; height: 64px; background: #2f6fed; font-size: 0.78rem; } #lvSpr { width: 56px; height: 56px; background: #1fa971; font-size: 0.66rem; }
+#lvHud { position: absolute; left: 0; right: 0; top: 40px; display: flex; justify-content: space-between; padding: 0 10px; font-size: 0.78rem; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; }
+#lvMeter { position: absolute; left: 50%; bottom: 128px; width: 70%; max-width: 280px; height: 16px; transform: translateX(-50%); background: rgba(0,0,0,0.6); border: 2px solid #fff; border-radius: 9px; } #lvMeter[hidden] { display: none; } #lvMeter b { position: absolute; left: 30%; width: 40%; top: 0; bottom: 0; background: #2ecc71; opacity: 0.8; } #lvMeter i { position: absolute; top: -4px; width: 6px; height: 20px; background: #fff; border-radius: 3px; margin-left: -3px; }
+#lvMini, #lvFsGo { display: none; } .arena.fs #lvMini { display: block; } .arena.fs #lvFsGo { display: block; pointer-events: auto; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #fff; border-radius: 8px; padding: 3px 10px; font-weight: 700; font-size: 0.78rem; min-height: 0; }
+.fsb { font-size: 0.72rem; padding: 3px 10px; min-height: 0; border-radius: 8px; }
+.arena.fs { position: fixed; inset: 0; z-index: 1000; border-radius: 0; display: flex; flex-direction: column; background: #0b0f20; }
+.arena.fs .arinfo { padding: 3px 10px; flex: none; } .arena.fs .arinfo b, .arena.fs .arinfo span, .arena.fs .arinfo i { display: none; }
+.arena.fs #lvSvg { max-height: none; height: 0; flex: 1 1 auto; min-height: 0; } .arena.fs #lvHud { top: 34px; } .arena.fs #lvJoy { width: 128px; height: 128px; left: 22px; bottom: 18px; } .arena.fs #lvBtns { right: 22px; bottom: 18px; }
+#lvHud b { background: rgba(0,0,0,0.5); border-radius: 8px; padding: 3px 8px; } #lvSc.low { background: #d62f2f; }
 .lvhint { background: var(--accent); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 600; font-size: 0.92rem; }
 .tac { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
 .plh, .plr { display: grid; grid-template-columns: minmax(0, 1.3fr) 1.2fr 28px 52px 34px; align-items: center; gap: 6px; width: 100%; text-align: left; }
@@ -938,16 +952,16 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     L.res = r;
   }
   function lvStop() { if (lvTimer) clearInterval(lvTimer); lvTimer = null; if (L) L.run = false; sndBed(0.012); }
-  var SPD = [3800, 1100, 260], CAMF = true; try { CAMF = localStorage.getItem('els_cam') !== '0'; } catch (e) {}
+  var SPD = [2800, 1100, 260], CAMF = true; try { CAMF = localStorage.getItem('els_cam') !== '0'; } catch (e) {}
   function lvArm() { if (lvTimer) clearInterval(lvTimer); lvTimer = setInterval(lvTick, SPD[L.speed]); }
-  function lvTick() { if (!L || !L.run) { lvStop(); return; } var ph = L.phase; lvStep(); if (ph === 'play' && L.phase !== 'play') { sndTone(215, 1.0, 'sawtooth', 0.05); sndNoise('bandpass', 700, 0.5, 0.1, 0.2, 1.4); } if (L && L.speed < 2) { lvCourtUpdate(); setTimeout(function () { if (L) lvUpdate(); }, SPD[L.speed] * 0.8); } else lvUpdate(); sndBed(lvBedLevel()); if (L && L.phase !== 'play') lvStop(); }
+  function lvTick() { if (!L || !L.run) { lvStop(); return; } if (L.ia) { if (lvTimer) clearInterval(lvTimer); lvTimer = null; return; } if (L.phase === 'play' && L.speed < 2 && (L.sd[L.pos].user ? PLY : DEFN)) { lvIStart(); return; } var ph = L.phase; lvStep(); if (ph === 'play' && L.phase !== 'play') { sndTone(215, 1.0, 'sawtooth', 0.05); sndNoise('bandpass', 700, 0.5, 0.1, 0.2, 1.4); } if (L && L.speed < 2) { lvCourtUpdate(); setTimeout(function () { if (L) lvUpdate(); }, SPD[L.speed] * 0.8); } else lvUpdate(); sndBed(lvBedLevel()); if (L && L.phase !== 'play') lvStop(); }
   function lvGo() {
     if (L.phase === 'pre' || L.phase === 'qbreak') lvQStart();
     if (L.phase !== 'play') return;
     L.run = true; lvArm(); sndInit(); sndBed(lvBedLevel());
   }
   function lvSkip(kind) {
-    lvStop(); if (L.phase === 'over') return;
+    lvIAbort(); lvStop(); if (L.phase === 'over') return;
     if (L.phase === 'pre' || L.phase === 'qbreak') lvQStart();
     var guard = 0;
     for (;;) {
@@ -958,6 +972,390 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       lvQStart();
     }
     lvUpdate();
+  }
+
+  /* ---------- you play the attack ---------- */
+  var PLY = true, DEFN = true, METER = true; try { METER = localStorage.getItem('els_met') !== '0'; PLY = localStorage.getItem('els_ply') !== '0'; DEFN = localStorage.getItem('els_def') !== '0'; } catch (e) {}
+  var GS = 1.7, RIM = [869, 320], IJ = { x: 0, y: 0, sprint: false, keys: {} }, SLOTS = [[735, 190], [735, 450], [858, 122], [822, 335]];
+  function lvIThree(x, y) { return x <= 850 ? Math.hypot(869 - x, 320 - y) >= 214 : Math.abs(y - 320) >= 211; }
+  function lvIdent(g, x) {
+    if (g.__n === x.n) return; g.__n = x.n; var ne = g.querySelector('.no'); if (ne) ne.textContent = String(1 + Math.floor(hh(x.n, 3) * 30)); var pn = g.querySelector('.pn'); if (pn) pn.textContent = surname(x.n);
+    var sk = SKIN[Math.floor(hh(x.n, 5) * 5)], sl = g.querySelectorAll('.skn'); for (var z = 0; z < sl.length; z++) sl[z].setAttribute('fill', sk);
+    var hr = g.querySelector('.hair'); if (hr) hr.setAttribute('opacity', hh(x.n, 6) < 0.18 ? 0 : 1);
+  }
+  function lvPadHTML() {
+    return '<div id="lvPad" hidden><div id="lvHud"><b id="lvMsg"></b><b id="lvMini"></b><b id="lvSc"></b><button id="lvFsGo" data-act="lv-go"></button></div><div id="lvJoy"><div id="lvKnob"></div></div>' +
+      '<div id="lvMeter" hidden><b></b><i></i></div><div id="lvBtns"><button id="lvSpr">SPRINT</button><button id="lvPass">PASS</button><button id="lvShoot">SHOOT</button></div></div>';
+  }
+  function lvIMsg(t) { var m = $('lvMsg'); if (m) { m.textContent = t; if (L && L.ia) L.ia.msgT = 2.2; } }
+  function lvPadInit() {
+    var j = $('lvJoy'), kn = $('lvKnob'); if (!j) return;
+    var act = null, setV = function (ev) {
+      var r = j.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2), R = r.width / 2 - 6, m = Math.hypot(dx, dy);
+      if (m > R) { dx = dx / m * R; dy = dy / m * R; } IJ.x = dx / R; IJ.y = dy / R; kn.style.transform = 'translate(' + dx.toFixed(0) + 'px,' + dy.toFixed(0) + 'px)';
+    };
+    j.addEventListener('pointerdown', function (ev) { ev.preventDefault(); act = ev.pointerId; try { j.setPointerCapture(act); } catch (e) {} setV(ev); });
+    j.addEventListener('pointermove', function (ev) { if (ev.pointerId === act) setV(ev); });
+    var up = function (ev) { if (ev.pointerId === act) { act = null; IJ.x = 0; IJ.y = 0; kn.style.transform = ''; } };
+    j.addEventListener('pointerup', up); j.addEventListener('pointercancel', up);
+    $('lvShoot').addEventListener('pointerdown', function (ev) { ev.preventDefault(); try { $('lvShoot').setPointerCapture(ev.pointerId); } catch (e) {} lvIA1(); });
+    $('lvShoot').addEventListener('pointerup', function () { lvIRelease(); }); $('lvShoot').addEventListener('pointercancel', function () { lvIRelease(); });
+    $('lvPass').addEventListener('pointerdown', function (ev) { ev.preventDefault(); lvIA2(); });
+    var sp = $('lvSpr'), spOff = function () { IJ.sprint = false; sp.style.opacity = ''; };
+    sp.addEventListener('pointerdown', function (ev) { ev.preventDefault(); IJ.sprint = true; sp.style.opacity = '0.7'; try { sp.setPointerCapture(ev.pointerId); } catch (e) {} });
+    sp.addEventListener('pointerup', spOff); sp.addEventListener('pointercancel', spOff);
+    var sv = $('lvSvg');
+    if (sv) sv.addEventListener('pointerdown', function (ev) {
+      if (!L || !L.ia) return; var ia = L.ia, best = -1, bd = 46, i;
+      for (i = 0; i < 5; i++) { if (i === (ia.def ? ia.ud : ia.h)) continue; var g = $('d' + (ia.def ? 1 - ia.att : ia.att) + '_' + i); if (!g) continue; var r = g.getBoundingClientRect(), d = Math.hypot(ev.clientX - (r.left + r.width / 2), ev.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; best = i; } }
+      if (best >= 0) { if (ia.def) { ia.ud = best; lvIMsg('You: ' + ia.du[best].ab); } else lvIPass(best); }
+    });
+  }
+  function lvIKey(e, down) {
+    var k = e.key, m = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' }[k];
+    if (m) { IJ.keys[m] = down; e.preventDefault(); return true; }
+    if (k === 'Shift') { IJ.sprint = down; return true; }
+    if (!down) { if (k === ' ' && L && L.ia && L.ia.st === 'aim') lvIRelease(); } if (!down) return k === ' ' || k === 'e' || k === 'E' || k === 'Enter';
+    if (k === ' ') { e.preventDefault(); lvIA1(); return true; }
+    if (k === 'e' || k === 'E' || k === 'Enter') { e.preventDefault(); lvIA2(); return true; }
+    if (k === 'p' || k === 'P') { lvAct('lv-go'); return true; }
+    return false;
+  }
+  function lvIDir() {
+    var k = IJ.keys, x = IJ.x + (k.r ? 1 : 0) - (k.l ? 1 : 0), y = IJ.y + (k.d ? 1 : 0) - (k.u ? 1 : 0), m = Math.hypot(x, y);
+    if (m > 1) { x /= m; y /= m; } return [x, y];
+  }
+  function lvIPad(on, def) { var mt = $('lvMeter'); if (mt) mt.hidden = true; var p = $('lvPad'); if (p) p.hidden = !on; var b1 = $('lvShoot'), b2 = $('lvPass'); if (b1) b1.textContent = def ? 'STEAL' : 'SHOOT'; if (b2) b2.textContent = def ? 'SWITCH' : 'PASS'; IJ.x = 0; IJ.y = 0; IJ.sprint = false; IJ.keys = {}; var kn = $('lvKnob'); if (kn) kn.style.transform = ''; }
+  function lvIStart() {
+    if (lvTimer) { clearInterval(lvTimer); lvTimer = null; }
+    var o = L.sd[L.pos], d = L.sd[1 - L.pos], ou = lvOn(o), du = lvOn(d), cont = L.cont, fast = !!L.fast && !cont, prev = L.ev, i;
+    var rnd = function (a) { return (Math.random() - 0.5) * 2 * a; };
+    L.cont = 0; L.fast = false;
+    var right = (L.pos === 0) === (L.q <= 2);
+    var h = 0, bw = -1; ou.forEach(function (x, k) { var w = wAst(x) * (0.6 + 0.4 * hh(x.n, 8)); if (w > bw) { bw = w; h = k; } });
+    var p = [], q = [], slot = [], si = 0;
+    if (cont === 2 && prev && prev.reb && ou.indexOf(prev.reb) >= 0) h = ou.indexOf(prev.reb);
+    ou.forEach(function (x, k) { if (k === h) { slot[k] = -1; return; } slot[k] = si++; });
+    ou.forEach(function (x, k) { if (k === h) p[k] = cont === 2 ? [836 + rnd(6), 322 + rnd(24)] : (fast ? [330, 320 + rnd(20)] : [150, 320 + rnd(20)]); else { var sl = SLOTS[slot[k]]; p[k] = cont === 2 ? [sl[0] + rnd(8), sl[1] + rnd(8)] : [(fast ? 260 : 200) + slot[k] * 35, sl[1] + rnd(10)]; } });
+    var fq = [[772, 292], [772, 350], [664, 205], [664, 440], [600, 320]];
+    du.forEach(function (x, k) {
+      var man = p[k], vx = RIM[0] - man[0], vy = RIM[1] - man[1], n = Math.hypot(vx, vy) || 1;
+      q[k] = fast ? fq[k].slice() : cont === 2 ? [man[0] + vx / n * 26 + rnd(6), man[1] + vy / n * 26 + rnd(6)] : [495 + k * 14, man[1] + rnd(8)];
+    });
+    var ia = L.ia = { o: o, d: d, ou: ou, du: du, att: L.pos, right: right, st: 'warm', w: 0.2, gt: 0, sc: cont === 2 ? 14 : 24, h: h, p: p, q: q, slot: slot, cont: cont, fast: fast, lastPass: null, raf: 0, last: 0, hud: 0, drib: 0, msgT: 0, fvx: 1, fvy: 0, cd: 99, grace: 0.9, def: !o.user, ud: h, pa: 1.5 + Math.random() * 2, shootAt: cont === 2 ? 1.5 : fast ? 3.5 : 12 + Math.random() * 8, tgT: 0, tg: [800, 320], sCd: 0 };
+    L.cr = right; lvCamSet();
+    var sv = $('lvSvg'); if (sv) sv.style.setProperty('--tr', '0.2s');
+    var bl = $('lvBall'); if (bl) { bl.classList.remove('nodr'); bl.classList.remove('arc'); }
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    lvIPad(true, ia.def); lvIDraw(ia);
+    lvIMsg(ia.def ? (fast ? 'Fast break against you! Get back' : 'Defend! You guard ' + ou[h].ab) : fast ? 'Fast break! Go!' : cont === 2 ? 'Offensive rebound! Put it back' : 'Your ball: ' + ou[h].ab);
+    if (!L.scrolled) { L.scrolled = 1; var ar = document.querySelector('.arena'); if (ar && ar.scrollIntoView) { try { ar.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } }
+    sndBed(lvBedLevel());
+    ia.raf = requestAnimationFrame(lvILoop);
+  }
+  function lvILoop(ts) {
+    var ia = L && L.ia; if (!ia) return;
+    ia.raf = requestAnimationFrame(lvILoop);
+    var dt = ia.last ? Math.min(0.05, (ts - ia.last) / 1000) : 0.016; ia.last = ts;
+    if (!L.run) return;
+    lvIStep(ia, dt); if (L && L.ia === ia) lvIDraw(ia);
+  }
+  function lvIMove(pt, tx, ty, sp, dt) { var dx = tx - pt[0], dy = ty - pt[1], m = Math.hypot(dx, dy), st = sp * dt; if (m <= st || m < 0.01) { pt[0] = tx; pt[1] = ty; } else { pt[0] += dx / m * st; pt[1] += dy / m * st; } }
+  function lvIStep(ia, dt) {
+    var ou = ia.ou, du = ia.du, h = ia.h, hp = ia.p[h], hx = ou[h], i, j;
+    if (ia.msgT > 0) { ia.msgT -= dt; if (ia.msgT <= 0) { var mm = $('lvMsg'); if (mm) mm.textContent = 'You: ' + (ia.def ? ia.du[ia.ud] : hx).ab; } }
+    if (ia.st === 'warm') { ia.w -= dt; if (ia.w <= 0) { ia.st = 'live'; var sv = $('lvSvg'); if (sv) sv.style.setProperty('--tr', '0s'); } return; }
+    if (ia.st === 'ft') {
+      ia.fc += dt; ia.fwait -= dt; var nx = (ia.fc / 0.55) % 2; nx = nx > 1 ? 2 - nx : nx; ia.nx = nx;
+      var mi = document.querySelector('#lvMeter i'); if (mi) mi.style.left = (nx * 100).toFixed(0) + '%';
+      if (ia.fwait <= 0) { ia.nx = 0.2; lvIFtShot(); } return;
+    }
+    if (ia.st === 'to') { ia.w -= dt; if (ia.w <= 0) lvIFinish(); return; }
+    if (ia.st === 'shot') {
+      var fl = ia.fl; fl.t += dt;
+      if (fl.t >= fl.T) {
+        var ev = L.ev; ia.st = 'after'; ia.at = 0;
+        if (ev.made) { var rm = $('rim' + (ia.right ? 0 : 1)); if (rm) { rm.classList.remove('swish'); void rm.getBoundingClientRect(); rm.classList.add('swish'); } var cr = $(ia.att === 0 ? 'crH' : 'crA'); if (cr) { cr.classList.remove('cheer'); void cr.getBoundingClientRect(); cr.classList.add('cheer'); } }
+        if (L.run) lvSound(ev);
+        if (!ev.made && ev.reb) { var off = ev.rbOff, ri = (off ? ia.ou : ia.du).indexOf(ev.reb); if (ri >= 0) ia.rb = { off: off, i: ri, t: [838 + (Math.random() - 0.5) * 24, 322 + (Math.random() - 0.5) * 50] }; }
+      }
+      lvIMoveAll(ia, dt, false); return;
+    }
+    if (ia.st === 'after') {
+      ia.at += dt; if (ia.rb) { var pr = (ia.rb.off ? ia.p : ia.q)[ia.rb.i]; lvIMove(pr, ia.rb.t[0], ia.rb.t[1], 280, dt); }
+      if (ia.at >= 0.3) lvIFinish(); return;
+    }
+    // live or pass: the clock runs
+    var e = dt * GS; if (L.clock < e) e = L.clock;
+    L.clock -= e; L.t += e; ia.gt += e; ia.sc -= e; lvTime(e);
+    if (ia.grace > 0) ia.grace -= dt; if (ia.sCd > 0) ia.sCd -= dt;
+    var dir = lvIDir(), ax = ia.right ? dir[0] : -dir[0], ay = dir[1], mag = Math.hypot(ax, ay);
+    if (ia.def) lvIDefMove(ia, dt, ax, ay, mag);
+    else if (ia.st === 'live') {
+      var spd = (128 + (lr(hx) - 70) * 0.5) * (IJ.sprint && hx.en > 12 && mag > 0.25 ? 1.5 : 1);
+      if (IJ.sprint && mag > 0.25) hx.en = Math.max(0, hx.en - 3.5 * dt);
+      hp[0] = clamp(hp[0] + ax * spd * dt, 34, 912); hp[1] = clamp(hp[1] + ay * spd * dt, 92, 548);
+      if (mag > 0.15) { ia.fvx = dir[0]; ia.fvy = dir[1]; }
+    }
+    lvIMoveAll(ia, dt, true);
+    var cd = 999, ci = 0; for (j = 0; j < ia.q.length; j++) { var m = Math.hypot(ia.q[j][0] - hp[0], ia.q[j][1] - hp[1]); if (m < cd) { cd = m; ci = j; } } ia.cd = cd; ia.ci = ci;
+    ia.hud -= dt; if (ia.hud <= 0) { ia.hud = 0.15; var c = $('lvC'); if (c) c.textContent = lvClock(L.clock); lvMiniSet(); var sc = $('lvSc'); if (sc) { sc.textContent = 'Shot clock ' + Math.max(0, Math.ceil(ia.sc)); sc.className = ia.sc < 6 ? 'low' : ''; } }
+    ia.drib -= dt; if (ia.drib <= 0 && ia.st === 'live') { ia.drib = 0.43; if (L.run) sndTone(120, 0.09, 'sine', 0.14, 60); }
+    if (L.clock <= 0) { L.clock = 0; L.ev = { s: ia.att, sh: null, k: 'x', made: false, three: false, as: null, f: null, stl: null, reb: null, rbOff: false, fast: false, cont: 0 }; L.evN++; L.drawn = L.evN; ia.st = 'to'; ia.w = 0.3; ia.ts = -1; return; }
+    if (ia.st === 'pass') {
+      var pt = ia.pt; pt.t += dt;
+      if (pt.t >= pt.T) {
+        if (pt.int >= 0) { lvITO(ia, 'steal', pt.int); return; }
+        var old = ia.h; ia.slot[old] = ia.slot[pt.k]; ia.slot[pt.k] = -1; ia.h = pt.k; ia.lastPass = { from: ou[old], gt: ia.gt }; ia.st = 'live'; ia.grace = 0.35; if (!ia.def) lvIMsg('You: ' + ou[pt.k].ab);
+      }
+      return;
+    }
+    if (ia.st === 'aim') {
+      ia.am += dt; ia.nx = Math.min(1, ia.am / 0.8); var mi2 = document.querySelector('#lvMeter i'); if (mi2) mi2.style.left = (ia.nx * 100).toFixed(0) + '%';
+      if (ia.am > 1.0) { lvIRelease(); return; }
+    }
+    if (ia.sc <= 0) { lvITO(ia, 'clock', -1); return; }
+    if (ia.def && ia.grace <= 0) {
+      var dr = Math.hypot(RIM[0] - hp[0], RIM[1] - hp[1]); ia.pa -= dt;
+      if (ia.pa <= 0) { ia.pa = 1.2 + Math.random() * 2.2; if (Math.random() < 0.55) lvIPass(null, true); }
+      else if ((dr < 80 && Math.random() < 1.6 * dt) || ia.gt > ia.shootAt || ia.sc < 2.5) lvIShoot();
+      if (ia.st !== 'live') return;
+    }
+    if (ia.grace <= 0) {
+      var rate = 0; for (j = 0; j < ia.q.length; j++) {
+        var dd = Math.hypot(ia.q[j][0] - hp[0], ia.q[j][1] - hp[1]);
+        if (dd < 20) rate += 0.55 * clamp(1 + (lr(du[j]) - lr(hx)) * 0.012, 0.5, 1.6);
+      }
+      rate *= ia.def ? 0.8 : (mag < 0.2 ? 1.35 : (IJ.sprint ? 0.7 : 1)) * [0.8, 1, 1.3][ia.d.tac[2]];
+      if (rate > 0 && Math.random() < rate * dt) lvITO(ia, 'steal', ci);
+    }
+  }
+
+  function lvIA1() { var ia = L && L.ia; if (!ia) return; if (ia.st === 'ft') { lvIFtShot(); return; } if (ia.def) lvISteal(); else if (METER) lvIAim(); else lvIShoot(); }
+  function lvIA2() { var ia = L && L.ia; if (!ia) return; if (ia.def) lvISwitch(); else lvIPass(null); }
+  function lvISwitch() {
+    var ia = L.ia, bp = ia.st === 'pass' ? lvIBall(ia) : ia.p[ia.h], best = -1, bd = 1e9;
+    ia.q.forEach(function (q, j) { if (j === ia.ud) return; var d = Math.hypot(q[0] - bp[0], q[1] - bp[1]); if (d < bd) { bd = d; best = j; } });
+    if (best >= 0) { ia.ud = best; lvIMsg('You: ' + ia.du[best].ab); }
+  }
+  function lvISteal() {
+    var ia = L.ia; if (ia.st !== 'live' || ia.sCd > 0) return;
+    var ud = ia.ud, dp = ia.q[ud], hp = ia.p[ia.h], dd = Math.hypot(dp[0] - hp[0], dp[1] - hp[1]), hx = ia.ou[ia.h], dx = ia.du[ud];
+    ia.sCd = 1.1; if (L.run) sndNoise('bandpass', 1800, 2, 0.03, 0.005, 0.1);
+    if (dd > 32) { lvIMsg('Too far to reach'); return; }
+    if (Math.random() < 0.3 * clamp(1 + (lr(dx) - lr(hx)) * 0.012, 0.5, 1.5)) { lvITO(ia, 'steal', ud); return; }
+    if (Math.random() < 0.16) {
+      L.ev = { s: ia.att, sh: hx, k: 'ft', made: false, three: false, as: null, f: null, stl: null, reb: null, rbOff: false, fast: false, cont: 0 }; L.evN++; L.drawn = L.evN;
+      var f = lvFoul(ia.d, ia.du);
+      if (ia.d.tf >= 5) { say('Foul on ' + f.ab + ' (' + f.st.pf + '), ' + T[ia.d.ti].s + ' are in the bonus. ' + hx.ab + ' goes to the line.', 'ev'); lvFT(ia.o, ia.d, hx, 2); }
+      else { say('Foul on ' + f.ab + ' (' + f.st.pf + '). ' + T[ia.o.ti].s + ' keep the ball.'); L.cont = 1; }
+      ia.st = 'to'; ia.w = 0.3; ia.ts = -1; lvIMsg('Foul!'); if (L.run) lvSound(L.ev); return;
+    }
+    lvIMsg('Missed the steal');
+  }
+  function lvIDefMove(ia, dt, ax, ay, mag) {
+    var ud = ia.ud, q = ia.q[ud], dx = ia.du[ud], hx = ia.ou[ia.h], hp = ia.p[ia.h];
+    var spd = (112 + (lr(dx) - 70) * 0.6) * (IJ.sprint && dx.en > 12 && mag > 0.25 ? 1.45 : 1);
+    if (IJ.sprint && mag > 0.25) dx.en = Math.max(0, dx.en - 3.5 * dt);
+    q[0] = clamp(q[0] + ax * spd * dt, 34, 912); q[1] = clamp(q[1] + ay * spd * dt, 92, 548);
+    if (ia.st !== 'live') return;
+    ia.tgT -= dt;
+    if (ia.tgT <= 0 || Math.hypot(ia.tg[0] - hp[0], ia.tg[1] - hp[1]) < 12) {
+      ia.tgT = 1.4 + Math.random() * 1.6; var r = Math.random();
+      ia.tg = ia.cont === 2 ? [845, 320] : r < 0.5 ? [828 + Math.random() * 20, 290 + Math.random() * 60] : [735 + (Math.random() - 0.5) * 30, (Math.random() < 0.5 ? 190 : 450) + (Math.random() - 0.5) * 40];
+    }
+    if (hp[0] < 500) ia.tg = [640, 320 + ((ia.gt * 37) % 100 - 50)];
+    var vx = ia.tg[0] - hp[0], vy = ia.tg[1] - hp[1], n = Math.hypot(vx, vy) || 1, sp = 104 + (lr(hx) - 70) * 0.5;
+    ia.q.forEach(function (c) { if (Math.hypot(c[0] - hp[0], c[1] - hp[1]) < 26 && Math.hypot(RIM[0] - c[0], RIM[1] - c[1]) < Math.hypot(RIM[0] - hp[0], RIM[1] - hp[1])) sp *= 0.8; });
+    hp[0] = clamp(hp[0] + vx / n * sp * dt, 34, 912); hp[1] = clamp(hp[1] + vy / n * sp * dt, 92, 548);
+    ia.fvx = (ia.right ? vx : -vx) / n; ia.fvy = vy / n;
+  }
+
+  function lvIFtStart(ia) {
+    var ev = L.ev, i, k = 0; ia.st = 'ft'; ia.fi = 0; ia.fm = 0; ia.fc = 0; ia.fwait = 7; ia.nx = 0.5; ia.lastFt = false;
+    var sv = $('lvSvg'); if (sv) sv.style.setProperty('--tr', '0.6s');
+    var os = [[790, 266], [790, 374], [745, 232], [745, 408]], ds = [[802, 292], [802, 348], [830, 258], [830, 382], [764, 320]];
+    ia.p[ia.h] = [738, 320]; for (i = 0; i < 5; i++) if (i !== ia.h) { ia.p[i] = os[k % 4].slice(); k++; } for (i = 0; i < 5; i++) ia.q[i] = ds[i].slice();
+    var mt = $('lvMeter'); if (mt) mt.hidden = false; var mb = document.querySelector('#lvMeter b'); if (mb) { mb.style.left = '30%'; mb.style.width = '40%'; } ia.ftT = 0.7;
+    lvIMsg('Free throws: tap SHOOT in the green');
+  }
+  function lvIFtShot() {
+    var ia = L && L.ia; if (!ia || ia.st !== 'ft') return;
+    if (ia.ftT > 0 && ia.fc < 0.4) return;
+    var sh = ia.ou[ia.h], o = ia.o, d = ia.d, ev = L.ev, q = 1 - Math.min(1, Math.abs(ia.nx - 0.5) / 0.5);
+    var base = clamp(0.66 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), pr = clamp(base + (q - 0.5) * 0.35, 0.3, 0.97), m = Math.random() < pr;
+    sh.st.fta++; if (m) { sh.st.ftm++; sh.st.pts++; lvScoreAdd(o, d, 1); ia.fm++; }
+    ia.fi++; ia.fwait = 7; ia.fc = 0; ia.lastFt = m; lvIMsg(m ? 'Good!' : 'Missed'); ia.ftT = 0.4;
+    if (L.run) lvSound({ k: 'shot', made: m, three: false, s: ia.att, sh: sh, f: null });
+    if (ia.fi >= ia.ft) {
+      say(sh.ab + ' makes ' + ia.fm + ' of ' + ia.ft + ' free throws.');
+      var mt = $('lvMeter'); if (mt) mt.hidden = true;
+      if (m) L.pos = 1 - L.pos;
+      else { var rb = lvReb(o, d, 0.14), off = rb.off, ri = (off ? ia.ou : ia.du).indexOf(rb.r); if (ri >= 0) ia.rb = { off: off, i: ri, t: [838 + (Math.random() - 0.5) * 24, 322 + (Math.random() - 0.5) * 50] }; }
+      ia.st = 'after'; ia.at = 0;
+    }
+  }
+
+  function lvIAim() {
+    var ia = L.ia; if (!ia || ia.def || ia.st !== 'live') return;
+    var p = ia.p[ia.h], sh = ia.ou[ia.h], dist = Math.hypot(RIM[0] - p[0], RIM[1] - p[1]), cd = ia.cd;
+    ia.tgt = 0.62 + clamp(dist / 260, 0, 1) * 0.22;
+    ia.tol = 0.12 * (cd < 20 ? 0.55 : cd < 38 ? 0.75 : cd < 65 ? 0.9 : 1) * clamp(1 + (lr(sh) - 70) * 0.008, 0.8, 1.25);
+    ia.st = 'aim'; ia.am = 0; ia.nx = 0;
+    var mt = $('lvMeter'), mb = document.querySelector('#lvMeter b'), mi = document.querySelector('#lvMeter i');
+    if (mb) { mb.style.left = ((ia.tgt - ia.tol) * 100).toFixed(0) + '%'; mb.style.width = (ia.tol * 200).toFixed(0) + '%'; }
+    if (mi) mi.style.left = '0%'; if (mt) mt.hidden = false;
+    lvIMsg('Release in the green');
+  }
+  function lvIRelease() {
+    var ia = L && L.ia; if (!ia || ia.st !== 'aim') return;
+    var err = Math.abs(ia.nx - ia.tgt), tol = ia.tol, lab, dl;
+    if (err <= tol * 0.45) { dl = 0.22; lab = 'PERFECT!'; }
+    else if (err <= tol) { dl = 0.06; lab = 'Good release.'; }
+    else { dl = err > 0.3 ? -0.28 : -0.14; lab = ia.nx < ia.tgt ? 'Too early.' : 'Too late.'; }
+    ia.st = 'live'; lvIShoot(dl, lab);
+  }
+  function lvIMoveAll(ia, dt, live) {
+    var h = ia.h, hp = ia.p[h], i, j;
+    for (i = 0; i < 5; i++) {
+      if (!ia.p[i]) continue;
+      if (i === h && live) continue;
+      if (i === h) continue;
+      var sl = SLOTS[ia.slot[i]]; if (!sl || !live) continue;
+      lvIMove(ia.p[i], sl[0] + Math.sin(ia.gt * 0.7 + i * 2) * 7, sl[1] + Math.cos(ia.gt * 0.6 + i) * 7, 108, dt);
+    }
+    if (!live) return;
+    for (j = 0; j < ia.q.length; j++) {
+      if (ia.def && j === ia.ud) continue;
+      var man = ia.p[j], vx = RIM[0] - man[0], vy = RIM[1] - man[1], n = Math.hypot(vx, vy) || 1, gap = j === h ? 24 : 34, tx = man[0] + vx / n * gap, ty = man[1] + vy / n * gap;
+      if (j !== h) { tx += (hp[0] - tx) * 0.12; ty += (hp[1] - ty) * 0.12; }
+      tx = Math.max(tx, 495);
+      var sp = clamp(100 + (lr(ia.du[j]) - 70) * 0.9, 92, 132) * [0.96, 1, 1.06][ia.d.tac[2]];
+      lvIMove(ia.q[j], tx, ty, sp, dt);
+    }
+  }
+  function lvITO(ia, why, sj) {
+    var mt1 = $('lvMeter'); if (mt1) mt1.hidden = true;
+    var th = ia.ou[ia.h], sl = sj >= 0 ? ia.du[sj] : null; th.st.to++;
+    if (sl) { sl.st.stl++; L.fast = true; }
+    L.ev = { s: ia.att, sh: th, k: 'to', made: false, three: false, as: null, f: null, stl: sl, reb: null, rbOff: false, fast: false, cont: 0 }; L.evN++; L.drawn = L.evN;
+    say(why === 'clock' ? th.ab + ' runs out the shot clock. Turnover.' : th.ab + ' turns it over' + (sl ? ', stolen by ' + sl.ab : '') + '.');
+    L.pos = 1 - L.pos; ia.st = 'to'; ia.w = 0.15; ia.ts = sj; lvIMsg(why === 'clock' ? 'Shot clock violation' : ia.def ? (sj === ia.ud ? 'You stole it!' : 'Steal by ' + (sl ? sl.ab : '?') + '!') : 'Stolen by ' + (sl ? sl.ab : '?') + '!');
+    if (L.run) lvSound(L.ev);
+  }
+  function lvIPass(k, ai) {
+    var ia = L && L.ia; if (!ia || ia.st !== 'live') return;
+    var h = ia.h, hp = ia.p[h], i, j;
+    if (k == null) {
+      var dir = ai ? [0, 0] : lvIDir(), ax = ia.right ? dir[0] : -dir[0], ay = dir[1], mag = Math.hypot(ax, ay), bs = 1e9;
+      for (i = 0; i < 5; i++) {
+        if (i === h || !ia.p[i]) continue;
+        var vx = ia.p[i][0] - hp[0], vy = ia.p[i][1] - hp[1], dd = Math.hypot(vx, vy) || 1, sc;
+        if (mag > 0.25) sc = Math.acos(clamp((vx * ax + vy * ay) / (dd * mag), -1, 1)) + dd * 0.0004;
+        else { var od = 999; ia.q.forEach(function (q) { od = Math.min(od, Math.hypot(q[0] - ia.p[i][0], q[1] - ia.p[i][1])); }); sc = -od + dd * 0.05; }
+        if (sc < bs) { bs = sc; k = i; }
+      }
+    }
+    if (k == null || k === h) return;
+    var rp = ia.p[k], dist = Math.hypot(rp[0] - hp[0], rp[1] - hp[1]) || 1, bi = -1, bp = 0;
+    ia.q.forEach(function (q, jj) {
+      var t = clamp(((q[0] - hp[0]) * (rp[0] - hp[0]) + (q[1] - hp[1]) * (rp[1] - hp[1])) / (dist * dist), 0, 1), m = Math.hypot(q[0] - (hp[0] + (rp[0] - hp[0]) * t), q[1] - (hp[1] + (rp[1] - hp[1]) * t));
+      if (m < 26 && t > 0.12) { var pr = (1 - m / 26) * 0.5 * [0.85, 1, 1.3][ia.d.tac[2]] * clamp(1 + (lr(ia.du[jj]) - lr(ia.ou[h])) * 0.01, 0.6, 1.5); if (pr > bp && Math.random() < pr) { bp = pr; bi = jj; } }
+    });
+    var tgt = bi >= 0 ? 'd' : 'o', T = (bi >= 0 ? Math.hypot(ia.q[bi][0] - hp[0], ia.q[bi][1] - hp[1]) : dist) / 560 + 0.06;
+    ia.pt = { k: k, T: T, t: 0, int: bi, tgt: tgt, from: [hp[0] + 10, hp[1] + 4] }; ia.st = 'pass';
+    var bl = $('lvBall'); if (bl) bl.classList.add('nodr');
+    if (L.run) sndNoise('bandpass', 2400, 3, 0.03, 0.005, 0.1);
+  }
+  function lvIShotP(ia, sh, dist, three, cd) {
+    var o = ia.o, adv = lvUnit(o) - lvUnit(ia.d) + (L.pos === 0 ? L.hb : -L.hb) + (ia.def ? -1 : 1) * [-1.7, 0, 1.7][S.int];
+    var b = three ? 0.345 : dist < 45 ? 0.64 : dist < 130 ? 0.56 - (dist - 45) * 0.0006 : 0.47 - (dist - 130) * 0.0012;
+    b += adv * KADV + (lr(sh) - lvUnit(o)) * (three ? 0.0014 : 0.0018) + (three ? (sh.tr.three - 1) * 0.05 : 0);
+    b += cd < 20 ? -0.17 : cd < 38 ? -0.09 : cd < 65 ? -0.03 : cd < 100 ? 0 : 0.045;
+    if (ia.cont === 2) b += 0.05; if (ia.fast) b += 0.03; if (!ia.def && IJ.sprint) b -= 0.03;
+    return clamp(b, 0.08, three ? 0.55 : 0.82);
+  }
+  function lvIShoot(tq, tl) {
+    var ia = L && L.ia; if (!ia || ia.st !== 'live') return;
+    var mt0 = $('lvMeter'); if (mt0) mt0.hidden = true;
+    var o = ia.o, d = ia.d, ou = ia.ou, du = ia.du, h = ia.h, sh = ou[h], p = ia.p[h], dist = Math.hypot(RIM[0] - p[0], RIM[1] - p[1]), three = lvIThree(p[0], p[1]), cd = ia.cd, ci = ia.ci || 0;
+    var ev = L.ev = { s: ia.att, sh: sh, k: 'shot', made: false, three: three, as: null, f: null, stl: null, reb: null, rbOff: false, fast: ia.fast, cont: ia.cont };
+    L.evN++; L.drawn = L.evN;
+    var pts = three ? 3 : 2, made = Math.random() < clamp(lvIShotP(ia, sh, dist, three, cd) + (tq || 0), 0.03, 0.97);
+    var blk = !three && cd < 28 && dist < 150 && Math.random() < 0.085 ? du[ci] : null; if (blk) made = false;
+    var foul = !blk && Math.random() < (three ? 0.035 : (dist < 120 ? 0.17 : 0.07) + (cd < 32 ? 0.05 : 0));
+    var asst = ia.lastPass && ia.gt - ia.lastPass.gt < 2.6 && ia.lastPass.from !== sh ? ia.lastPass.from : null;
+    if (foul) {
+      var f2 = lvFoul(d, du); ev.made = made; ev.k = made ? 'shot' : 'ft';
+      if (made) { sh.st.fga++; sh.st.fgm++; sh.st.pts += pts; if (three) { sh.st.tpa++; sh.st.tpm++; } lvScoreAdd(o, d, pts); say(sh.ab + ' scores and is fouled by ' + f2.ab + '! One free throw.', 'hot'); if (ia.def) lvFT(o, d, sh, 1); else ia.ft = 1; }
+      else { say(f2.ab + ' fouls ' + sh.ab + ' on the shot (' + f2.st.pf + '). ' + (three ? 3 : 2) + ' free throws.'); if (ia.def) lvFT(o, d, sh, three ? 3 : 2); else ia.ft = three ? 3 : 2; }
+    } else {
+      sh.st.fga++; if (three) sh.st.tpa++;
+      if (made) {
+        ev.made = true; sh.st.fgm++; sh.st.pts += pts; if (three) sh.st.tpm++;
+        if (asst) { asst.st.ast++; ev.as = asst; }
+        lvScoreAdd(o, d, pts);
+        say((ia.fast ? 'Fast break! ' : ia.cont === 2 ? 'Putback! ' : '') + (three ? oneOf(['{n} hits a three', '{n} from downtown, good!', '{n} drains the three']) : oneOf(['{n} scores inside', '{n} finishes at the rim', '{n} hits a jumper', '{n} with the floater', '{n} drives and scores'])).replace('{n}', sh.ab) + (asst ? ' (assist ' + asst.ab + ')' : '') + '.', three ? 'hot' : '');
+        L.pos = 1 - L.pos;
+      } else {
+        if (blk) blk.st.blk++;
+        var rb = lvReb(o, d, 0.27);
+        say(blk ? blk.ab + ' blocks ' + sh.ab + '! Rebound ' + rb.r.ab + '.' : sh.ab + ' misses ' + (three ? 'a three' : 'the shot') + '. ' + (rb.off ? 'Offensive rebound ' : 'Rebound ') + rb.r.ab + '.');
+      }
+    }
+    if (ia.ft) { ia.fl = { a: [p[0] + 10, p[1] + 4], b: [849, 320], t: 0, T: 1 }; lvIFtStart(ia); return; }
+    var land = ev.made ? [869, 320] : [849 + (Math.random() - 0.5) * 10, 320 + (Math.random() - 0.5) * 36];
+    if (blk) land = [p[0] + 18, p[1] + (Math.random() - 0.5) * 30];
+    ia.st = 'shot'; ia.fl = { a: [p[0] + 10, p[1] + 4], b: land, t: 0, T: blk ? 0.28 : 0.5 + dist / 650 };
+    var bl = $('lvBall'); if (bl) { bl.classList.add('nodr'); if (!blk) { bl.classList.remove('arc'); void bl.getBoundingClientRect(); bl.style.animationDuration = ia.fl.T.toFixed(2) + 's'; bl.classList.add('arc'); } }
+    lvIMsg(ia.def ? (ev.made ? 'They score' : blk ? 'You blocked it!' : foul ? 'Foul on us' : 'They missed') : (tl ? tl + ' ' : '') + (ev.made ? (three ? 'THREE!' : 'GOOD!') : blk ? 'Blocked!' : foul ? 'Fouled!' : 'Missed'));
+  }
+  function lvIBall(ia) {
+    var h = ia.p[ia.h], f;
+    if (ia.st === 'pass') { var pt = ia.pt, a = pt.from, b = pt.tgt === 'd' ? ia.q[pt.int] : ia.p[pt.k]; f = clamp(pt.t / pt.T, 0, 1); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
+    if (ia.st === 'shot') { var s = ia.fl; f = clamp(s.t / s.T, 0, 1); return [s.a[0] + (s.b[0] - s.a[0]) * f, s.a[1] + (s.b[1] - s.a[1]) * f]; }
+    if (ia.st === 'after') { var b2 = ia.fl.b; if (ia.rb) { var rp = (ia.rb.off ? ia.p : ia.q)[ia.rb.i]; f = clamp(ia.at / 0.3, 0, 1); return [b2[0] + (rp[0] - b2[0]) * f, b2[1] + (rp[1] - b2[1]) * f]; } return b2; }
+    if (ia.st === 'to' && ia.ts >= 0) return [ia.q[ia.ts][0] + 9, ia.q[ia.ts][1] + 3];
+    return [h[0] + 10, h[1] + 4];
+  }
+  function lvIDraw(ia) {
+    if (!$('lvSvg')) return;
+    var R = ia.right, mx = function (x) { return R ? x : 940 - x; }, ball = lvIBall(ia), bx = mx(ball[0]), by = ball[1], i;
+    [[ia.att, ia.ou, ia.p, 0], [1 - ia.att, ia.du, ia.q, 1]].forEach(function (sd) {
+      for (i = 0; i < 5; i++) {
+        var g = $('d' + sd[0] + '_' + i), x = sd[1][i], p = sd[2][i]; if (!g || !x || !p) continue;
+        g.style.display = ''; lvIdent(g, x);
+        var px = mx(p[0]), py = p[1]; g.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)';
+        var tx, ty;
+        if (sd[3] === 1) { var m = ia.p[i]; tx = m ? mx(m[0]) : bx; ty = m ? m[1] : by; }
+        else if (i === ia.h && ia.st === 'live' && (Math.abs(ia.fvx) + Math.abs(ia.fvy) > 0.1) && (ia.def || lvIDirMag() > 0.15)) { tx = px + ia.fvx * 60; ty = py + ia.fvy * 60; }
+        else if (i === ia.h) { tx = mx(RIM[0]); ty = RIM[1]; }
+        else { tx = bx; ty = by; }
+        var ang = Math.atan2(ty - py, tx - px) * 180 / Math.PI, pa = g.__a == null ? ang : g.__a, dg = ((ang - pa + 540) % 360) - 180; g.__a = pa + dg * 0.35;
+        var fc = g.querySelector('.fc'); if (fc) fc.style.transform = 'rotate(' + g.__a.toFixed(0) + 'deg)';
+        var rg = g.querySelector('.hl');
+        if (rg) { var on = sd[3] === 0 && i === ia.h && (ia.st === 'live' || ia.st === 'pass' || ia.st === 'warm' || ia.st === 'ft' || ia.st === 'aim'); if (ia.def) on = sd[3] === 1 && i === ia.ud && ia.st !== 'to'; rg.setAttribute('stroke', ia.def ? '#ffd60a' : ia.cd > 55 ? '#2ecc71' : ia.cd > 28 ? '#ffd60a' : '#e74c3c'); rg.setAttribute('opacity', on ? 1 : 0); }
+      }
+    });
+    if (CAMF) { var cm = $('cam'); if (cm) { var tcx = -clamp(bx - 320, 0, 300); ia.cx = ia.cx == null ? tcx : ia.cx + (tcx - ia.cx) * 0.1; cm.style.transition = 'none'; cm.style.transform = 'translateX(' + ia.cx.toFixed(1) + 'px)'; } }
+    var bg = $('lvBallG'); if (bg) bg.style.transform = 'translate(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px)';
+  }
+  function lvIDirMag() { var d = lvIDir(); return Math.hypot(d[0], d[1]); }
+  function lvIFinish() {
+    var ia = L && L.ia; if (!ia) return;
+    cancelAnimationFrame(ia.raf); L.ia = null; lvIPad(false); var cm0 = $('cam'); if (cm0) cm0.style.transition = '';
+    var bl = $('lvBall'); if (bl) { bl.style.animationDuration = ''; bl.classList.remove('nodr'); }
+    var ph = L.phase; lvAfter();
+    if (ph === 'play' && L.phase !== 'play') { sndTone(215, 1.0, 'sawtooth', 0.05); sndNoise('bandpass', 700, 0.5, 0.1, 0.2, 1.4); }
+    lvUpdate();
+    if (L && L.phase !== 'play') lvStop(); else if (L && L.run) { if (lvTimer) clearInterval(lvTimer); lvTimer = null; if (L.phase === 'play') { lvTick(); if (L && L.run && !L.ia) lvArm(); } }
+    sndBed(lvBedLevel());
+  }
+  function lvIAbort() {
+    var ia = L && L.ia; if (!ia) return;
+    if (ia.st === 'ft') { var g = 0; while (ia.st === 'ft' && g++ < 5) { ia.nx = 0.25; lvIFtShot(); } }
+    if (ia.st === 'shot' || ia.st === 'after' || ia.st === 'to') { lvIFinish(); return; }
+    cancelAnimationFrame(ia.raf); L.ia = null; lvIPad(false);
   }
   function lvSettleOf(r) {
     r.lvs.forEach(function (x) { settle(x.ti, x.mult, x.mins); });
@@ -1008,8 +1406,12 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (a === 'lv-start') { var fx = fixtureFor(); if (fx) { L = lvNew(fx); renderLive(); window.scrollTo(0, 0); } return; }
     if (!L) return;
     if (a === 'lv-go') { if (L.phase === 'over') return; if (L.run) lvStop(); else lvGo(); lvUpdate(); }
-    else if (a === 'lv-cam') { CAMF = !CAMF; try { localStorage.setItem('els_cam', CAMF ? '1' : '0'); } catch (e) {} var sv = $('lvSvg'); if (sv) sv.setAttribute('viewBox', CAMF ? '0 0 640 620' : '0 0 940 620'); lvCamSet(); lvUpdate(); }
-    else if (a === 'lv-sp') { L.speed = parseInt(b.getAttribute('data-v'), 10); if (L.run) lvArm(); lvUpdate(); }
+    else if (a === 'lv-cam') { CAMF = !CAMF; try { localStorage.setItem('els_cam', CAMF ? '1' : '0'); } catch (e) {} var sv = $('lvSvg'); if (sv) sv.setAttribute('viewBox', lvVB()); lvCamSet(); lvUpdate(); }
+    else if (a === 'lv-sp') { L.speed = parseInt(b.getAttribute('data-v'), 10); if (L.speed === 2) lvIAbort(); if (L.run) lvArm(); lvUpdate(); }
+    else if (a === 'lv-fs') { lvFsApply(!L.fs); }
+    else if (a === 'lv-met') { METER = !METER; try { localStorage.setItem('els_met', METER ? '1' : '0'); } catch (e) {} lvUpdate(); }
+    else if (a === 'lv-def') { DEFN = !DEFN; try { localStorage.setItem('els_def', DEFN ? '1' : '0'); } catch (e) {} if (!DEFN && L.ia && L.ia.def) { lvIAbort(); if (L.run) lvArm(); } lvUpdate(); }
+    else if (a === 'lv-ply') { PLY = !PLY; try { localStorage.setItem('els_ply', PLY ? '1' : '0'); } catch (e) {} if (!PLY && L.ia && !L.ia.def) { lvIAbort(); if (L.run) lvArm(); } lvUpdate(); }
     else if (a === 'lv-tac') { lvUser().tac[parseInt(b.getAttribute('data-k'), 10)] = parseInt(b.getAttribute('data-v'), 10); lvUpdate(); }
     else if (a === 'lv-auto') { L.auto = !L.auto; lvUpdate(); }
     else if (a === 'lv-to') {
@@ -1020,6 +1422,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     else if (a === 'lv-pl') {
       var u = lvUser(), i = parseInt(b.getAttribute('data-i'), 10), x = u.ro[i];
       if (!x || x.out) return;
+      if (L.ia) { lvIMsg('Subs after this play'); return; }
       if (L.sel < 0) L.sel = i;
       else if (L.sel === i) L.sel = -1;
       else { var y = u.ro[L.sel]; if (y.on !== x.on) { lvSwap(u, x.on ? y : x, x.on ? x : y); L.auto = false; L.sel = -1; } else L.sel = i; }
@@ -1028,10 +1431,10 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     else if (a === 'lv-sq') lvSkip('quarter');
     else if (a === 'lv-sh') lvSkip('half');
     else if (a === 'lv-se') lvSkip('end');
-    else if (a === 'lv-leave') { lvStop(); L.confirm = true; renderLive(); }
+    else if (a === 'lv-leave') { lvIAbort(); lvStop(); L.confirm = true; renderLive(); }
     else if (a === 'lv-stay') { L.confirm = false; renderLive(); }
     else if (a === 'lv-snd') { SND.on = !SND.on; try { localStorage.setItem('els_snd', SND.on ? '1' : '0'); } catch (e) {} if (SND.on) { sndInit(); sndBed(L.run ? lvBedLevel() : 0.012); } else sndBed(0); lvUpdate(); }
-    else if (a === 'lv-quit') { lvStop(); sndBed(0); L = null; render(); window.scrollTo(0, 0); }
+    else if (a === 'lv-quit') { lvIAbort(); lvStop(); sndBed(0); L = null; render(); window.scrollTo(0, 0); }
     else if (a === 'lv-done') { sndBed(0); lvCommit(); render(); autosave(); window.scrollTo(0, 0); }
   }
   function lvUser() { return L.sd[0].user ? L.sd[0] : L.sd[1]; }
@@ -1175,10 +1578,10 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     };
     for (s = 0; s < 2; s++) for (i = 0; i < 5; i++) {
       var c = lvCol(s), dark = lum(c) > 0.6;
-      dots += '<g class="dot" id="d' + s + '_' + i + '"><ellipse cx="2" cy="6" rx="17" ry="14" fill="#000" opacity="0.3"/><g class="fc"><g class="sw" style="animation-delay:-' + (Math.random() * 1.4).toFixed(2) + 's"><ellipse class="skn" cx="8" cy="-14" rx="9" ry="3.6" fill="#d9a273"/><ellipse class="skn" cx="8" cy="14" rx="9" ry="3.6" fill="#d9a273"/><ellipse class="bd" rx="8" ry="15.5" fill="' + c + '" stroke="' + (dark ? '#222' : '#fff') + '" stroke-width="1.6"/><ellipse rx="8" ry="15.5" fill="url(#shine)"/><circle class="skn" cx="1.5" r="7.5" fill="#d9a273"/><circle class="hair" cx="-1.5" r="6.2" fill="#1d1410"/></g></g><circle class="hl" r="24" fill="none" stroke="#000" stroke-width="4" opacity="0"/><text class="no" text-anchor="middle" y="31" font-size="15" font-weight="800" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke"></text></g>';
+      dots += '<g class="dot" id="d' + s + '_' + i + '"><ellipse cx="2" cy="6" rx="17" ry="14" fill="#000" opacity="0.3"/><g class="fc"><g class="sw" style="animation-delay:-' + (Math.random() * 1.4).toFixed(2) + 's"><ellipse class="skn" cx="8" cy="-14" rx="9" ry="3.6" fill="#d9a273"/><ellipse class="skn" cx="8" cy="14" rx="9" ry="3.6" fill="#d9a273"/><ellipse class="bd" rx="8" ry="15.5" fill="' + c + '" stroke="' + (dark ? '#222' : '#fff') + '" stroke-width="1.6"/><ellipse rx="8" ry="15.5" fill="url(#shine)"/><circle class="skn" cx="1.5" r="7.5" fill="#d9a273"/><circle class="hair" cx="-1.5" r="6.2" fill="#1d1410"/></g></g><circle class="hl" r="24" fill="none" stroke="#000" stroke-width="4" opacity="0"/><text class="no" text-anchor="middle" y="31" font-size="15" font-weight="800" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke"></text><text class="pn" text-anchor="middle" y="46" font-size="12" font-weight="800" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke"></text></g>';
     }
     var led = ''; for (i = 0; i < 4; i++) led += '<text x="' + (20 + i * 235) + '" y="75" font-size="11" font-weight="700" letter-spacing="3" fill="#ffd9a0">EUROLEAGUE \u00b7 ' + esc(T[L.fx.h].s) + ' \u00b7 </text>';
-    return '<svg id="lvSvg" viewBox="' + (CAMF ? '0 0 640 620' : '0 0 940 620') + '" role="img" aria-label="Basketball court with the players and the crowd"><defs><radialGradient id="shine" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+    return '<svg id="lvSvg" viewBox="' + lvVB() + '" role="img" aria-label="Basketball court with the players and the crowd"><defs><radialGradient id="shine" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
       '<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.12"/></linearGradient><radialGradient id="vig" cx="50%" cy="50%" r="70%"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient></defs>' +
       '<rect width="940" height="620" fill="#141a33"/><g id="cam" style="transform:translateX(' + (CAMF ? -150 : 0) + 'px)">' + lvCrowd() + '<rect x="14" y="64" width="912" height="14" fill="#0b0f20"/>' + led + '<rect x="14" y="562" width="912" height="14" fill="#0b0f20"/><text x="30" y="573" font-size="11" font-weight="700" letter-spacing="3" fill="#ffd9a0" id="lvLed">' + esc(T[L.fx.h].n.toUpperCase()) + ' \u00b7 EUROLEAGUE \u00b7 ' + esc(T[L.fx.a].n.toUpperCase()) + ' \u00b7 EUROLEAGUE \u00b7 ' + esc(T[L.fx.h].n.toUpperCase()) + '</text>' +
       '<rect x="20" y="80" width="900" height="480" rx="6" fill="#d9a55f"/><g>' + (function () { var t = '', k, j; for (k = 0; k < 30; k++) { t += '<rect x="20" y="' + (80 + k * 16) + '" width="900" height="16" fill="' + (k % 2 ? '#7a4a1a' : '#fff') + '" opacity="0.06"/><line x1="20" x2="920" y1="' + (80 + k * 16) + '" y2="' + (80 + k * 16) + '" stroke="#5a3410" stroke-opacity="0.2"/>'; for (j = 0; j < 3; j++) { var jx = 20 + hh('pj' + k + '_' + j, 2) * 880; t += '<line x1="' + jx.toFixed(0) + '" x2="' + jx.toFixed(0) + '" y1="' + (80 + k * 16) + '" y2="' + (96 + k * 16) + '" stroke="#5a3410" stroke-opacity="0.25"/>'; } } return t; })() + '</g><rect x="20" y="80" width="900" height="480" rx="6" fill="url(#gloss)"/>' +
@@ -1188,7 +1591,21 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       '<g id="lvBallG" style="transform:translate(470px,320px)"><ellipse cx="3" cy="5" rx="9" ry="7" fill="#000" opacity="0.3"/><g id="lvBall"><g class="dr"><circle r="9" fill="#e8651a" stroke="#3a1805" stroke-width="1.5"/><path d="M-9 0H9M0 -9V9M-6.4 -6.4Q-2 0 -6.4 6.4M6.4 -6.4Q2 0 6.4 6.4" stroke="#3a1805" stroke-width="1.1" fill="none"/></g></g></g></g></svg>';
   }
   var SKIN = ['#f1c9a5', '#d9a273', '#a8744a', '#7a4d2f', '#4a2e1c'];
-  function lvCamSet() { var c = $('cam'); if (c) c.style.transform = 'translateX(' + (CAMF ? (L.cr == null ? -150 : L.cr ? -300 : 0) : 0) + 'px)'; }
+  function lvVB() { var fs = L && L.fs; return CAMF ? (fs ? '0 85 640 470' : '0 0 640 620') : (fs ? '0 85 940 470' : '0 0 940 620'); }
+  function lvMiniSet() { var m = $('lvMini'); if (m && L) m.textContent = T[L.sd[0].ti].s + ' ' + L.sd[0].score + ' - ' + L.sd[1].score + ' ' + T[L.sd[1].ti].s + '   ' + qLabel(L.q) + ' ' + lvClock(L.clock); }
+  function lvFsApply(on) {
+    var ar = document.querySelector('.arena'); if (!L) return; L.fs = on; if (!ar) return;
+    ar.classList.toggle('fs', on); document.body.style.overflow = on ? 'hidden' : '';
+    var sv = $('lvSvg'); if (sv) sv.setAttribute('viewBox', lvVB()); lvCamSet();
+    var fb = ar.querySelector('.fsb'); if (fb) fb.textContent = on ? 'Exit full screen' : 'Full screen';
+    try {
+      if (on) { if (ar.requestFullscreen) ar.requestFullscreen().catch(function () {}); if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); }
+      else { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {}); if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }
+    } catch (e) {}
+    lvMiniSet();
+  }
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} if (L && L.fs) lvFsApply(false); } });
+  function lvCamSet() { var c = $('cam'); if (c) c.style.transform = 'translateX(' + (CAMF && !(L && L.fs) ? (L.cr == null ? -150 : L.cr ? -300 : 0) : 0) + 'px)'; }
   /* each possession is acted out in short steps: set-up, the shot, the rebound */
   var BASEPOS = [[650, 320], [735, 195], [735, 445], [858, 122], [858, 518]];
   function lvLayout(play) {
@@ -1260,7 +1677,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
           var g = $('d' + s + '_' + i), x = list[i], p = pos[i]; if (!g) continue;
           if (!x || !p) { g.style.display = 'none'; continue; }
           var px = mx(p[0]), py = p[1]; g.style.display = ''; g.style.transform = 'translate(' + px.toFixed(0) + 'px,' + py.toFixed(0) + 'px)';
-          if (g.__n !== x.n) { g.__n = x.n; var ne = g.querySelector('.no'); if (ne) ne.textContent = String(1 + Math.floor(hh(x.n, 3) * 30)); var sk = SKIN[Math.floor(hh(x.n, 5) * 5)], sl = g.querySelectorAll('.skn'); for (var z = 0; z < sl.length; z++) sl[z].setAttribute('fill', sk); var hr = g.querySelector('.hair'); if (hr) hr.setAttribute('opacity', hh(x.n, 6) < 0.18 ? 0 : 1); }
+          if (g.__n !== x.n) { g.__n = x.n; var ne = g.querySelector('.no'); if (ne) ne.textContent = String(1 + Math.floor(hh(x.n, 3) * 30)); var pn = g.querySelector('.pn'); if (pn) pn.textContent = surname(x.n); var sk = SKIN[Math.floor(hh(x.n, 5) * 5)], sl = g.querySelectorAll('.skn'); for (var z = 0; z < sl.length; z++) sl[z].setAttribute('fill', sk); var hr = g.querySelector('.hair'); if (hr) hr.setAttribute('opacity', hh(x.n, 6) < 0.18 ? 0 : 1); }
           var tx = hs === 0 ? mx(869) : mx(f.ball[0]), ty = hs === 0 ? 320 : f.ball[1], ang = Math.atan2(ty - py, tx - px) * 180 / Math.PI, pa = g.__a == null ? ang : g.__a, dg = ((ang - pa + 540) % 360) - 180; g.__a = pa + dg;
           var fc = g.querySelector('.fc'); if (fc) fc.style.transform = 'rotate(' + g.__a.toFixed(0) + 'deg)';
           var rg = g.querySelector('.hl'), hl = ev && f.mark && ev.sh === x ? (f.mark === 2 ? (ev.made ? '#2ecc71' : '#e74c3c') : '#ffd60a') : ev && ev.f === x ? '#ffd60a' : null;
@@ -1316,12 +1733,12 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       '<div class="row"><button data-act="lv-sq">Skip quarter</button><button data-act="lv-sh">Skip half</button><button data-act="lv-se">Sim to end</button></div>' +
       '<p class="sub">The game pauses at the end of every quarter.</p></div>' +
       '<div class="lvhint" id="lvHint" hidden></div>' +
-      '<div class="card"><div class="lab" style="padding:0 0 6px">Coach</div><div class="row"><button id="lvTO" data-act="lv-to">Timeout</button><button id="lvAuto" data-act="lv-auto"></button><button id="lvSnd" data-act="lv-snd"></button><button id="lvCam" data-act="lv-cam"></button></div>' +
+      '<div class="card"><div class="lab" style="padding:0 0 6px">Coach</div><div class="row"><button id="lvTO" data-act="lv-to">Timeout</button><button id="lvPly" data-act="lv-ply"></button><button id="lvDef" data-act="lv-def"></button><button id="lvMet" data-act="lv-met"></button><button id="lvAuto" data-act="lv-auto"></button><button id="lvSnd" data-act="lv-snd"></button><button id="lvCam" data-act="lv-cam"></button></div>' +
       TACS.map(function (t, k) { return '<div class="tac"><span>' + t[0] + '</span><div class="seg">' + t[1].map(function (n, v) { return '<button data-act="lv-tac" data-k="' + k + '" data-v="' + v + '">' + n + '</button>'; }).join('') + '</div></div>'; }).join('') +
       '<p class="sub">Fast pace and aggressive defence tire players out. Inside shots draw fouls, threes are riskier. Swapping a player yourself turns Auto subs off.</p></div>';
-    var ar = L.arena, arena = '<div class="arena"><div class="arinfo"><b>' + esc(ar.name) + '</b><i id="lvPlay" class="playtag" hidden></i><span>' + ar.att.toLocaleString('en-US') + ' fans of ' + ar.cap.toLocaleString('en-US') + ' \u00b7 ' + ar.mood + '</span></div>' + lvCourtHTML() + '</div>';
+    var ar = L.arena, arena = '<div class="arena"><div class="arinfo"><b>' + esc(ar.name) + '</b><i id="lvPlay" class="playtag" hidden></i><span>' + ar.att.toLocaleString('en-US') + ' fans of ' + ar.cap.toLocaleString('en-US') + ' \u00b7 ' + ar.mood + '</span><button class="fsb" data-act="lv-fs">Full screen</button></div>' + lvCourtHTML() + lvPadHTML() + '</div>';
     el.innerHTML = '<div class="lv">' + top + '<div class="lvgrid"><div class="lvl">' + score + arena + ctl + '</div><div class="lvr"><div class="card"><h3 style="margin:0">Play by play</h3><div class="feed" id="lvFeed"></div></div><div class="card"><div id="lvPl"></div></div><div class="card" id="lvOpp"></div></div></div></div>';
-    L.plSig = ''; L.drawn = -1; lvUpdate(true);
+    L.plSig = ''; L.drawn = -1; if (L.phase === 'over' && L.fs) { L.fs = false; try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} } if (L.fs) lvFsApply(true); lvUpdate(true); lvPadInit();
   }
   function lvOnHTML(i) {
     var s = L.sd[i];
@@ -1340,6 +1757,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (qs) qs.innerHTML = '<table><tr><th></th>' + L.sd[0].qs.map(function (_, k) { return '<th>' + qLabel(k + 1) + '</th>'; }).join('') + '</tr>' + L.sd.map(function (s) { return '<tr><td>' + T[s.ti].s + '</td>' + s.qs.map(function (v) { return '<td>' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     var g = $('lvGo');
     if (g) g.textContent = L.phase === 'pre' ? 'Tip off' : L.phase === 'qbreak' ? (L.q > 4 ? 'Start overtime' : 'Start ' + qLabel(L.q)) : L.run ? 'Pause' : 'Resume';
+    var fg = $('lvFsGo'); if (fg && g) fg.textContent = g.textContent; lvMiniSet();
     var sp = document.querySelectorAll('[data-act="lv-sp"]');
     for (var k = 0; k < sp.length; k++) sp[k].className = parseInt(sp[k].getAttribute('data-v'), 10) === L.speed ? 'on' : '';
     var fe = $('lvFeed');
@@ -1351,6 +1769,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     var to = $('lvTO'); if (to) { to.textContent = 'Timeout (' + us.to + ')'; to.disabled = us.to < 1 || L.phase !== 'play'; }
     var cm = $('lvCam'); if (cm) cm.textContent = 'Camera: ' + (CAMF ? 'Follow' : 'Full court');
     var sn = $('lvSnd'); if (sn) sn.textContent = 'Sound: ' + (SND.on ? 'On' : 'Off');
+    var mtb = $('lvMet'); if (mtb) mtb.textContent = 'Shot meter: ' + (METER ? 'On' : 'Off');
+    var df = $('lvDef'); if (df) df.textContent = 'You defend: ' + (DEFN ? 'On' : 'Off');
+    var pl = $('lvPly'); if (pl) pl.textContent = 'You play: ' + (PLY ? 'On' : 'Off');
     var au = $('lvAuto'); if (au) au.textContent = 'Auto subs: ' + (L.auto ? 'On' : 'Off');
     var hn = $('lvHint'), ht = lvHint(); if (hn) { hn.hidden = !ht; hn.textContent = ht; }
   }
@@ -1375,8 +1796,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       s.games.map(function (g) { return gameRow(g); }).join('') + '</div>';
   }
   function head() {
-    if (!S) return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>Euroleague sim</h1></div></header>';
-    return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>Euroleague sim</h1></div>' +
+    if (!S) return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>EL manager</h1></div></header>';
+    return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>EL manager</h1></div>' +
       '<div class="meta">' + seasonLabel() + '<br>Budget <b>' + fmt(S.money) + '</b><br>Titles <b>' + S.titles + '</b></div></header>';
   }
   function flashHTML() { return flash ? '<div class="note">' + esc(flash) + '</div>' : ''; }
@@ -1738,7 +2159,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
 
   document.addEventListener('keydown', function (e) {
     if (!S || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (L) { if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); lvAct('lv-go'); } return; }
+    if (L) { if (L.ia && lvIKey(e, true)) return; if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); lvAct('lv-go'); } return; }
     var tg = e.target && e.target.tagName;
     if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return;
     var keys = { '1': 'play', '2': 'table', '3': 'squad', '4': 'market', '5': 'offers', '6': 'menu' };
@@ -1746,6 +2167,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     else if ((e.key === 'n' || e.key === 'N') && tab === 'play') { var nb = document.querySelector('[data-act="next"]'); if (nb) { e.preventDefault(); nb.click(); } }
   });
 
+  document.addEventListener('keyup', function (e) { if (L && L.ia) lvIKey(e, false); });
   document.addEventListener('visibilitychange', function () { if (document.hidden && L && L.run) { lvStop(); lvUpdate(); } });
   /* The phone's Back button walks back through tabs before it leaves the app. */
   function navPush() { try { history.pushState({ tab: tab, sub: sub }, ''); } catch (e) {} }
