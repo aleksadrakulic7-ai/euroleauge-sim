@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0a1630">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>EL manager</title>
+<title>BBM</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -177,6 +177,10 @@ button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); 
 .playtag { font-style: normal; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; background: #f26a21; color: #fff; border-radius: 999px; padding: 2px 10px; }
 @keyframes crowd { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-9px); } 60% { transform: translateY(2px); } }
 @media (prefers-reduced-motion: reduce) { #lvSvg .dot, #lvSvg #lvBallG { transition: none; } #lvSvg .cr.cheer, #lvSvg .fl, #lvSvg .sw, #lvSvg .dr, #lvSvg .cr, #lvSvg #lvBall.arc, #lvSvg .swish { animation: none; } }
+.lgrow { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } .lgcard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; border: 0; border-radius: 18px; padding: 20px; color: #fff; min-height: 170px; } .lgcard b { font-size: 2rem; letter-spacing: 0.01em; } .lgcard span { font-weight: 600; opacity: 0.95; } .lgcard small { opacity: 0.8; font-size: 0.8rem; } .lgcard i { margin-top: auto; font-style: normal; font-weight: 800; background: rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 14px; }
+.lgcard.nba { background: linear-gradient(135deg, #1d428a, #c8102e); } .lgcard.el { background: linear-gradient(135deg, #f26a21, #1b2a6b); }
+.pickbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; } .pickbar b { font-size: 1.05rem; }
+.tierh { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; opacity: 0.65; margin: 14px 2px 2px; } .tier { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
 #lvPad { position: absolute; inset: 0; pointer-events: none; z-index: 5; } #lvPad[hidden] { display: none; }
 #lvJoy { position: absolute; left: 12px; bottom: 12px; width: 112px; height: 112px; border-radius: 50%; background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.4); pointer-events: auto; touch-action: none; }
 #lvKnob { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255,255,255,0.6); pointer-events: none; }
@@ -259,7 +263,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
 (function () {
   /* Clubs and rosters of the 2026-27 season, as listed in early December. "Name|78" is my own score,
      "Name|e14.5" is a score worked out from this season's efficiency average. No score means 66. */
-  var TEAMS = [
+  var TEAMS_EL = [
     { n: 'Real Madrid', s: 'MAD', c: '#e9e9ef', p: 'Theo Maledon|e21.6;Walter Tavares|e14.5;Andrés Feliz|e13.6;Facundo Campazzo|e12.9;Sergio Llull|74;Nick Smith Jr.|72;Alberto Abalde|72;Timothé Luwawu-Cabarrot|76;Gabriele Procida|72;Gabriel Deck|74;Mikael Jantunen|70;Jaime Pradilla|66;Usman Garuba|72;Chuma Okeke|72;Damian Jones|70;Olivier Sarr|70;Max Shulga|68' },
     { n: 'FC Barcelona', s: 'BAR', c: '#a50044', p: 'Kevin Punter|e13.7;Justin Robinson|e12.6;Josh Nebo|e12.1;Juan Núñez|74;Dario Brizuela|72;Tyrese Martin|74;Justin Minaya|70;Stanley Umude|72;Joel Parra|68;Tosan Evbuomwan|72;Olivier Nkamhoua|74;Olek Balcerowski|74;Yoan Makoundou|68' },
     { n: 'Olympiacos', s: 'OLY', c: '#d7191c', p: 'Sasha Vezenkov|e23.0;Evan Fournier|e13.5;Jean Montero|80;Nikola Milutinov|80;Tyler Dorsey|78;Cory Joseph|72;Codi Miller-McIntyre|77;Kostas Papanikolaou|74;Tyson Ward|70;Omiros Netzipoglou|68;Mbaye Ndiaye|68;Tyrique Jones|72;Donta Hall|70;Nikos Plotas|64' },
@@ -281,11 +285,46 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     { n: 'Žalgiris', s: 'ZAL', c: '#1b7a3a', p: 'Jonas Valančiūnas|e18.7;Ąžuolas Tubelis|e16.5;Carsen Edwards|e11.6;Maodo Lo|76;Nigel Williams-Goss|72;Saben Lee|74;Dovydas Giedraitis|68;Deividas Sirvydis|68;Sterling Brown|72;Marius Grigonis|72;Edgaras Ulanovas|66;Arnas Butkevičius|64;Dustin Sleva|68;Marek Blaževič|66;Kaodirichi Akobundu-Ehiogu|62' },
     { n: 'Dubai Basketball', s: 'DUB', c: '#b8860b', p: 'Mfiondu Kabengele|e17.3;Dwayne Bacon|e15.6;Filip Petrušev|e12.2;Elie Okobo|e12.1;Thomas Walkup|74;McKinley Wright IV|74;Klemen Prepelič|72;Dzanan Musa|76;Jaron Blossomgame|70;Justin Anderson|70;Awudu Abass|64;Tornike Shengelia|76;Davis Bertans|70;Mamadi Diakite|64;Mam Jaiteh|66;Kenan Kamenjaš|60' }
   ];
+  var TEAMS_NBA = [
+    { n: "Atlanta Hawks", s: "ATL", c: "#e03a3e", p: "Trae Young|88;Jalen Johnson|88;Dyson Daniels|82;Kristaps Porziņģis|80;CJ McCollum|77;Onyeka Okongwu|77;Jonathan Kuminga|76;Nickeil Alexander-Walker|75;Zaccharie Risacher|72;Luke Kennard|70;Vit Krejci|68;Asa Newell|68;Mouhamed Gueye|66" },
+    { n: "Boston Celtics", s: "BOS", c: "#007a33", p: "Jayson Tatum|93;Jaylen Brown|91;Derrick White|83;Payton Pritchard|80;Anfernee Simons|78;Sam Hauser|74;Neemias Queta|74;Xavier Tillman|70;Luka Garza|70;Baylor Scheierman|70;Josh Minott|66;Jordan Walsh|66;Hugo González|66;Ron Harper Jr.|64" },
+    { n: "Brooklyn Nets", s: "BKN", c: "#2b2b30", p: "Michael Porter Jr.|82;Cam Thomas|80;Nic Claxton|77;Day'Ron Sharpe|72;Egor Dëmin|72;Noah Clowney|72;Terance Mann|72;Ziaire Williams|70;Haywood Highsmith|68;Tyrese Martin|68;Danny Wolf|68;Drake Powell|66;Nolan Traore|66;Ben Saraf|64" },
+    { n: "Charlotte Hornets", s: "CHA", c: "#1d8cab", p: "LaMelo Ball|88;Brandon Miller|84;Miles Bridges|80;Kon Knueppel|80;Collin Sexton|78;Tre Mann|74;Josh Green|72;Nick Richards|70;Moussa Diabaté|70;Grant Williams|70;Ryan Kalkbrenner|70;Tidjane Salaün|68;Liam McNeeley|66" },
+    { n: "Chicago Bulls", s: "CHI", c: "#ce1141", p: "Josh Giddey|82;Nikola Vučević|80;Coby White|78;Matas Buzelis|78;Ayo Dosunmu|76;Patrick Williams|74;Isaac Okoro|72;Kevin Huerter|72;Zach Collins|72;Tre Jones|72;Jalen Smith|70;Jevon Carter|70;Noa Essengue|66;Leonard Miller|66" },
+    { n: "Cleveland Cavaliers", s: "CLE", c: "#860038", p: "Donovan Mitchell|91;Evan Mobley|87;Darius Garland|84;Jarrett Allen|82;Ty Jerome|79;Sam Merrill|76;Caris LeVert|76;Max Strus|74;Jaylon Tyson|74;Dean Wade|72;Craig Porter Jr.|70;Lonzo Ball|68;Thomas Bryant|66" },
+    { n: "Dallas Mavericks", s: "DAL", c: "#0053bc", p: "Anthony Davis|90;Kyrie Irving|88;Cooper Flagg|80;Dereck Lively II|78;PJ Washington|78;Daniel Gafford|76;Klay Thompson|74;Naji Marshall|74;D'Angelo Russell|74;Max Christie|74;Caleb Martin|70;Ryan Nembhard|68;Brandon Williams|66;Dwight Powell|66" },
+    { n: "Denver Nuggets", s: "DEN", c: "#fec524", p: "Nikola Jokić|98;Jamal Murray|87;Aaron Gordon|82;Christian Braun|80;Cameron Johnson|78;Jonas Valančiūnas|78;Peyton Watson|76;Tim Hardaway Jr.|72;Bruce Brown|72;Zeke Nnaji|68;Julian Strawther|68;Hunter Tyson|66;Spencer Jones|66;Jalen Pickett|66" },
+    { n: "Detroit Pistons", s: "DET", c: "#c8102e", p: "Cade Cunningham|91;Jalen Duren|82;Ausar Thompson|80;Tobias Harris|77;Duncan Robinson|76;Malik Beasley|76;Isaiah Stewart|74;Jaden Ivey|74;Ron Holland|72;Daniss Jenkins|70;Marcus Sasser|70;Paul Reed|66;Javonte Green|66;Chaz Lanier|64" },
+    { n: "Golden State Warriors", s: "GSW", c: "#1d428a", p: "Stephen Curry|92;Jimmy Butler|86;Draymond Green|76;Brandin Podziemski|78;Moses Moody|76;Al Horford|76;Buddy Hield|74;De'Anthony Melton|72;Gary Payton II|70;Quinten Post|70;Trayce Jackson-Davis|70;Gui Santos|70;Will Richard|68;Kevon Looney|66" },
+    { n: "Houston Rockets", s: "HOU", c: "#b3102e", p: "Kevin Durant|92;Alperen Şengün|87;Amen Thompson|84;Jabari Smith Jr.|80;Fred VanVleet|80;Reed Sheppard|76;Tari Eason|76;Steven Adams|72;Clint Capela|72;Dorian Finney-Smith|72;Josh Okogie|68;Jeff Green|66;Aaron Holiday|66;Jae'Sean Tate|66" },
+    { n: "Indiana Pacers", s: "IND", c: "#fdbb30", p: "Pascal Siakam|85;Tyrese Haliburton|88;Andrew Nembhard|80;Bennedict Mathurin|78;Aaron Nesmith|77;T.J. McConnell|76;Obi Toppin|74;Jarace Walker|72;Ben Sheppard|70;Isaiah Jackson|70;Jay Huff|70;Taylor Hendricks|66;Johnny Furphy|66;Kam Jones|64" },
+    { n: "Los Angeles Clippers", s: "LAC", c: "#12376a", p: "Kawhi Leonard|88;James Harden|86;Ivica Zubac|80;Bradley Beal|78;John Collins|76;Brook Lopez|74;Bogdan Bogdanović|74;Kris Dunn|72;Derrick Jones Jr.|72;Nicolas Batum|68;Cam Christie|66;Kobe Brown|64;Jordan Miller|62" },
+    { n: "Los Angeles Lakers", s: "LAL", c: "#552583", p: "Luka Dončić|96;LeBron James|90;Austin Reaves|85;Deandre Ayton|78;Rui Hachimura|76;Marcus Smart|74;Jake LaRavia|72;Jarred Vanderbilt|70;Dalton Knecht|70;Gabe Vincent|68;Jaxson Hayes|68;Maxi Kleber|66;Adou Thiero|64;Bronny James|62" },
+    { n: "Memphis Grizzlies", s: "MEM", c: "#5d76a9", p: "Ja Morant|88;Jaren Jackson Jr.|86;Zach Edey|76;Santi Aldama|76;Jaylen Wells|74;GG Jackson|74;Scotty Pippen Jr.|72;Cedric Coward|72;Vince Williams Jr.|72;Brandon Clarke|72;Walter Clayton Jr.|70;Jock Landale|68;Cam Spencer|68;Javon Small|62" },
+    { n: "Miami Heat", s: "MIA", c: "#98002e", p: "Bam Adebayo|88;Tyler Herro|84;Norman Powell|82;Andrew Wiggins|78;Kel'el Ware|78;Jaime Jaquez Jr.|76;Davion Mitchell|74;Nikola Jović|72;Simone Fontecchio|70;Pelle Larsson|68;Dru Smith|66;Keshad Johnson|62;Vladislav Goldin|62" },
+    { n: "Milwaukee Bucks", s: "MIL", c: "#00471b", p: "Giannis Antetokounmpo|95;Myles Turner|80;Kevin Porter Jr.|78;Bobby Portis|76;Ryan Rollins|76;Kyle Kuzma|74;Gary Trent Jr.|74;AJ Green|72;Taurean Prince|70;Gary Harris|66;Jericho Sims|66;Andre Jackson Jr.|66;Cormac Ryan|62" },
+    { n: "Minnesota Timberwolves", s: "MIN", c: "#236192", p: "Anthony Edwards|92;Julius Randle|84;Rudy Gobert|82;Jaden McDaniels|80;Naz Reid|78;Donte DiVincenzo|76;Mike Conley|76;Terrence Shannon Jr.|74;Rob Dillingham|70;Joan Beringer|66;Julian Phillips|66;Jaylen Clark|66;Bones Hyland|66" },
+    { n: "New Orleans Pelicans", s: "NOP", c: "#85714d", p: "Zion Williamson|86;Trey Murphy III|82;Dejounte Murray|76;Herb Jones|76;Jordan Poole|76;Derik Queen|74;Saddiq Bey|74;Jeremiah Fears|72;Yves Missi|72;Jose Alvarado|72;Bryce McGowens|66;Karlo Matković|66;Micah Peavy|64" },
+    { n: "New York Knicks", s: "NYK", c: "#f58426", p: "Jalen Brunson|91;Karl-Anthony Towns|89;Mikal Bridges|82;OG Anunoby|82;Josh Hart|78;Mitchell Robinson|76;Miles McBride|76;Jordan Clarkson|74;Guerschon Yabusele|72;Jeremy Sochan|70;Landry Shamet|68;Ariel Hukporti|66;Tyler Kolek|64;Mohamed Diawara|62" },
+    { n: "Oklahoma City Thunder", s: "OKC", c: "#007ac1", p: "Shai Gilgeous-Alexander|97;Jalen Williams|87;Chet Holmgren|85;Isaiah Hartenstein|80;Lu Dort|78;Alex Caruso|78;Cason Wallace|76;Ajay Mitchell|76;Isaiah Joe|74;Aaron Wiggins|74;Jaylin Williams|72;Kenrich Williams|66;Thomas Sorber|66;Nikola Topić|64" },
+    { n: "Orlando Magic", s: "ORL", c: "#0077c0", p: "Paolo Banchero|88;Franz Wagner|86;Desmond Bane|84;Jalen Suggs|80;Wendell Carter Jr.|76;Anthony Black|76;Tristan da Silva|72;Moritz Wagner|72;Jonathan Isaac|70;Goga Bitadze|70;Cole Anthony|70;Jett Howard|64;Noah Penda|64;Jase Richardson|64" },
+    { n: "Philadelphia 76ers", s: "PHI", c: "#006bb6", p: "Joel Embiid|90;Tyrese Maxey|89;VJ Edgecombe|80;Paul George|80;Kelly Oubre Jr.|76;Quentin Grimes|76;Jared McCain|72;Andre Drummond|70;Dominick Barlow|70;Adem Bona|68;Kyle Lowry|66;Eric Gordon|66;Trendon Watford|66;Justin Edwards|64" },
+    { n: "Phoenix Suns", s: "PHX", c: "#e56020", p: "Devin Booker|90;Jalen Green|80;Mark Williams|78;Dillon Brooks|78;Grayson Allen|76;Collin Gillespie|74;Ryan Dunn|72;Oso Ighodaro|72;Royce O'Neale|72;Jordan Goodwin|68;Khaman Maluach|68;Rasheer Fleming|64;Isaiah Livers|62" },
+    { n: "Portland Trail Blazers", s: "POR", c: "#d1242b", p: "Deni Avdija|86;Shaedon Sharpe|80;Donovan Clingan|80;Jerami Grant|78;Scoot Henderson|76;Toumani Camara|76;Jrue Holiday|76;Matisse Thybulle|70;Robert Williams III|68;Kris Murray|68;Rayan Rupert|66;Blake Wesley|64;Jabari Walker|64;Yang Hansen|62" },
+    { n: "Sacramento Kings", s: "SAC", c: "#5a2d81", p: "Domantas Sabonis|87;DeMar DeRozan|80;Zach LaVine|80;Keegan Murray|78;Malik Monk|78;Dennis Schröder|76;Russell Westbrook|72;Keon Ellis|72;Precious Achiuwa|68;Devin Carter|68;Nique Clifford|68;Maxime Raynaud|66;Doug McDermott|66;Drew Eubanks|66" },
+    { n: "San Antonio Spurs", s: "SAS", c: "#8d969c", p: "Victor Wembanyama|95;De'Aaron Fox|86;Stephon Castle|82;Devin Vassell|78;Dylan Harper|76;Luke Kornet|76;Keldon Johnson|74;Julian Champagnie|74;Harrison Barnes|72;Kelly Olynyk|70;Carter Bryant|66;Lindy Waters III|64;Bismack Biyombo|62" },
+    { n: "Toronto Raptors", s: "TOR", c: "#a0132c", p: "Scottie Barnes|86;Brandon Ingram|83;RJ Barrett|82;Immanuel Quickley|80;Jakob Poeltl|78;Gradey Dick|74;Ochai Agbaji|72;Collin Murray-Boyles|72;Jamal Shead|70;Sandro Mamukelashvili|70;Jonathan Mogbo|66;Ja'Kobe Walter|66;Jamison Battle|64" },
+    { n: "Utah Jazz", s: "UTA", c: "#f9a01b", p: "Lauri Markkanen|87;Keyonte George|80;Walker Kessler|80;Jusuf Nurkić|74;Ace Bailey|74;Kyle Filipowski|72;Svi Mykhailiuk|70;Isaiah Collier|70;Brice Sensabaugh|70;Georges Niang|70;John Konchar|66;Cody Williams|66;Oscar Tshiebwe|60" },
+    { n: "Washington Wizards", s: "WAS", c: "#e31837", p: "Alex Sarr|76;Kyshawn George|74;Bilal Coulibaly|74;Tre Johnson|72;Corey Kispert|72;Bub Carrington|70;Khris Middleton|70;Marvin Bagley III|70;Malcolm Brogdon|70;Will Riley|66;Dillon Jones|66;Anthony Gill|64;Justin Champagnie|64;Jaden Hardy|66" }
+  ];
+  var TEAMS = TEAMS_EL;
+  var LG = 'el', LNAME = 'Euroleague', CUR = '\u20ac', pickLg = false;
   var N = 20, ROUNDS = 38, MIN_SQUAD = 10, MAX_SQUAD = 18, WIN_BONUS = 50, SPONSOR = 1500;
   /* Minutes for the ten players in the rotation, in lineup order. Five starters, five bench. */
   var MINS = [31, 29, 28, 26, 24, 18, 15, 12, 10, 7];
   /* Prize money in thousands of euros for each final place, 1st to 20th. */
-  var PRIZE = [6000, 4000, 3000, 2600, 2000, 1800, 1600, 1400, 1000, 900, 800, 700, 600, 550, 500, 450, 400, 350, 300, 250];
+  var PRIZE_NBA = [8000, 5500, 4000, 3200, 2600, 2200, 1900, 1700, 1500, 1300, 1200, 1100, 1000, 900, 850, 800, 750, 700, 650, 600, 550, 500, 450, 400, 350, 300, 280, 260, 240, 220];
+  var PRIZE_EL = [6000, 4000, 3000, 2600, 2000, 1800, 1600, 1400, 1000, 900, 800, 700, 600, 550, 500, 450, 400, 350, 300, 250], PRIZE = PRIZE_EL;
   var INT_NAMES = ['Rest', 'Normal', 'Push'];
   var INT_CAP = [
     'Rest: team rating \u22123 this time, players recover faster.',
@@ -304,7 +343,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   function lum(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
-  function fmt(k) { var neg = k < 0; k = Math.abs(k); return (neg ? '\u2212' : '') + (k >= 1000 ? '\u20ac' + String(+(k / 1000).toFixed(2)) + 'M' : '\u20ac' + k + 'k'); }
+  function fmt(k) { var neg = k < 0; k = Math.abs(k); return (neg ? '\u2212' : '') + (k >= 1000 ? CUR + String(+(k / 1000).toFixed(2)) + 'M' : CUR + k + 'k'); }
   function value(r) { return clamp(round50(120 * Math.pow(1.16, r - 60)), 50, 40000); }
   function surname(full) {
     var parts = full.split(' '), last = parts.pop();
@@ -343,6 +382,11 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     });
     recompute();
   }
+  function setLeague(k) {
+    LG = k === 'nba' ? 'nba' : 'el'; TEAMS = LG === 'nba' ? TEAMS_NBA : TEAMS_EL; N = TEAMS.length; ROUNDS = LG === 'nba' ? 82 : 2 * (N - 1); WIN_BONUS = LG === 'nba' ? 25 : 50;
+    PRIZE = LG === 'nba' ? PRIZE_NBA : PRIZE_EL; ARENA = LG === 'nba' ? ARENA_NBA : ARENA_EL; LNAME = LG === 'nba' ? 'NBA' : 'Euroleague'; CUR = LG === 'nba' ? '$' : '\u20ac';
+    buildWorld();
+  }
   buildWorld();
   function find(name) {
     for (var i = 0; i < T.length; i++) for (var k = 0; k < T[i].pl.length; k++) if (T[i].pl[k].n === name) return { t: i, p: T[i].pl[k] };
@@ -356,8 +400,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       '<text x="20" y="31" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="12.5" letter-spacing="0.5" fill="' + fg + '">' + t.s + '</text></svg>';
   }
 
-  function makeSchedule() {
-    var arr = shuffle(T.map(function (_, i) { return i; })), rounds = [];
+  function rrPass(arr) {
+    var rounds = [];
     for (var r = 0; r < N - 1; r++) {
       var games = [];
       for (var i = 0; i < N / 2; i++) {
@@ -368,9 +412,22 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       rounds.push(games);
       arr = [arr[0], arr[N - 1]].concat(arr.slice(1, N - 1));
     }
-    var second = rounds.map(function (g) { return g.map(function (p) { return [p[1], p[0]]; }); });
-    return rounds.concat(second);
+    return rounds;
   }
+  function makeSchedule() {
+    var ids = T.map(function (_, i) { return i; }), rounds = rrPass(shuffle(ids));
+    var second = rounds.map(function (g) { return g.map(function (p) { return [p[1], p[0]]; }); }), all = rounds.concat(second);
+    if (ROUNDS > all.length) all = all.concat(shuffle(rrPass(shuffle(ids))).slice(0, ROUNDS - all.length));
+    return all;
+  }
+  var EAST = 'ATL BOS BKN CHA CHI CLE DET IND MIA MIL NYK ORL PHI TOR WAS'.split(' ');
+  function confOf(i) { return EAST.indexOf(T[i].s) > -1 ? 0 : 1; }
+  function NB() { return LG === 'nba' && S && S.nf; }
+  function RW() { return LG === 'nba' ? 'Game' : 'Round'; }
+  function rk(t) { return S.seeds.indexOf(t); }
+  function confSeeds(c) { return S.seeds.filter(function (t) { return confOf(t) === c; }); }
+  function rankOf(i) { var o = order(); if (NB()) { var c = confOf(i); o = o.filter(function (t) { return confOf(t) === c; }); } return o.indexOf(i) + 1; }
+  function cTag(i) { return NB() ? (confOf(i) ? ' West' : ' East') : ''; }
 
   function addLedger(text, amt) { S.ledger.unshift({ t: text, a: amt }); if (S.ledger.length > 40) S.ledger.length = 40; }
 
@@ -379,7 +436,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     T.forEach(function (t) { t.pl.forEach(function (p) { p.pts = 0; p.gp = 0; }); });
     var c = carry || {};
     S = { me: me, round: 0, sched: makeSchedule(), rec: T.map(function () { return { w: 0, l: 0, pf: 0, pa: 0 }; }),
-      stage: 'regular', int: 1, auto: c.auto !== false, lineup: c.lineup ? c.lineup.slice() : [], seeds: [], post: {}, log: [], last: null, champ: null,
+      stage: 'regular', int: 1, auto: c.auto !== false, lineup: c.lineup ? c.lineup.slice() : [], seeds: [], post: {}, log: [], last: null, champ: null, nf: LG === 'nba' ? 1 : 0,
       money: c.money != null ? c.money : 6000 + Math.round((T[me].r - 70) * 300), titles: c.titles || 0,
       tt: c.tt || T.map(function () { return 0; }), form: T.map(function () { return []; }), offers: [], oid: 0, neg: null, nego: null, ask: {}, lock: {}, ledger: c.ledger || [], bonus: 0, prize: null };
     if (c.money != null) { S.money += SPONSOR; addLedger('Season sponsors', SPONSOR); }
@@ -452,9 +509,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   function drain() { recompute(); }
 
-  function series(hi, lo) {
-    var games = [], wh = 0, wl = 0, pat = [hi, hi, lo, lo, hi];
-    while (wh < 3 && wl < 3) {
+  function series(hi, lo, n) {
+    var need = n === 7 ? 4 : 3, games = [], wh = 0, wl = 0, pat = n === 7 ? [hi, hi, lo, lo, hi, lo, hi] : [hi, hi, lo, lo, hi];
+    while (wh < need && wl < need) {
       var home = pat[games.length], away = home === hi ? lo : hi;
       var g = sim(home, away, false); games.push(g);
       if (winnerOf(g) === hi) wh++; else wl++;
@@ -471,7 +528,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     delete g.live; delete g.pog;
   }
   function playRound() {
-    var label = 'Round ' + (S.round + 1);
+    var label = RW() + ' ' + (S.round + 1);
     var res = S.sched[S.round].map(function (p) { return sim(p[0], p[1], false); });
     res.forEach(function (g) {
       var h = S.rec[g.h], a = S.rec[g.a];
@@ -485,7 +542,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     S.round++; drain();
     S.offers = S.offers.filter(function (o) { return o.exp > S.round; });
     if (S.nego && !getOffer(S.nego.id)) S.nego = null;
-    if (S.round === ROUNDS) { S.seeds = order(); S.stage = 'playin'; S.offers = []; S.nego = null; S.neg = null; }
+    if (S.round === ROUNDS) { S.seeds = order(); if (NB()) S.cs = [confSeeds(0), confSeeds(1)]; S.stage = 'playin'; S.offers = []; S.nego = null; S.neg = null; }
     else { if (S.offers.length < 4 && Math.random() < 0.35) makeOffer(); if (Math.random() < 0.75) aiDeals(Math.random() < 0.35 ? 2 : 1); }
   }
   function piG1() { if (!S.post.pre1) S.post.pre1 = sim(S.seeds[6], S.seeds[7], false); return S.post.pre1; }
@@ -535,12 +592,97 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     S.prize = { place: place, amt: amt, bonus: S.bonus };
     if (S.champ === S.me) S.titles++;
   }
+  var NST = { playoffs: 'First round', semis: 'Conference semi-finals', cf: 'Conference finals', final: 'The Finals' };
+  var NKEY = { playoffs: 'r1', semis: 'r2', cf: 'r3', final: 'fin' }, NNEXT = { playoffs: 'semis', semis: 'cf', cf: 'final', final: 'done' };
+  function nbaPairs(st) {
+    var p = S.post, out = [];
+    function ord(a, b) { return rk(a) < rk(b) ? [a, b] : [b, a]; }
+    if (st === 'playoffs') [0, 1].forEach(function (c) { var q = p.qs[c]; out.push([q[0], q[7]], [q[3], q[4]], [q[2], q[5]], [q[1], q[6]]); });
+    else if (st === 'semis') [0, 1].forEach(function (c) { var w = p.r1.slice(c * 4, c * 4 + 4).map(function (x) { return x.winner; }); out.push(ord(w[0], w[1]), ord(w[2], w[3])); });
+    else if (st === 'cf') [0, 1].forEach(function (c) { out.push(ord(p.r2[c * 2].winner, p.r2[c * 2 + 1].winner)); });
+    else if (st === 'final') out.push(ord(p.r3[0].winner, p.r3[1].winner));
+    return out;
+  }
+  function piGame(c, k) {
+    S.post.pre = S.post.pre || {};
+    var key = c + '_' + k, s = S.cs[c];
+    if (!S.post.pre[key]) S.post.pre[key] = k === 1 ? sim(s[6], s[7], false) : sim(s[8], s[9], false);
+    return S.post.pre[key];
+  }
+  function playInNBA() {
+    S.post.pi = []; S.post.qs = [];
+    [0, 1].forEach(function (c) {
+      var s = S.cs[c], lab = c ? 'West ' : 'East ';
+      var g1 = piGame(c, 1), w1 = winnerOf(g1), l1 = w1 === s[6] ? s[7] : s[6];
+      var g2 = piGame(c, 2), w2 = winnerOf(g2), g3 = sim(l1, w2, false), w3 = winnerOf(g3);
+      S.post.pi.push([[lab + '7th v 8th', g1], [lab + '9th v 10th', g2], [lab + 'last spot', g3]]);
+      S.post.qs.push([s[0], s[1], s[2], s[3], s[4], s[5], w1, w3]);
+    });
+    S.post.pre = {};
+    S.post.pi.forEach(function (c) { c.forEach(function (p) { logMine('Play-in', p[1]); }); });
+    S.last = { title: 'Play-in', labelled: S.post.pi[0].concat(S.post.pi[1]) };
+    S.stage = 'playoffs'; drain();
+  }
+  function finalPlacesNBA() {
+    var p = S.post, fin = p.fin, ru = fin.winner === fin.hi ? fin.lo : fin.hi;
+    function lose(arr) { return arr.map(function (x) { return x.winner === x.hi ? x.lo : x.hi; }).sort(function (a, b) { return rk(a) - rk(b); }); }
+    var piOut = [], inPo = p.qs[0].concat(p.qs[1]);
+    [0, 1].forEach(function (c) { S.cs[c].slice(6, 10).forEach(function (t) { if (p.qs[c].indexOf(t) < 0) piOut.push(t); }); });
+    piOut.sort(function (a, b) { return rk(a) - rk(b); });
+    var rest = S.seeds.filter(function (t) { return inPo.indexOf(t) < 0 && piOut.indexOf(t) < 0; });
+    return [S.champ, ru].concat(lose(p.r3), lose(p.r2), lose(p.r1), piOut, rest);
+  }
+  function playNbaStage() {
+    var st = S.stage, key = NKEY[st], ttl = NST[st];
+    var res = nbaPairs(st).map(function (pr) { return series(pr[0], pr[1], 7); });
+    res.forEach(function (x) { x.games.forEach(function (g, k) { logMine(ttl + ', game ' + (k + 1), g); }); });
+    S.post[key] = st === 'final' ? res[0] : res;
+    S.last = { title: ttl, series: res };
+    S.stage = NNEXT[st]; drain();
+    if (st === 'final') {
+      S.champ = res[0].winner; S.tt = S.tt || T.map(function () { return 0; }); S.tt[S.champ]++;
+      var place = finalPlacesNBA().indexOf(S.me) + 1, amt = PRIZE[place - 1];
+      S.money += amt; addLedger('Prize money, ' + ordinal(place) + ' place', amt);
+      if (S.bonus) addLedger('Win bonuses this season (already paid)', S.bonus);
+      S.prize = { place: place, amt: amt, bonus: S.bonus };
+      if (S.champ === S.me) S.titles++;
+    }
+  }
+  function stageFn() {
+    if (NB()) return { regular: playRound, playin: playInNBA, playoffs: playNbaStage, semis: playNbaStage, cf: playNbaStage, final: playNbaStage }[S.stage];
+    return { regular: playRound, playin: playIn, playoffs: playQF, semis: playSF, final: playFinal }[S.stage];
+  }
+  function fixtureNBA() {
+    var me = S.me, q = S.liveQ || [], st = S.stage, c = confOf(me);
+    if (st === 'playin') {
+      var sd = S.cs[c]; if (sd.slice(6, 10).indexOf(me) < 0) return null;
+      var i1 = me === sd[6] || me === sd[7], lb = c ? 'West play-in' : 'East play-in';
+      if (!q.length) return i1 ? { h: sd[6], a: sd[7], neutral: false, label: lb + ': 7th v 8th' } : { h: sd[8], a: sd[9], neutral: false, label: lb + ': 9th v 10th' };
+      if (q.length === 1) {
+        var won = winnerOf(q[0]) === me;
+        if (i1 && !won) return { h: me, a: winnerOf(piGame(c, 2)), neutral: false, label: lb + ': last playoff spot' };
+        if (!i1 && won) { var g1 = piGame(c, 1); return { h: winnerOf(g1) === sd[6] ? sd[7] : sd[6], a: me, neutral: false, label: lb + ': last playoff spot' }; }
+      }
+      return null;
+    }
+    if (!alive()) return null;
+    var pr = nbaPairs(st).filter(function (x) { return x[0] === me || x[1] === me; })[0], hi = pr[0], lo = pr[1], wh = 0, wl = 0;
+    q.forEach(function (r) { if (winnerOf(r) === hi) wh++; else wl++; });
+    if (wh >= 4 || wl >= 4) return null;
+    var home = [hi, hi, lo, lo, hi, lo, hi][q.length];
+    return { h: home, a: home === hi ? lo : hi, neutral: false, label: NST[st] + ', game ' + (q.length + 1) + (q.length ? ' (' + T[hi].s + ' ' + wh + '\u2013' + wl + ')' : '') };
+  }
   function next() {
-    ({ regular: playRound, playin: playIn, playoffs: playQF, semis: playSF, final: playFinal }[S.stage] || function () {})();
+    (stageFn() || function () {})();
     S.liveQ = [];
   }
   function alive() {
     var me = S.me;
+    if (NB()) {
+      if (S.stage === 'playin') return S.cs[confOf(me)].slice(6, 10).indexOf(me) > -1;
+      if (S.stage === 'regular' || S.stage === 'done') return false;
+      return nbaPairs(S.stage).some(function (x) { return x.indexOf(me) > -1; });
+    }
     if (S.stage === 'playin') return S.seeds.slice(6, 10).indexOf(me) > -1;
     if (S.stage === 'playoffs') return S.post.q.indexOf(me) > -1;
     if (S.stage === 'semis') return S.post.qf.some(function (s) { return s.winner === me; });
@@ -549,6 +691,16 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   function outcome() {
     var me = S.me, p = S.post;
+    if (NB()) {
+      function inS(a) { return a && a.some(function (x) { return x.hi === me || x.lo === me; }); }
+      if (S.champ === me) return 'Champions';
+      if (p.fin && (p.fin.hi === me || p.fin.lo === me)) return 'Lost the Finals';
+      if (inS(p.r3)) return 'Lost in the conference finals';
+      if (inS(p.r2)) return 'Lost in the second round';
+      if (inS(p.r1)) return 'Lost in the first round';
+      if (S.cs[confOf(me)].slice(6, 10).indexOf(me) > -1) return 'Out in the play-in';
+      return 'Missed the playoffs';
+    }
     if (S.champ === me) return 'Champions';
     if (p.final && (p.final.h === me || p.final.a === me)) return 'Lost the final';
     if (p.sf && p.sf.some(function (g) { return g.h === me || g.a === me; })) return 'Lost in the Final Four';
@@ -652,8 +804,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     S.nego = null;
     flash = T[o.from].n + ' pulled out. Your price was too high.';
   }
+  function isStar(p) { var f = find(p.n); return !!f && T[f.t].pl.slice().sort(function (a, b) { return cur(b) - cur(a); }).indexOf(p) < 2; }
   function getAsk(p) {
-    if (!S.ask[p.n]) S.ask[p.n] = round50(value(cur(p)) * (1.12 + Math.random() * 0.28));
+    if (!S.ask[p.n]) S.ask[p.n] = round50(value(cur(p)) * (1.3 + Math.random() * 0.4 + (isStar(p) ? 0.25 : 0)));
     return S.ask[p.n];
   }
   function startBuy(name) {
@@ -661,7 +814,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (!f || f.t === S.me) return;
     if (!windowOpen()) { flash = 'The transfer window is closed during the playoffs.'; return; }
     if (S.stage === 'regular' && (S.lock[name] || 0) > S.round) { flash = T[f.t].n + ' will not talk about ' + name + ' for a few rounds.'; return; }
-    if (T[f.t].pl.length <= MIN_SQUAD + 1) { flash = T[f.t].n + ' will not sell. Their squad is too thin.'; return; }
+    if (T[f.t].pl.slice().sort(function (a, b) { return cur(b) - cur(a); })[0] === f.p && cur(f.p) >= 80) { flash = T[f.t].n + ' say ' + name + ' is not for sale.'; return; }
+    if (T[f.t].pl.length <= MIN_SQUAD + 2) { flash = T[f.t].n + ' will not sell. Their squad is too thin.'; return; }
     if (T[S.me].pl.length >= MAX_SQUAD) { flash = 'Your squad is full (' + MAX_SQUAD + '). Sell someone first.'; return; }
     var ask = getAsk(f.p);
     S.neg = { name: name, ask: ask, offer: Math.max(50, round50(ask * 0.9)), tries: 0, msg: '' };
@@ -680,15 +834,15 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     }
     n.tries++;
     var ratio = n.offer / n.ask;
-    if (ratio >= 0.88) {
-      n.ask = Math.max(n.offer + 50, round50(n.offer + (n.ask - n.offer) * 0.5));
+    if (ratio >= 0.92) {
+      n.ask = Math.max(n.offer + 50, round50(n.offer + (n.ask - n.offer) * 0.7));
       S.ask[n.name] = n.ask;
       n.msg = T[f.t].n + ' counter with ' + fmt(n.ask) + '.';
       n.offer = n.ask;
-    } else if (ratio >= 0.7) n.msg = 'Not close. They want more than that.';
+    } else if (ratio >= 0.75) n.msg = 'Not close. They want more than that.';
     else n.msg = 'That offer is an insult.';
-    if (n.tries >= 4 && n.offer < n.ask) {
-      S.lock[n.name] = S.round + 3; S.neg = null;
+    if (n.tries >= 3 && n.offer < n.ask) {
+      S.lock[n.name] = S.round + 6; S.neg = null;
       flash = 'Talks about ' + n.name + ' broke down.';
     }
   }
@@ -711,21 +865,27 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     }
   };
   function progressText() {
-    if (S.stage === 'regular') return S.round ? 'Round ' + S.round + ' of ' + ROUNDS : 'Season start';
+    if (S.stage === 'regular') return S.round ? RW() + ' ' + S.round + ' of ' + ROUNDS : 'Season start';
+    if (NB()) return { playin: 'Play-in', playoffs: 'First round', semis: 'Conf. semi-finals', cf: 'Conf. finals', final: 'Finals', done: 'Season over' }[S.stage];
     return { playin: 'Play-in', playoffs: 'Playoffs', semis: 'Final Four', final: 'Final', done: 'Season over' }[S.stage];
   }
   function pack() {
     var doc = { meta: { club: T[S.me].n, season: seasonLabel(), prog: progressText(), money: S.money, ts: Date.now() },
-      d: JSON.stringify({ v: 1, seasonNo: seasonNo, T: T.map(function (t) { return t.pl.map(function (p) { return [p.n, p.r, p.pts, p.gp, p.f, p.e, p.r0, p.mins, p.g, p.x]; }); }), S: S }) };
+      d: JSON.stringify({ v: 1, lg: LG, seasonNo: seasonNo, T: T.map(function (t) { return t.pl.map(function (p) { return [p.n, p.r, p.pts, p.gp, p.f, p.e, p.r0, p.mins, p.g, p.x]; }); }), S: S }) };
     return doc;
   }
   function unpack(str) {
     var o = JSON.parse(str);
-    buildWorld();
+    setLeague(o.lg || 'el');
     o.T.forEach(function (arr, i) { T[i].pl = arr.map(function (x) { return { n: x[0], r: x[1], pts: x[2], gp: x[3], f: x[4] || 0, e: x[5] == null ? 100 : x[5], r0: x[6] == null ? x[1] : x[6], mins: x[7] || 0, g: x[8] || 0, x: x[9] || 0 }; }); });
     seasonNo = o.seasonNo; S = o.S;
     if (S.auto === undefined) S.auto = true;
     if (!S.lineup) S.lineup = [];
+    if (LG === 'nba' && S.nf === undefined) {
+      if (S.stage === 'regular') { S.nf = 1; while (S.sched.length < ROUNDS) S.sched = S.sched.concat(shuffle(rrPass(shuffle(T.map(function (_, i) { return i; })))).slice(0, ROUNDS - S.sched.length)); }
+      else if (S.stage === 'done') S.nf = 0;
+      else { S.nf = 1; S.seeds = order(); S.cs = [confSeeds(0), confSeeds(1)]; S.post = {}; S.stage = 'playin'; S.liveQ = []; }
+    }
     recompute();
     tab = 'play'; sel = '';
   }
@@ -757,10 +917,12 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
 
   /* ---------- live match ---------- */
   var L = null, lvTimer = null, LIVE_OV = null;
-  var HB = 3.2, KADV = 0.0042;
+  var HB = 3.2, KADV = 0.0042, OPPB = 4;
   var BIGS = {}, GUARDS = {};
   ['walter tavares', 'nikola milutinov', 'mathias lessort', 'josh nebo', 'jaime pradilla', 'usman garuba', 'olek balcerowski', 'yoan makoundou', 'donta hall', 'tyrique jones', 'moustapha fall', 'damian jones', 'olivier sarr', 'johannes thiemann', 'jonas valanciunas', 'daniel theis', 'alex len', 'ante zizic', 'kevarrius hayes', 'aliou diarra', 'moses wright', 'bruno fernando', 'daniel oturu', 'mfiondu kabengele', 'kenneth faried', 'johannes voigtmann', 'austin wiley', 'mam jaiteh', 'chris silva', 'armando bacot'].forEach(function (n) { BIGS[n] = 1; });
   ['theo maledon', 'andres feliz', 'facundo campazzo', 'sergio llull', 'kevin punter', 'justin robinson', 'juan nunez', 'dario brizuela', 'jean montero', 'tyler dorsey', 'cory joseph', 'kostas sloukas', 'sylvain francisco', 'kendrick nunn', 'jerian grant', 'shane larkin', 'wade baldwin iv', 'mike james', 'matthew strazel', 'patty mills', 'yam madar', 'vasilije micic', 'tj shorts', 'nadir hifi', 'markus howard', 'carlik jones', 'luca vildoza', 'marcus carr', 'rokas jokubaitis', 'lorenzo brown', 'jared butler', 'maodo lo', 'tremont waters', 'scottie wilbekin', 'devon dotson', 'frank ntilikina'].forEach(function (n) { GUARDS[n] = 1; });
+  ['nikola jokic', 'joel embiid', 'victor wembanyama', 'rudy gobert', 'bam adebayo', 'domantas sabonis', 'anthony davis', 'karl-anthony towns', 'deandre ayton', 'jarrett allen', 'evan mobley', 'clint capela', 'jonas valanciunas', 'ivica zubac', 'alperen sengun', 'chet holmgren', 'jakob poeltl', 'walker kessler', 'donovan clingan', 'mark williams', "kel'el ware", 'isaiah hartenstein', 'mitchell robinson', 'nic claxton', 'jalen duren', 'myles turner', 'brook lopez', 'al horford', 'steven adams', 'zach edey', 'jusuf nurkic', 'kristaps porzingis', 'nikola vucevic', 'giannis antetokounmpo', 'jaren jackson jr.', 'neemias queta', 'dereck lively ii', 'daniel gafford', 'ryan kalkbrenner', 'jay huff', 'luke kornet', 'andre drummond'].forEach(function (n) { BIGS[n] = 1; });
+  ['stephen curry', 'luka doncic', 'shai gilgeous-alexander', 'tyrese haliburton', 'trae young', 'ja morant', 'lamelo ball', "de'aaron fox", 'jalen brunson', 'tyrese maxey', 'darius garland', 'james harden', 'kyrie irving', 'devin booker', 'cade cunningham', 'fred vanvleet', 'jamal murray', 'immanuel quickley', 'derrick white', 'jrue holiday', 'dyson daniels', 'keyonte george', 'stephon castle', 'reed sheppard', 'josh giddey', 'coby white', 'cam thomas', 'scoot henderson', 'dejounte murray', 'andrew nembhard', 'payton pritchard', 'tj mcconnell', 't.j. mcconnell', 'kris dunn', 'dennis schroder', 'russell westbrook', 'mike conley', 'ty jerome', 'ajay mitchell', 'cason wallace', 'dylan harper', 'jeremiah fears'].forEach(function (n) { GUARDS[n] = 1; });
   function hh(s, k) { var h = (2166136261 ^ (k * 977)) >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return (h >>> 0) / 4294967296; }
   function trait(name) {
     var key = norm(name), a = BIGS[key] ? 0.85 : GUARDS[key] ? 0.12 : hh(name, 1), j = hh(name, 2), g = a < 0.4, b = a >= 0.72;
@@ -817,7 +979,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (s.user || true) say(x.ab + ' fouls out (' + x.st.pf + ' fouls).', 'ev');
   }
   function lvFT(o, d, sh, n) {
-    var made = 0, p = clamp(0.61 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), lastMade = false;
+    var made = 0, p = clamp(0.64 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), lastMade = false;
     for (var i = 0; i < n; i++) { sh.st.fta++; lastMade = Math.random() < p; if (lastMade) { sh.st.ftm++; sh.st.pts++; made++; lvScoreAdd(o, d, 1); } }
     say(sh.ab + ' makes ' + made + ' of ' + n + ' free throws.');
     if (lastMade) L.pos = 1 - L.pos; else lvReb(o, d, 0.14);
@@ -834,13 +996,13 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     L.evN++; L.ev = { s: L.pos, sh: null, k: 'x', made: false, three: false, as: null, f: null, stl: null, reb: null, rbOff: false, fast: !!L.fast && !L.cont, cont: L.cont };
     var fastB = L.ev.fast; L.fast = false;
     var o = L.sd[L.pos], d = L.sd[1 - L.pos], ou = lvOn(o), du = lvOn(d), cont = L.cont; L.cont = 0;
-    var adv = lvUnit(o) - lvUnit(d) + (L.pos === 0 ? L.hb : -L.hb) + (o.user ? [-1.7, 0, 1.7][S.int] : d.user ? -[-1.7, 0, 1.7][S.int] : 0);
+    var adv = lvUnit(o) - lvUnit(d) + (L.pos === 0 ? L.hb : -L.hb) + (o.user ? [-1.7, 0, 1.7][S.int] - OPPB : d.user ? -[-1.7, 0, 1.7][S.int] + OPPB : 0);
     var dt = d.tac[2], ot = o.tac, calmO = o.calm > 0 ? 1 : 0, calmD = d.calm > 0 ? 1 : 0;
     var dur = clamp((cont === 2 ? 6 : cont === 1 ? 11 : fastB ? 13 : 16.0) * [1.14, 1, 0.88][ot[0]] * [1.03, 1, 0.95][dt] + gauss() * 3, 2, 24);
     if (dur > L.clock) dur = L.clock;
     L.clock -= dur; L.t += dur; lvTime(dur);
     if (o.calm > 0) o.calm--; if (d.calm > 0) d.calm--;
-    if (cont !== 2 && Math.random() < clamp(0.19 - adv * 0.0009 + [-0.015, 0, 0.015][ot[0]] + [-0.02, 0, 0.035][dt] - calmO * 0.02 + calmD * 0.01, 0.05, 0.24)) {
+    if (cont !== 2 && Math.random() < clamp(0.17 - adv * 0.0009 + [-0.015, 0, 0.015][ot[0]] + [-0.02, 0, 0.035][dt] - calmO * 0.02 + calmD * 0.01, 0.05, 0.24)) {
       var th = pick(ou, wUse); th.st.to++; L.ev.sh = th; L.ev.k = 'to';
       var sl = Math.random() < 0.5 ? pick(du, wUse) : null; if (sl) { sl.st.stl++; L.fast = true; L.ev.stl = sl; }
       say(th.ab + ' turns it over' + (sl ? ', stolen by ' + sl.ab : '') + '.');
@@ -853,9 +1015,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       return;
     }
     var sh = pick(ou, wUse), three = cont !== 2 && Math.random() < clamp(0.30 * sh.tr.three * [0.7, 1, 1.35][ot[1]], 0.03, 0.65);
-    var p = (three ? 0.29 : 0.43) + adv * KADV + (lr(sh) - lvUnit(o)) * (three ? 0.0014 : 0.0018) + (cont === 2 ? 0.09 : 0) + (fastB ? 0.03 : 0) + calmO * 0.02 - calmD * 0.02 +
+    var p = (three ? 0.325 : 0.47) + adv * KADV + (lr(sh) - lvUnit(o)) * (three ? 0.0014 : 0.0018) + (cont === 2 ? 0.09 : 0) + (fastB ? 0.03 : 0) + calmO * 0.02 - calmD * 0.02 +
       (!three && ot[1] === 0 ? 0.008 : 0) + (three && ot[1] === 2 ? 0.012 : 0) + [0.012, 0, -0.006][dt];
-    p = clamp(p, 0.14, three ? 0.46 : 0.72);
+    p = clamp(p, 0.16, three ? 0.5 : 0.76);
     L.ev.sh = sh; L.ev.three = three; L.ev.k = 'shot'; L.ev.play = lvPlayName(L.ev, sh, three, cont);
     var made = Math.random() < p, foul = Math.random() < (three ? 0.04 : 0.2 + [-0.03, 0, 0.06][dt] + (ot[1] === 0 ? 0.03 : 0)), pts = three ? 3 : 2;
     if (foul) {
@@ -952,7 +1114,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     L.res = r;
   }
   function lvStop() { if (lvTimer) clearInterval(lvTimer); lvTimer = null; if (L) L.run = false; sndBed(0.012); }
-  var QL = 300, OTL = 120, QF = QL / 600, SPD = [2800, 1100, 260], CAMF = true; try { CAMF = localStorage.getItem('els_cam') !== '0'; } catch (e) {}
+  var QL = 480, OTL = 180, QF = QL / 600, SPD = [2800, 1100, 260], CAMF = true; try { CAMF = localStorage.getItem('els_cam') !== '0'; } catch (e) {}
   function lvArm() { if (lvTimer) clearInterval(lvTimer); lvTimer = setInterval(lvTick, SPD[L.speed]); }
   function lvTick() { if (!L || !L.run) { lvStop(); return; } if (L.ia) { if (lvTimer) clearInterval(lvTimer); lvTimer = null; return; } if (L.phase === 'play' && L.speed < 2 && (L.sd[L.pos].user ? PLY : DEFN)) { lvIStart(); return; } var ph = L.phase; lvStep(); if (ph === 'play' && L.phase !== 'play') { sndTone(215, 1.0, 'sawtooth', 0.05); sndNoise('bandpass', 700, 0.5, 0.1, 0.2, 1.4); } if (L && L.speed < 2) { lvCourtUpdate(); setTimeout(function () { if (L) lvUpdate(); }, SPD[L.speed] * 0.8); } else lvUpdate(); sndBed(lvBedLevel()); if (L && L.phase !== 'play') lvStop(); }
   function lvGo() {
@@ -976,7 +1138,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
 
   /* ---------- you play the attack ---------- */
   var PLY = true, DEFN = true, METER = true; try { METER = localStorage.getItem('els_met') !== '0'; PLY = localStorage.getItem('els_ply') !== '0'; DEFN = localStorage.getItem('els_def') !== '0'; } catch (e) {}
-  var GS = 2.2, RIM = [869, 320], IJ = { x: 0, y: 0, sprint: false, keys: {} }, SLOTS = [[735, 190], [735, 450], [858, 122], [822, 335]];
+  var GS = 2.5, RIM = [869, 320], IJ = { x: 0, y: 0, sprint: false, keys: {} }, SLOTS = [[735, 190], [735, 450], [858, 122], [822, 335]];
   function lvIThree(x, y) { return x <= 850 ? Math.hypot(869 - x, 320 - y) >= 214 : Math.abs(y - 320) >= 211; }
   function lvIdent(g, x) {
     if (g.__n === x.n) return; g.__n = x.n; var ne = g.querySelector('.no'); if (ne) ne.textContent = String(1 + Math.floor(hh(x.n, 3) * 30)); var pn = g.querySelector('.pn'); if (pn) pn.textContent = surname(x.n);
@@ -1183,7 +1345,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     var ia = L && L.ia; if (!ia || ia.st !== 'ft') return;
     if (ia.ftT > 0 && ia.fc < 0.4) return;
     var sh = ia.ou[ia.h], o = ia.o, d = ia.d, ev = L.ev, q = 1 - Math.min(1, Math.abs(ia.nx - 0.5) / 0.5);
-    var base = clamp(0.61 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), pr = clamp(base + (q - 0.5) * 0.35, 0.3, 0.97), m = Math.random() < pr;
+    var base = clamp(0.64 + sh.tr.ft * 0.2 + (lr(sh) - 70) * 0.0015, 0.45, 0.93), pr = clamp(base + (q - 0.5) * 0.35, 0.3, 0.97), m = Math.random() < pr;
     sh.st.fta++; if (m) { sh.st.ftm++; sh.st.pts++; lvScoreAdd(o, d, 1); ia.fm++; }
     ia.fi++; ia.fwait = 7; ia.fc = 0; ia.lastFt = m; lvIMsg(m ? 'Good!' : 'Missed'); ia.ftT = 0.4;
     if (L.run) lvSound({ k: 'shot', made: m, three: false, s: ia.att, sh: sh, f: null });
@@ -1268,10 +1430,11 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (L.run) sndNoise('bandpass', 2400, 3, 0.03, 0.005, 0.1);
   }
   function lvIShotP(ia, sh, dist, three, cd) {
-    var o = ia.o, adv = lvUnit(o) - lvUnit(ia.d) + (L.pos === 0 ? L.hb : -L.hb) + (ia.def ? -1 : 1) * [-1.7, 0, 1.7][S.int];
-    var b = three ? 0.30 : dist < 45 ? 0.57 : dist < 130 ? 0.49 - (dist - 45) * 0.0006 : 0.40 - (dist - 130) * 0.0012;
+    var o = ia.o, adv = lvUnit(o) - lvUnit(ia.d) + (L.pos === 0 ? L.hb : -L.hb) + (ia.def ? -1 : 1) * [-1.7, 0, 1.7][S.int] + (ia.def ? OPPB : -OPPB);
+    var b = three ? 0.335 : dist < 45 ? 0.63 : dist < 130 ? 0.54 - (dist - 45) * 0.0006 : 0.45 - (dist - 130) * 0.0012;
     b += adv * KADV + (lr(sh) - lvUnit(o)) * (three ? 0.0014 : 0.0018) + (three ? (sh.tr.three - 1) * 0.05 : 0);
-    b += cd < 20 ? -0.21 : cd < 38 ? -0.11 : cd < 65 ? -0.05 : cd < 100 ? -0.01 : 0.03;
+    b += cd < 20 ? -0.2 : cd < 38 ? -0.11 : cd < 65 ? -0.05 : cd < 100 ? -0.01 : 0.03;
+    b += ia.def ? 0.045 : -0.03;
     if (ia.cont === 2) b += 0.05; if (ia.fast) b += 0.03; if (!ia.def && IJ.sprint) b -= 0.03;
     return clamp(b, 0.08, three ? 0.55 : 0.82);
   }
@@ -1365,8 +1528,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     var me = S.me, f = null;
     if (S.stage === 'regular') {
       var pr = S.sched[S.round].filter(function (p) { return p[0] === me || p[1] === me; })[0];
-      return { h: pr[0], a: pr[1], neutral: false, label: 'Round ' + (S.round + 1) + ' of ' + ROUNDS };
+      return { h: pr[0], a: pr[1], neutral: false, label: RW() + ' ' + (S.round + 1) + ' of ' + ROUNDS };
     }
+    if (NB()) return fixtureNBA();
     var q = S.liveQ || [];
     if (S.stage === 'playin' && alive()) {
       var sd = S.seeds, i1 = me === sd[6] || me === sd[7];
@@ -1396,10 +1560,10 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   function lvCommit() {
     var r = L.res; lvStop(); lvSettleOf(r); delete r.lvs;
     S.liveQ = S.liveQ || []; S.liveQ.push(r);
-    var more = (S.stage === 'playin' || S.stage === 'playoffs') ? fixtureFor() : null;
+    var more = (NB() ? S.stage !== 'regular' : (S.stage === 'playin' || S.stage === 'playoffs')) ? fixtureFor() : null;
     L = null; tab = 'play'; sel = ''; flash = '';
     if (more) { flash = 'Game played. Your next game of this stage is ready to watch, or quick sim the rest.'; return; }
-    ({ regular: playRound, playin: playIn, playoffs: playQF, semis: playSF, final: playFinal }[S.stage] || function () {})();
+    (stageFn() || function () {})();
     S.liveQ = [];
   }
   function lvAct(a, b) {
@@ -1472,9 +1636,11 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
 
   /* ---- court and crowd ---- */
-  var ARENA = { MAD: ['Movistar Arena', 12500], BAR: ['Palau Blaugrana', 7500], OLY: ['Peace and Friendship Stadium', 12500], PAO: ['OAKA', 18000], MIL: ['Unipol Forum', 12500], ZAL: ['\u017dalgiris Arena', 15500], BAY: ['SAP Garden', 6500], BKN: ['Buesa Arena', 15000], VAL: ['Roig Arena', 15500], FEN: ['\u00dclker Sports Arena', 13000] };
+  var ARENA_EL = { MAD: ['Movistar Arena', 12500], BAR: ['Palau Blaugrana', 7500], OLY: ['Peace and Friendship Stadium', 12500], PAO: ['OAKA', 18000], MIL: ['Unipol Forum', 12500], ZAL: ['\u017dalgiris Arena', 15500], BAY: ['SAP Garden', 6500], BKN: ['Buesa Arena', 15000], VAL: ['Roig Arena', 15500], FEN: ['\u00dclker Sports Arena', 13000] };
+  var ARENA_NBA = {ATL: ["State Farm Arena", 16800], BOS: ["TD Garden", 19000], BKN: ["Barclays Center", 17700], CHA: ["Spectrum Center", 19100], CHI: ["United Center", 20900], CLE: ["Rocket Arena", 19400], DAL: ["American Airlines Center", 19200], DEN: ["Ball Arena", 19500], DET: ["Little Caesars Arena", 20000], GSW: ["Chase Center", 18100], HOU: ["Toyota Center", 18100], IND: ["Gainbridge Fieldhouse", 17900], LAC: ["Intuit Dome", 18000], LAL: ["Crypto.com Arena", 18900], MEM: ["FedExForum", 17800], MIA: ["Kaseya Center", 19600], MIL: ["Fiserv Forum", 17300], MIN: ["Target Center", 19000], NOP: ["Smoothie King Center", 16800], NYK: ["Madison Square Garden", 19800], OKC: ["Paycom Center", 18200], ORL: ["Kia Center", 18800], PHI: ["Wells Fargo Center", 20500], PHX: ["Footprint Center", 17600], POR: ["Moda Center", 19400], SAC: ["Golden 1 Center", 17600], SAS: ["Frost Bank Center", 18400], TOR: ["Scotiabank Arena", 19800], UTA: ["Delta Center", 18200], WAS: ["Capital One Arena", 20300]};
+  var ARENA = ARENA_EL;
   function lvArena(fx, fill) {
-    var a = fx.neutral ? ['Final Four arena', 15000] : (ARENA[T[fx.h].s] || ['Home arena', 10000]);
+    var a = fx.neutral ? [LG === 'nba' ? 'Finals arena' : 'Final Four arena', LG === 'nba' ? 19000 : 15000] : (ARENA[T[fx.h].s] || ['Home arena', 10000]);
     var att = Math.round(a[1] * fill / 50) * 50;
     return { name: a[0], cap: a[1], att: att, mood: fill > 0.94 ? 'Electric' : fill > 0.85 ? 'Loud' : fill > 0.74 ? 'Lively' : 'Quiet' };
   }
@@ -1580,10 +1746,10 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       var c = lvCol(s), dark = lum(c) > 0.6;
       dots += '<g class="dot" id="d' + s + '_' + i + '"><ellipse cx="2" cy="6" rx="17" ry="14" fill="#000" opacity="0.3"/><g class="fc"><g class="sw" style="animation-delay:-' + (Math.random() * 1.4).toFixed(2) + 's"><ellipse class="skn" cx="8" cy="-14" rx="9" ry="3.6" fill="#d9a273"/><ellipse class="skn" cx="8" cy="14" rx="9" ry="3.6" fill="#d9a273"/><ellipse class="bd" rx="8" ry="15.5" fill="' + c + '" stroke="' + (dark ? '#222' : '#fff') + '" stroke-width="1.6"/><ellipse rx="8" ry="15.5" fill="url(#shine)"/><circle class="skn" cx="1.5" r="7.5" fill="#d9a273"/><circle class="hair" cx="-1.5" r="6.2" fill="#1d1410"/></g></g><circle class="hl" r="24" fill="none" stroke="#000" stroke-width="4" opacity="0"/><text class="no" text-anchor="middle" y="31" font-size="15" font-weight="800" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke"></text><text class="pn" text-anchor="middle" y="46" font-size="12" font-weight="800" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke"></text></g>';
     }
-    var led = ''; for (i = 0; i < 4; i++) led += '<text x="' + (20 + i * 235) + '" y="75" font-size="11" font-weight="700" letter-spacing="3" fill="#ffd9a0">EUROLEAGUE \u00b7 ' + esc(T[L.fx.h].s) + ' \u00b7 </text>';
+    var led = ''; for (i = 0; i < 4; i++) led += '<text x="' + (20 + i * 235) + '" y="75" font-size="11" font-weight="700" letter-spacing="3" fill="#ffd9a0">' + LNAME.toUpperCase() + ' \u00b7 ' + esc(T[L.fx.h].s) + ' \u00b7 </text>';
     return '<svg id="lvSvg" viewBox="' + lvVB() + '" role="img" aria-label="Basketball court with the players and the crowd"><defs><radialGradient id="shine" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
       '<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.12"/></linearGradient><radialGradient id="vig" cx="50%" cy="50%" r="70%"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient></defs>' +
-      '<rect width="940" height="620" fill="#141a33"/><g id="cam" style="transform:translateX(' + (CAMF ? -150 : 0) + 'px)">' + lvCrowd() + '<rect x="14" y="64" width="912" height="14" fill="#0b0f20"/>' + led + '<rect x="14" y="562" width="912" height="14" fill="#0b0f20"/><text x="30" y="573" font-size="11" font-weight="700" letter-spacing="3" fill="#ffd9a0" id="lvLed">' + esc(T[L.fx.h].n.toUpperCase()) + ' \u00b7 EUROLEAGUE \u00b7 ' + esc(T[L.fx.a].n.toUpperCase()) + ' \u00b7 EUROLEAGUE \u00b7 ' + esc(T[L.fx.h].n.toUpperCase()) + '</text>' +
+      '<rect width="940" height="620" fill="#141a33"/><g id="cam" style="transform:translateX(' + (CAMF ? -150 : 0) + 'px)">' + lvCrowd() + '<rect x="14" y="64" width="912" height="14" fill="#0b0f20"/>' + led + '<rect x="14" y="562" width="912" height="14" fill="#0b0f20"/><text x="30" y="573" font-size="11" font-weight="700" letter-spacing="3" fill="#ffd9a0" id="lvLed">' + esc(T[L.fx.h].n.toUpperCase()) + ' \u00b7 ' + LNAME.toUpperCase() + ' \u00b7 ' + esc(T[L.fx.a].n.toUpperCase()) + ' \u00b7 ' + LNAME.toUpperCase() + ' \u00b7 ' + esc(T[L.fx.h].n.toUpperCase()) + '</text>' +
       '<rect x="20" y="80" width="900" height="480" rx="6" fill="#d9a55f"/><g>' + (function () { var t = '', k, j; for (k = 0; k < 30; k++) { t += '<rect x="20" y="' + (80 + k * 16) + '" width="900" height="16" fill="' + (k % 2 ? '#7a4a1a' : '#fff') + '" opacity="0.06"/><line x1="20" x2="920" y1="' + (80 + k * 16) + '" y2="' + (80 + k * 16) + '" stroke="#5a3410" stroke-opacity="0.2"/>'; for (j = 0; j < 3; j++) { var jx = 20 + hh('pj' + k + '_' + j, 2) * 880; t += '<line x1="' + jx.toFixed(0) + '" x2="' + jx.toFixed(0) + '" y1="' + (80 + k * 16) + '" y2="' + (96 + k * 16) + '" stroke="#5a3410" stroke-opacity="0.25"/>'; } } return t; })() + '</g><rect x="20" y="80" width="900" height="480" rx="6" fill="url(#gloss)"/>' +
       '<rect x="20" y="80" width="900" height="480" rx="6" ' + line + '/><line x1="470" y1="80" x2="470" y2="560" stroke="#fff" stroke-width="3"/>' +
       '<circle cx="470" cy="320" r="57" fill="' + hc + '" fill-opacity="0.45" ' + line + '/><text x="470" y="329" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" opacity="0.92">' + esc(T[L.fx.h].s) + '</text>' +
@@ -1796,8 +1962,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       s.games.map(function (g) { return gameRow(g); }).join('') + '</div>';
   }
   function head() {
-    if (!S) return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>EL manager</h1></div></header>';
-    return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>EL manager</h1></div>' +
+    if (!S) return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>BBM</h1></div></header>';
+    return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>BBM</h1></div>' +
       '<div class="meta">' + seasonLabel() + '<br>Budget <b>' + fmt(S.money) + '</b><br>Titles <b>' + S.titles + '</b></div></header>';
   }
   function flashHTML() { return flash ? '<div class="note">' + esc(flash) + '</div>' : ''; }
@@ -1818,12 +1984,21 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
         return '<button class="pick" data-act="load" data-slot="' + s + '"><span class="pn">' + slotLabel(s) + '<span>' + metaText(metas[s]) + '</span></span></button>';
       }).join('');
     }
-    h += '<h2>New career</h2><p class="sub">The 20 clubs of the 2026\u201327 season. You manage one through 38 rounds, then the play-in, playoffs and the Final Four. Buy and sell players, and earn prize money for your final place.</p>' +
-      idx.map(function (i, k) {
-        var tag = k < 6 ? 'Favourite' : k >= 14 ? 'Underdog' : 'Contender', st = T[i].pl[0];
-        return '<button class="pick" data-act="pick" data-i="' + i + '">' + chip(i) + '<span class="pn">' + esc(T[i].n) + '<span>' + tag + ' \u00b7 Star: ' + esc(st.n) + ' ' + cur(st) + '</span></span><span class="pr">' + Math.round(T[i].r) + '</span></button>';
-      }).join('') +
-      '<p class="sub">Clubs and rosters are as listed in early December. Player scores (0\u201399) come from this season\u2019s efficiency numbers where I found them, the rest are my estimates. The big number is the club rating. Starting budgets are higher for stronger clubs.</p></div>';
+    if (!pickLg) {
+      return h + '<h2>New career</h2><p class="sub">Choose a league, then pick the team you want to manage.</p><div class="lgrow">' +
+        '<button class="lgcard nba" data-act="lg" data-v="nba"><b>NBA</b><span>The best league in the world</span><small>East and West \u00b7 82 games \u00b7 play-in, best-of-7 playoffs and Finals</small><i>Play NBA \u203a</i></button>' +
+        '<button class="lgcard el" data-act="lg" data-v="el"><b>Euroleague</b><span>Europe\u2019s top clubs</span><small>20 clubs \u00b7 38 rounds \u00b7 play-in, playoffs and Final Four</small><i>Play Euroleague \u203a</i></button></div></div>';
+    }
+    var tiers = [['Favourites', 0, Math.round(N * 0.3)], ['Contenders', Math.round(N * 0.3), Math.round(N * 0.7)], ['Underdogs', Math.round(N * 0.7), N]];
+    h += '<div class="pickbar"><button data-act="lgback">\u2039 Leagues</button><b>' + LNAME + ' \u00b7 ' + N + ' ' + (LG === 'nba' ? 'teams' : 'clubs') + '</b></div>' +
+      '<p class="sub">' + (LG === 'nba' ? 'You manage one team through an 82-game season in the East or West, then the play-in, best-of-seven playoffs and the Finals.' : 'You manage one team through ' + ROUNDS + ' rounds, then the play-in, playoffs and the Final Four.') + ' Buy and sell players, and earn prize money for your final place. Stronger teams start with bigger budgets.</p>';
+    tiers.forEach(function (tr) {
+      h += '<div class="tierh">' + tr[0] + '</div><div class="tier">' + idx.slice(tr[1], tr[2]).map(function (i) {
+        var st = T[i].pl[0];
+        return '<button class="pick" data-act="pick" data-i="' + i + '">' + chip(i) + '<span class="pn">' + esc(T[i].n) + '<span>Star: ' + esc(st.n) + ' ' + cur(st) + '</span></span><span class="pr">' + Math.round(T[i].r) + '</span></button>';
+      }).join('') + '</div>';
+    });
+    h += '<p class="sub">' + (LG === 'nba' ? 'Rosters are from the 2025\u201326 NBA season, so recent trades and signings may be missing. Player scores (0\u201399) are my own estimates.' : 'Clubs and rosters are as listed in early December. Player scores (0\u201399) come from this season\u2019s efficiency numbers where I found them, the rest are my estimates.') + ' The big number is the team rating.</p></div>';
     return h;
   }
   function lastHTML() {
@@ -1846,18 +2021,26 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     semis: 'Final Four semi-finals. One game each, on neutral court.',
     final: 'The final. One game on neutral court.'
   };
+  var STX_N = {
+    playin: 'Play-in in each conference. 7th hosts 8th and 9th hosts 10th. The 7th v 8th winner takes the 7th seed. Its loser meets the 9th v 10th winner for the 8th seed.',
+    playoffs: 'First round. Best of seven in each conference: 1 v 8, 2 v 7, 3 v 6, 4 v 5. The higher seed hosts games 1, 2, 5 and 7.',
+    semis: 'Conference semi-finals. Best of seven, East against East and West against West.',
+    cf: 'Conference finals. Best of seven. The winners reach the Finals.',
+    final: 'The NBA Finals. East champion against West champion, best of seven. The team with the better record hosts games 1, 2, 5 and 7.'
+  };
+  var SBN = { regular: 'Play', playin: 'Play the play-in', playoffs: 'Play the first round', semis: 'Play the semi-finals', cf: 'Play the conference finals', final: 'Play the Finals' };
   var STAGE_BTN = { regular: 'Play', playin: 'Play the play-in', playoffs: 'Play the quarter-finals', semis: 'Play the semi-finals', final: 'Play the final' };
   function playHTML() {
-    var me = S.me, r = S.rec[me], ord = order(), rank = ord.indexOf(me) + 1, h = flashHTML();
-    var sub2 = S.stage === 'regular' ? (S.round ? r.w + '\u2013' + r.l + ' \u00b7 ' + ordinal(rank) : 'No games yet') : 'Regular season: ' + ordinal(S.seeds.indexOf(me) + 1) + ' (' + r.w + '\u2013' + r.l + ')';
+    var me = S.me, r = S.rec[me], rank = rankOf(me), h = flashHTML();
+    var sub2 = S.stage === 'regular' ? (S.round ? r.w + '\u2013' + r.l + ' \u00b7 ' + ordinal(rank) + cTag(me) : 'No games yet') : 'Regular season: ' + ordinal(rank) + cTag(me) + ' (' + r.w + '\u2013' + r.l + ')';
     h += '<section class="card"><div class="club">' + chip(me) + '<div class="cn"><b>' + esc(T[me].n) + '</b><span>' + sub2 + '</span></div><div class="ovr"><b>' + Math.round(eff(me)) + '</b><span>rating</span></div></div>' +
       '<div class="energy"><span>Energy</span><div class="bar"><i style="width:' + Math.round(teamEnergy()) + '%"></i></div><b>' + Math.round(teamEnergy()) + '</b></div></section>' + newsHTML(3);
     if (S.last) h += '<div class="last">' + lastHTML() + '</div>';
 
     if (S.stage === 'done') {
       var o = outcome();
-      h += '<section class="card"><div class="big">' + o + '</div><p>' + (S.champ === me ? 'You won the Euroleague.' : esc(T[S.champ].n) + ' won the title.') +
-        ' Regular season: ' + ordinal(S.seeds.indexOf(me) + 1) + ', ' + r.w + '\u2013' + r.l + '.</p>' +
+      h += '<section class="card"><div class="big">' + o + '</div><p>' + (S.champ === me ? 'You won the ' + LNAME + ' title.' : esc(T[S.champ].n) + ' won the title.') +
+        ' Regular season: ' + ordinal(rank) + cTag(me) + ', ' + r.w + '\u2013' + r.l + '.</p>' +
         '<p>You finished <b>' + ordinal(S.prize.place) + '</b> overall and earned <b class="pos">' + fmt(S.prize.amt) + '</b> in prize money, plus ' + fmt(S.prize.bonus) + ' in win bonuses. The transfer window is open until the next season.</p>' + riserText() +
         '<button class="primary" data-act="newseason">Next season</button><button data-act="change">New career</button></section>';
       return h;
@@ -1867,16 +2050,16 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (S.stage === 'regular') {
       var pair = S.sched[S.round].filter(function (p) { return p[0] === me || p[1] === me; })[0];
       var home = pair[0] === me, opp = home ? pair[1] : pair[0];
-      h += '<div class="lab" style="padding:0">Round ' + (S.round + 1) + ' of ' + ROUNDS + '</div><div class="next">' + chip(opp) + '<div class="vs"><b>' + (home ? 'Home v ' : 'Away at ') + esc(T[opp].n) + '</b><span class="sub">Rating ' + Math.round(T[opp].r) + ' \u00b7 Star: ' + esc(T[opp].pl[0].n) + '</span></div></div>';
+      h += '<div class="lab" style="padding:0">' + RW() + ' ' + (S.round + 1) + ' of ' + ROUNDS + '</div><div class="next">' + chip(opp) + '<div class="vs"><b>' + (home ? 'Home v ' : 'Away at ') + esc(T[opp].n) + '</b><span class="sub">Rating ' + Math.round(T[opp].r) + ' \u00b7 Star: ' + esc(T[opp].pl[0].n) + '</span></div></div>';
     } else {
-      h += '<p>' + STAGE_TEXT[S.stage] + '</p><p class="sub">' + (alive() ? 'Your club is in this stage.' : 'Your club is not in this stage.') + '</p>';
+      h += '<p>' + (NB() ? STX_N : STAGE_TEXT)[S.stage] + '</p><p class="sub">' + (alive() ? 'Your club is in this stage.' : 'Your club is not in this stage.') + '</p>';
     }
     h += '<div class="seg" role="group" aria-label="Intensity">' + INT_NAMES.map(function (n, i) { return '<button data-act="int" data-v="' + i + '" class="' + (S.int === i ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div>' +
       '<p class="sub">' + INT_CAP[S.int] + '</p>' +
-      (fixtureFor() ? '<button class="primary" data-act="lv-start">Watch match</button><button data-act="next">' + (S.stage === 'regular' ? 'Quick sim round ' + (S.round + 1) : 'Quick sim: ' + STAGE_BTN[S.stage].toLowerCase()) + '</button>'
-        : '<button class="primary" data-act="next">' + (S.stage === 'regular' ? 'Play round ' + (S.round + 1) : STAGE_BTN[S.stage]) + '</button>');
+      (fixtureFor() ? '<button class="primary" data-act="lv-start">Watch match</button><button data-act="next">' + (S.stage === 'regular' ? 'Quick sim ' + RW().toLowerCase() + ' ' + (S.round + 1) : 'Quick sim: ' + (NB() ? SBN : STAGE_BTN)[S.stage].toLowerCase()) + '</button>'
+        : '<button class="primary" data-act="next">' + (S.stage === 'regular' ? 'Play ' + RW().toLowerCase() + ' ' + (S.round + 1) : (NB() ? SBN : STAGE_BTN)[S.stage]) + '</button>');
     if (S.stage === 'regular') {
-      h += '<div class="row"><button data-act="sim5">Sim 5 rounds</button><button data-act="simseason">Sim to the end</button></div><p class="sub">Quick sims play at normal intensity. Each win pays ' + fmt(WIN_BONUS) + '.</p>';
+      h += '<div class="row"><button data-act="sim5">Sim ' + (LG === 'nba' ? 10 : 5) + ' ' + RW().toLowerCase() + 's</button><button data-act="simseason">Sim to the end</button></div><p class="sub">Quick sims play at normal intensity. Each win pays ' + fmt(WIN_BONUS) + '.</p>';
     } else {
       h += '<button data-act="simall">Sim to the end</button>';
     }
@@ -1893,10 +2076,10 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   var clubV = null;
   function formDots(i, n) { var f = ((S.form || [])[i] || []).slice(-n), o = ''; f.forEach(function (x) { o += '<i class="fd ' + x.toLowerCase() + '">' + x + '</i>'; }); return o || '<span class="sub">no games yet</span>'; }
   function clubHTML(i) {
-    var t = T[i], r = S.rec[i], ord = order(), rank = ord.indexOf(i) + 1, ti = i === S.me ? S.titles : ((S.tt || [])[i] || 0), pl = t.pl.slice().sort(function (x, y) { return cur(y) - cur(x); });
+    var t = T[i], r = S.rec[i], ord = order(), rank = rankOf(i), ti = i === S.me ? S.titles : ((S.tt || [])[i] || 0), pl = t.pl.slice().sort(function (x, y) { return cur(y) - cur(x); });
     var avg = Math.round(pl.slice(0, 10).reduce(function (a, p) { return a + cur(p); }, 0) / Math.min(10, pl.length) * 10) / 10;
     var nw = (S.news || []).filter(function (x) { return x.t.indexOf(t.n) >= 0; }).slice(0, 3);
-    return '<div class="card"><button data-act="clubback">\u2190 Back to the table</button><div class="club" style="margin-top:10px">' + chip(i) + '<div class="cn"><b>' + esc(t.n) + '</b><span>' + (S.round ? r.w + '\u2013' + r.l + ' \u00b7 ' + ordinal(rank) : 'No games yet') + '</span></div><div class="ovr"><b>' + Math.round(eff(i)) + '</b><span>rating</span></div></div>' +
+    return '<div class="card"><button data-act="clubback">\u2190 Back to the table</button><div class="club" style="margin-top:10px">' + chip(i) + '<div class="cn"><b>' + esc(t.n) + '</b><span>' + (S.round ? r.w + '\u2013' + r.l + ' \u00b7 ' + ordinal(rank) + cTag(i) : 'No games yet') + '</span></div><div class="ovr"><b>' + Math.round(eff(i)) + '</b><span>rating</span></div></div>' +
       '<div class="pr2"><span>Form (last 5)</span><span class="fdr">' + formDots(i, 5) + '</span></div>' +
       '<div class="pr2"><span>Titles won while you manage</span><b>' + ti + '</b></div>' +
       '<div class="pr2"><span>Average score, top 10 players</span><b>' + avg + '</b></div>' +
@@ -1906,13 +2089,27 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   function tableHTML() {
     if (clubV != null) return clubHTML(clubV);
-    var ord = order(), h = '<div class="card"><div class="table"><div class="tr hd"><span>#</span><span>Club</span><span class="n">W</span><span class="n">L</span><span class="n">+/\u2212</span></div>';
-    ord.forEach(function (i, k) {
+    var ord = order();
+    function row(i, k) {
       var r = S.rec[i], d = r.pf - r.pa;
+      return '<div class="tr clk' + (i === S.me ? ' mine' : '') + '" data-act="club" data-i="' + i + '" role="button" tabindex="0"><span>' + (k + 1) + '</span><span class="nm">' + chip(i) + '<span>' + esc(T[i].n) + '</span><span class="fdr">' + formDots(i, 3) + '</span></span><span class="n">' + r.w + '</span><span class="n">' + r.l + '</span><span class="n d">' + (d > 0 ? '+' : '') + d + '</span></div>';
+    }
+    var hd = '<div class="tr hd"><span>#</span><span>Club</span><span class="n">W</span><span class="n">L</span><span class="n">+/\u2212</span></div>';
+    if (NB()) {
+      var cs = confOf(S.me) ? [1, 0] : [0, 1];
+      return cs.map(function (c) {
+        var list = ord.filter(function (t) { return confOf(t) === c; });
+        return '<div class="card"><h3 style="margin:0 0 6px">' + (c ? 'Western' : 'Eastern') + ' Conference</h3><div class="table">' + hd + list.map(function (i, k) {
+          return (k === 0 ? '<div class="cutlab">Playoffs</div>' : k === 6 ? '<div class="cutlab">Play-in</div>' : k === 10 ? '<div class="cutlab">Out</div>' : '') + row(i, k);
+        }).join('') + '</div></div>';
+      }).join('');
+    }
+    var h = '<div class="card"><div class="table">' + hd;
+    ord.forEach(function (i, k) {
       if (k === 0) h += '<div class="cutlab">Direct to playoffs</div>';
       if (k === 6) h += '<div class="cutlab">Play-in</div>';
       if (k === 10) h += '<div class="cutlab">Out</div>';
-      h += '<div class="tr clk' + (i === S.me ? ' mine' : '') + '" data-act="club" data-i="' + i + '" role="button" tabindex="0"><span>' + (k + 1) + '</span><span class="nm">' + chip(i) + '<span>' + esc(T[i].n) + '</span><span class="fdr">' + formDots(i, 3) + '</span></span><span class="n">' + r.w + '</span><span class="n">' + r.l + '</span><span class="n d">' + (d > 0 ? '+' : '') + d + '</span></div>';
+      h += row(i, k);
     });
     return h + '</div></div>';
   }
@@ -1975,7 +2172,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
           '<p>' + esc(T[f.t].n) + ' ask for <b>' + fmt(S.neg.ask) + '</b>. Your budget is ' + fmt(S.money) + '.</p>' +
           stepper('buy', S.neg.offer) + (S.neg.msg ? '<div class="note">' + esc(S.neg.msg) + '</div>' : '') +
           '<button class="primary" data-act="sendbuy">Make offer</button><div class="row"><button data-act="payask">Pay the asking price</button><button data-act="walk">Walk away</button></div>' +
-          '<p class="sub">Offer ' + fmt(S.neg.ask) + ' or more and the deal is done. Close offers get a counter. After four weak offers they stop talking for a few rounds.</p></div>';
+          '<p class="sub">Offer ' + fmt(S.neg.ask) + ' or more and the deal is done. Only close offers get a counter. After three weak offers they stop talking for a while. Stars are expensive and the best player of a team is rarely for sale.</p></div>';
       }
     }
     h += '<div class="card"><input class="in" id="mq" type="search" placeholder="Search players" value="' + esc(mq) + '" autocomplete="off"><select class="in" id="mc"><option value="">All clubs</option>' +
@@ -2010,6 +2207,12 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   function bracketHTML() {
     var p = S.post, h = '';
+    if (NB()) {
+      if (p.pi) h += '<h3>Play-in</h3><div class="card">' + p.pi.map(function (c) { return c.map(function (x) { return '<div><div class="lab">' + x[0] + '</div>' + gameRow(x[1]) + '</div>'; }).join(''); }).join('') + '</div>';
+      [['r1', 'First round'], ['r2', 'Conference semi-finals'], ['r3', 'Conference finals']].forEach(function (k) { if (p[k[0]]) h += '<h3>' + k[1] + '</h3>' + p[k[0]].map(seriesCard).join(''); });
+      if (p.fin) h += '<h3>The Finals</h3>' + seriesCard(p.fin);
+      return h || '<div class="card"><p class="sub">The play-in starts after game 82.</p></div>';
+    }
     if (p.playin) h += '<h3>Play-in</h3><div class="card">' + p.playin.map(function (x) { return '<div><div class="lab">' + x[0] + '</div>' + gameRow(x[1]) + '</div>'; }).join('') + '</div>';
     if (p.qf) h += '<h3>Quarter-finals</h3>' + p.qf.map(seriesCard).join('');
     if (p.sf) h += '<h3>Final Four</h3><div class="card">' + p.sf.map(function (g) { return '<div><div class="lab">Semi-final</div>' + gameRow(g) + '</div>'; }).join('') +
@@ -2100,18 +2303,20 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (a === 'load') { loadSlot(slot); return; }
     if (a === 'save') { saveSlot(slot); return; }
     if (a === 'del') { deleteSlot(slot); return; }
-    if (a === 'pick') { buildWorld(); begin(parseInt(b.getAttribute('data-i'), 10)); }
+    if (a === 'lg') { setLeague(b.getAttribute('data-v')); pickLg = true; }
+    else if (a === 'lgback') { pickLg = false; }
+    else if (a === 'pick') { buildWorld(); begin(parseInt(b.getAttribute('data-i'), 10)); }
     else if (a === 'tab') { tab = b.getAttribute('data-v'); clubV = null; navPush(); }
     else if (a === 'sub') { sub = b.getAttribute('data-v'); top = false; navPush(); }
     else if (a === 'club') { clubV = parseInt(b.getAttribute('data-i'), 10); }
     else if (a === 'clubback') { clubV = null; }
     else if (a === 'int') { S.int = parseInt(b.getAttribute('data-v'), 10); top = false; }
     else if (a === 'next') next();
-    else if (a === 'sim5') { S.int = 1; for (var k = 0; k < 5 && S.stage === 'regular'; k++) playRound(); }
+    else if (a === 'sim5') { S.int = 1; for (var k = 0; k < (LG === 'nba' ? 10 : 5) && S.stage === 'regular'; k++) playRound(); }
     else if (a === 'simseason') { S.int = 1; while (S.stage === 'regular') playRound(); }
     else if (a === 'simall') { S.int = 1; while (S.stage !== 'done') next(); }
     else if (a === 'newseason') nextSeason();
-    else if (a === 'change') { S = null; }
+    else if (a === 'change') { S = null; pickLg = false; }
     else if (a === 'auto') { S.auto = true; recompute(); flash = 'Auto lineup is on. The best rested players start.'; top = false; }
     else if (a === 'mv') { moveLineup(n, parseInt(b.getAttribute('data-d'), 10)); top = false; }
     else if (a === 'sel') { sel = n === sel ? '' : n; top = false; }

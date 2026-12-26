@@ -1,6 +1,6 @@
 {
-  "name": "Euroleague sim",
-  "short_name": "Euro sim",
+  "name": "BBM",
+  "short_name": "BBM",
   "description": "Offline basketball club manager for the 2026-27 season.",
   "start_url": "./index.html",
   "scope": "./",
