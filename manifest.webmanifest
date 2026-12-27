@@ -1,6 +1,6 @@
 {
-  "name": "BBM",
-  "short_name": "BBM",
+  "name": "BBL",
+  "short_name": "BBL",
   "description": "Offline basketball club manager for the 2026-27 season.",
   "start_url": "./index.html",
   "scope": "./",
