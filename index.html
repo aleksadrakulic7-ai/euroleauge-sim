@@ -367,6 +367,27 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   function cur(p) { return clamp(Math.round(p.r + p.f), 40, 99); }
   function strength(t) { var s2 = 0; for (var k = 0; k < 10; k++) s2 += MINS[k] * er(t.pl[k]); return s2 / 200; }
   function teamEnergy() { var t = T[S.me], s2 = 0; for (var k = 0; k < 10; k++) s2 += MINS[k] * t.pl[k].e; return s2 / 200; }
+var POSS = { el: {'MAD': '151122332445445524', 'BAR': '215123333445411', 'OLY': '42152113333451', 'PAO': '51111234344345', 'FEN': '321311223455534', 'EFS': '512521133352553', 'BJK': '121213345445521', 'BKN': '432112123455', 'PAR': '15112224443455', 'CZV': '31412134423245531', 'MTA': '14112143543553', 'HTA': '25142211313443231', 'BAY': '151112233344553', 'VIR': '53114221434453', 'MIL': '4111322233454551', 'VAL': '142353244544551', 'PBB': '1212224334341454', 'ASV': '111225234334435', 'ZAL': '541111333234455', 'DUB': '53512123433444542'}, nba: {'ATL': '1425254232344', 'BOS': '32112354534333', 'BKN': '32551433335311', 'CHA': '1342113554543', 'CHI': '15142432514144', 'CLE': '2415122334115', 'DAL': '51454523123115', 'DEN': '51423532253431', 'DET': '15342251311532', 'GSW': '13423522155325', 'HOU': '35141145532413', 'IND': '41123144255431', 'LAC': '3152452133233', 'LAL': '13254134315531', 'MEM': '14543413341521', 'MIA': '5223531432145', 'MIL': '4514142232532', 'MIN': '2453521215331', 'NOP': '4313254151253', 'NYK': '15342512442514', 'OKC': '13552211235351', 'ORL': '43215135451341', 'PHI': '51233215451243', 'PHX': '2253213531543', 'POR': '32541313543145', 'SAC': '53242112513545', 'SAS': '5122153345435', 'TOR': '3321522414423', 'UTA': '4155353124235', 'WAS': '53323135133432'} };
+  var POSN = ['', 'PG', 'SG', 'SF', 'PF', 'C'], POSM = null;
+  function posOf(n) {
+    if (!POSM) {
+      POSM = {};
+      [[TEAMS_NBA, POSS.nba], [TEAMS_EL, POSS.el]].forEach(function (pr) {
+        pr[0].forEach(function (t) { var d = pr[1][t.s]; if (!d) return; t.p.split(';').forEach(function (x, i) { var c = parseInt(d.charAt(i), 10); if (c) POSM[x.split('|')[0]] = c; }); });
+      });
+    }
+    return POSM[n] || 0;
+  }
+  function startFive(list) {
+    var used = {}, five = [];
+    [5, 1, 3, 4, 2].forEach(function (ps) {
+      var best = null, bs = -1e9;
+      list.forEach(function (p) { if (used[p.n]) return; var q = posOf(p.n), d = q ? Math.abs(q - ps) : 1.2, sc = er(p) - d * d * 5; if (sc > bs) { bs = sc; best = p; } });
+      if (best) { used[best.n] = 1; five.push(best); }
+    });
+    five.sort(function (x, y) { return er(y) - er(x); });
+    return five.concat(list.filter(function (p) { return !used[p.n]; }));
+  }
   function recompute() {
     T.forEach(function (t, i) {
       if (S && S.lineup && i === S.me) {
@@ -374,9 +395,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
         t.pl.forEach(function (p) { by[p.n] = p; });
         S.lineup = S.lineup.filter(function (n) { return by[n]; });
         names.forEach(function (n) { if (S.lineup.indexOf(n) < 0) S.lineup.push(n); });
-        if (S.auto) S.lineup.sort(function (x, y) { return er(by[y]) - er(by[x]); });
+        if (S.auto) { S.lineup.sort(function (x, y) { return er(by[y]) - er(by[x]); }); S.lineup = startFive(S.lineup.map(function (n) { return by[n]; })).map(function (p) { return p.n; }); }
         t.pl = S.lineup.map(function (n) { return by[n]; });
-      } else t.pl.sort(function (x, y) { return er(y) - er(x); });
+      } else { t.pl.sort(function (x, y) { return er(y) - er(x); }); t.pl = startFive(t.pl); }
       t.top = t.pl.slice(0, 10);
     });
     var av = T.map(strength), m = av.reduce(function (x, y) { return x + y; }, 0) / N;
@@ -1584,8 +1605,9 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (ia.st === 'after' && !ia.chd) { ia.chd = 1; if (L.ev && L.ev.made) C3.cheer = 1; }
     C3.cheer = Math.max(0, C3.cheer - dt * 0.45);
     var hc = T[L.fx.h].c, i, j, up = ia.def ? ia.q[ia.ud] : ia.p[ia.h], yawT = ia.def ? Math.PI : 0;
+    var bb = lvIBall(ia); if (bb) up = [bb[0] * 0.85 + up[0] * 0.15, bb[1] * 0.85 + up[1] * 0.15];
     if (C3.fx == null || Math.hypot(C3.fx - up[0], C3.fy - up[1]) > 380) { C3.fx = up[0]; C3.fy = up[1]; }
-    var kf = 1 - Math.exp(-dt * 6); C3.fx += (up[0] - C3.fx) * kf; C3.fy += (up[1] - C3.fy) * kf;
+    var kf = 1 - Math.exp(-dt * 7); C3.fx += (up[0] - C3.fx) * kf; C3.fy += (up[1] - C3.fy) * kf;
     C3.yaw += wrapA(yawT - C3.yaw) * Math.min(1, dt * 3.2);
     var cyw = Math.cos(C3.yaw), syw = Math.sin(C3.yaw), D = ia.watch ? 210 : 150, HC = ia.watch ? 92 : 74, PIT = ia.watch ? 0.22 : 0.19, cp = Math.cos(PIT), sp = Math.sin(PIT);
     var camx = C3.fx - cyw * D, camy = C3.fy - syw * D, f = Math.min(W * 0.95, H * 1.2), oy = H * 0.47, NEAR = 5;
@@ -1930,7 +1952,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   function lvRowHTML(s, x) {
     var i = s.ro.indexOf(x);
-    return '<button class="plr' + (x.on ? ' oc' : '') + (x.out ? ' out' : '') + (L.sel === i ? ' sel' : '') + '" data-act="lv-pl" data-i="' + i + '"' + (x.out ? ' disabled' : '') + ' id="lvr' + i + '"><span class="pn"><b>' + esc(x.ab) + '</b></span><span class="ps"></span><span class="pff"></span><span class="en"><u></u></span><span class="rt"></span></button>';
+    return '<button class="plr' + (x.on ? ' oc' : '') + (x.out ? ' out' : '') + (L.sel === i ? ' sel' : '') + '" data-act="lv-pl" data-i="' + i + '"' + (x.out ? ' disabled' : '') + ' id="lvr' + i + '"><span class="pn"><b>' + esc(x.ab) + '</b>' + (posOf(x.n) ? ' <small style="opacity:.65;font-size:.7em">' + POSN[posOf(x.n)] + '</small>' : '') + '</span><span class="ps"></span><span class="pff"></span><span class="en"><u></u></span><span class="rt"></span></button>';
   }
   function lvPlHTML(s) {
     var on = s.ro.filter(function (x) { return x.on; }), bn = s.ro.filter(function (x) { return !x.on; });
@@ -2522,7 +2544,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       if (k === 5) h += '<div class="cutlab">Bench</div>';
       if (k === 10) h += '<div class="cutlab">Out of the rotation</div>';
       var en = Math.round(p.e), tag = p.f >= 2.5 ? ' \u00b7 hot' : p.f <= -2.5 ? ' \u00b7 cold' : '';
-      h += '<div class="tr sq' + (p.n === sel ? ' mine' : '') + '"><span>' + (k + 1) + '</span><span class="nm2" data-act="sel" data-n="' + esc(p.n) + '"><b>' + esc(p.n) + '</b><small>' +
+      h += '<div class="tr sq' + (p.n === sel ? ' mine' : '') + '"><span>' + (k + 1) + '</span><span class="nm2" data-act="sel" data-n="' + esc(p.n) + '"><b>' + esc(p.n) + '</b><small>' + (posOf(p.n) ? POSN[posOf(p.n)] + ' \u00b7 ' : '') +
         (k < 10 ? MINS[k] + ' min' : 'Out') + ' \u00b7 ' + (p.gp ? (p.pts / p.gp).toFixed(1) + ' ppg' : 'no stats') + ' \u00b7 energy ' + en + '%' + tag + '</small></span>' +
         '<span class="rt">' + ratingHTML(p) + '</span>' +
         '<button class="mv" data-act="mv" data-n="' + esc(p.n) + '" data-d="-1" aria-label="Move ' + esc(p.n) + ' up"' + (k === 0 ? ' disabled' : '') + '>\u25b2</button>' +
