@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0a1630">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>BBM</title>
+<title>BBL</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -179,6 +179,13 @@ button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); 
 .playtag { font-style: normal; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; background: #f26a21; color: #fff; border-radius: 999px; padding: 2px 10px; }
 @keyframes crowd { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-9px); } 60% { transform: translateY(2px); } }
 @media (prefers-reduced-motion: reduce) { #lvSvg .dot, #lvSvg #lvBallG { transition: none; } #lvSvg .cr.cheer, #lvSvg .fl, #lvSvg .sw, #lvSvg .dr, #lvSvg .cr, #lvSvg #lvBall.arc, #lvSvg .swish { animation: none; } }
+.splash { min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px 16px; background: radial-gradient(ellipse at 50% 30%, #1d3a7a 0%, #0a1630 70%); color: #fff; border-radius: 16px; margin: 8px; }
+.sball { animation: sbounce 1.4s ease-in-out infinite; filter: drop-shadow(0 10px 8px rgba(0,0,0,0.5)); } @keyframes sbounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+.stitle { font-family: var(--font-display); font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 0.92; letter-spacing: 0.02em; display: flex; flex-direction: column; }
+.stitle span { font-size: clamp(2.2rem, 12.5vw, 5rem); background: linear-gradient(180deg, #fff 30%, #9fb6e8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 0 #f07a1a); }
+.stitle .s2 { font-size: clamp(3.6rem, 22vw, 7.6rem); background: linear-gradient(180deg, #ffb066 20%, #f07a1a 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 3px 0 #fff); }
+.ssub { margin: 0; color: #b9c6e6; letter-spacing: 0.12em; font-size: 0.8rem; text-transform: uppercase; }
+.sstart { background: #f07a1a; color: #fff; border: 0; border-radius: 999px; padding: 14px 54px; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: 0.1em; margin-top: 10px; box-shadow: 0 6px 0 #a64f0a; } .sstart:active { transform: translateY(4px); box-shadow: 0 2px 0 #a64f0a; }
 .lgcol { display: flex; flex-direction: column; gap: 8px; } .contbtn { background: var(--card, #fff); border: 2px solid var(--accent); } .nosave { margin: 0; padding: 4px 2px; } .oldsaves { margin-top: 10px; } .oldsaves summary { cursor: pointer; padding: 8px 0; } .lgrow { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } .lgcard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; border: 0; border-radius: 18px; padding: 20px; color: #fff; min-height: 170px; } .lgcard b { font-size: 2rem; letter-spacing: 0.01em; } .lgcard span { font-weight: 600; opacity: 0.95; } .lgcard small { opacity: 0.8; font-size: 0.8rem; } .lgcard i { margin-top: auto; font-style: normal; font-weight: 800; background: rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 14px; }
 .lgcard.nba { background: linear-gradient(135deg, #1d428a, #c8102e); } .lgcard.el { background: linear-gradient(135deg, #f26a21, #1b2a6b); }
 .pickbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; } .pickbar b { font-size: 1.05rem; }
@@ -266,26 +273,26 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   /* Clubs and rosters of the 2026-27 season, as listed in early December. "Name|78" is my own score,
      "Name|e14.5" is a score worked out from this season's efficiency average. No score means 66. */
   var TEAMS_EL = [
-    { n: 'Real Madrid', s: 'MAD', c: '#e9e9ef', p: 'Theo Maledon|e21.6;Walter Tavares|e14.5;Andrés Feliz|e13.6;Facundo Campazzo|e12.9;Sergio Llull|74;Nick Smith Jr.|72;Alberto Abalde|72;Timothé Luwawu-Cabarrot|76;Gabriele Procida|72;Gabriel Deck|74;Mikael Jantunen|70;Jaime Pradilla|66;Usman Garuba|72;Chuma Okeke|72;Damian Jones|70;Olivier Sarr|70;Max Shulga|68' },
-    { n: 'FC Barcelona', s: 'BAR', c: '#a50044', p: 'Kevin Punter|e13.7;Justin Robinson|e12.6;Josh Nebo|e12.1;Juan Núñez|74;Dario Brizuela|72;Tyrese Martin|74;Justin Minaya|70;Stanley Umude|72;Joel Parra|68;Tosan Evbuomwan|72;Olivier Nkamhoua|74;Olek Balcerowski|74;Yoan Makoundou|68' },
+    { n: 'Real Madrid', s: 'MAD', c: '#e9e9ef', p: 'Theo Maledon|e21.6;Walter Tavares|e14.5;Andrés Feliz|e13.6;Facundo Campazzo|e12.9;Sergio Llull|74;Nick Smith Jr.|72;Alberto Abalde|72;Timothé Luwawu-Cabarrot|76;Gabriele Procida|72;Gabriel Deck|74;Mikael Jantunen|70;Jaime Pradilla|66;Usman Garuba|72;Chuma Okeke|72;Damian Jones|70;Olivier Sarr|70;Max Shulga|68;Eli Ndiaye|70' },
+    { n: 'FC Barcelona', s: 'BAR', c: '#a50044', p: 'Kevin Punter|e13.7;Justin Robinson|e12.6;Josh Nebo|e12.1;Juan Núñez|74;Dario Brizuela|72;Tyrese Martin|74;Justin Minaya|70;Stanley Umude|72;Joel Parra|68;Tosan Evbuomwan|72;Olivier Nkamhoua|74;Olek Balcerowski|74;Yoan Makoundou|68;Agustin Ubal|70;Umoja Gibson|72' },
     { n: 'Olympiacos', s: 'OLY', c: '#d7191c', p: 'Sasha Vezenkov|e23.0;Evan Fournier|e13.5;Jean Montero|80;Nikola Milutinov|80;Tyler Dorsey|78;Cory Joseph|72;Codi Miller-McIntyre|77;Kostas Papanikolaou|74;Tyson Ward|70;Omiros Netzipoglou|68;Mbaye Ndiaye|68;Tyrique Jones|72;Donta Hall|70;Nikos Plotas|64' },
     { n: 'Panathinaikos', s: 'PAO', c: '#0a7a3d', p: 'Mathias Lessort|e16.7;Kendrick Nunn|e14.6;Sylvain Francisco|e13.9;Kostas Sloukas|80;Jerian Grant|74;Brancou Badio|72;Panagiotis Kalaitzakis|72;Nigel Hayes-Davis|76;Isaac Bonga|72;Guerschon Yabusele|80;Juancho Hernangómez|74;Nikos Rogkavopoulos|66;Dinos Mitoglou|64;Moustapha Fall|66' },
     { n: 'Fenerbahçe', s: 'FEN', c: '#1b2a6b', p: 'Shavon Shields|e14.4;Talen Horton-Tucker|e13.8;Wade Baldwin IV|e13.3;Will Clyburn|e11.5;Shane Larkin|80;Trent Forrest|74;Johnny Juzang|74;Onuralp Bitim|72;Braxton Key|74;Nicolò Melli|74;Chris Silva|72;Sertaç Sanlı|68;Marcus Bingham|68;Ignas Sargiūnas|64;Melih Mahmutoğlu|62' },
     { n: 'Anadolu Efes', s: 'EFS', c: '#2457b5', p: 'Dario Šarić|e15.2;Matthew Strazel|e13.6;Collin Malcolm|e13.1;Bruno Fernando|e11.9;Jordan Loyd|e11.4;Mike James|80;Daron Russell|68;P.J. Dozier|72;David Mutaf|64;Santi Yusta|66;Ercan Osmani|66;Isaïa Cordinier|76;Georgios Papagiannis|72;Kai Jones|70;Brice Dessert|62' },
-    { n: 'Beşiktaş', s: 'BJK', c: '#1b1b1f', p: 'Scottie Wilbekin|e12.7;Lonnie Walker IV|e13.0;Devon Dotson|74;Furkan Korkmaz|74;Jaylen Nowell|74;DaQuan Jeffries|70;Anthony Brown|70;Metecan Birsen|62;Conor Morgan|66;Eugene Omoruyi|70;Wenyen Gabriel|72;Ante Žižić|76;Mady Sissoko|64;Berk Uğurlu|62' },
+    { n: 'Beşiktaş', s: 'BJK', c: '#1b1b1f', p: 'Scottie Wilbekin|e12.7;Lonnie Walker IV|e13.0;Devon Dotson|74;Furkan Korkmaz|74;Jaylen Nowell|74;DaQuan Jeffries|70;Anthony Brown|70;Metecan Birsen|62;Conor Morgan|66;Eugene Omoruyi|70;Wenyen Gabriel|72;Ante Žižić|76;Mady Sissoko|64;Berk Uğurlu|62;David DeJulius|78' },
     { n: 'Baskonia', s: 'BKN', c: '#7a1f3d', p: 'Kenneth Faried|e13.9;Tadas Sedekerskis|e12.9;Chris Duarte|e11.7;Markus Howard|78;Kobi Simmons|72;Matteo Spagnolo|68;Damion Baugh|70;A.J. Lawson|72;D.J. Stewart|66;Rodions Kurucs|70;Clément Frisch|66;Alex Len|76' },
     { n: 'Partizan', s: 'PAR', c: '#222428', p: 'Carlik Jones|e18.6;Kevarrius Hayes|e12.2;Luca Vildoza|76;Alessandro Pajola|72;Kyle Allman|72;Ethan Thompson|70;Vanja Marinković|70;Lamar Stevens|76;Derek Willis|72;Mario Nakić|68;Nikola Tanasković|64;Jabari Parker|70;Joffrey Lauvergne|70;Tonye Jekiri|66' },
-    { n: 'Crvena Zvezda', s: 'CZV', c: '#b3202a', p: 'Jordan Nwora|e15.0;Chris Jones|e14.9;Chima Moneke|e14.0;Jared Butler|76;Tyson Carter|70;Nick Weiler-Babb|72;Ognjen Dobrić|70;Patrick Baldwin Jr.|70;Semi Ojeleye|72;Dejan Davidovac|66;David Kramer|64;Nikola Đurišić|66;Johnathan Motley|76;Ebuka Izundu|70' },
+    { n: 'Crvena Zvezda', s: 'CZV', c: '#b3202a', p: 'Jordan Nwora|e15.0;Chris Jones|e14.9;Chima Moneke|e14.0;Jared Butler|76;Tyson Carter|70;Nick Weiler-Babb|72;Ognjen Dobrić|70;Patrick Baldwin Jr.|70;Semi Ojeleye|72;Dejan Davidovac|66;David Kramer|64;Nikola Đurišić|66;Johnathan Motley|76;Ebuka Izundu|70;Christian Koloko|74;Andrej Bjelić|68;Vojin Medarević|66' },
     { n: 'Maccabi Tel Aviv', s: 'MTA', c: '#f0b400', p: 'Yam Madar|e14.0;Oshae Brissett|e11.3;Iffe Lundberg|76;Jimmy Clark III|72;John DiBartolomeo|68;Keaton Wallace|70;Bonzie Colson|74;Jaylen Hoard|72;Roman Sorkin|72;T.J. Leaf|70;Will Rayman|66;Daniel Theis|74;Armando Bacot|74;Shane Hunter|68' },
-    { n: 'Hapoel Tel Aviv', s: 'HTA', c: '#d1323c', p: 'Elijah Bryant|e19.9;Daniel Oturu|e14.4;Vasilije Micić|e12.6;Zach LeDay|e12.4;Tomas Satoransky|76;Antonio Blakeney|74;Khadeen Carrington|74;Tamir Blatt|68;Max Heidegger|66;Tyler Ennis|72;Amir Coffey|74;Bruno Caboclo|72;Jacob Toppin|70;Ish Wainright|68;Tomer Ginat|64' },
+    { n: 'Hapoel Tel Aviv', s: 'HTA', c: '#d1323c', p: 'Elijah Bryant|e19.9;Daniel Oturu|e14.4;Vasilije Micić|e12.6;Zach LeDay|e12.4;Tomas Satoransky|76;Antonio Blakeney|74;Khadeen Carrington|74;Tamir Blatt|68;Max Heidegger|66;Tyler Ennis|72;Amir Coffey|74;Bruno Caboclo|72;Jacob Toppin|70;Ish Wainright|68;Tomer Ginat|64;Frederic Bourdillon|66;Eugene German|76' },
     { n: 'Bayern Munich', s: 'BAY', c: '#dc052d', p: 'Duane Washington Jr.|e12.4;Johannes Thiemann|e12.3;Kamar Baldwin|72;Rokas Jokubaitis|78;Justus Hollatz|70;Andreas Obst|78;Justinian Jessup|72;MarJon Beauchamp|72;Vladimir Lučić|70;Niels Giffey|66;Oscar da Silva|74;Miles Norris|64;Johannes Voigtmann|70;Austin Wiley|70;Tobias Jensen|62' },
     { n: 'Virtus Bologna', s: 'VIR', c: '#15181d', p: 'Aliou Diarra|e19.5;Wendell Moore Jr.|e11.5;Daniel Hackett|72;Marcus Carr|76;Rasheed Bello|68;Trent Frazier|72;Davide Casarin|64;Tommaso Baldasso|68;Kessler Edwards|72;Derrick Alston Jr.|72;Bobi Klintman|70;Francesco Ferrari|64;Mouhamet Diouf|62;Kevin Kokila|62' },
     { n: 'Olimpia Milano', s: 'MIL', c: '#e2231a', p: 'Moses Wright|e19.2;Lorenzo Brown|76;Darius Thompson|74;RJ Cole|74;Leandro Bolmaro|74;Devon Hall|72;Stefano Tonut|72;Garrison Mathews|72;Marko Gudurić|76;Jason Burnell|68;Alec Peters|74;Giampaolo Ricci|68;Nicola Akele|70;Devin Booker|74;Ousmane Diop|62;Diego Flaccadori|70' },
-    { n: 'Valencia Basket', s: 'VAL', c: '#f26b21', p: 'TJ Shorts|e19.2;Nikola Mirotić|e12.6;Armoni Brooks|e12.3;Kameron Taylor|e12.2;Neal Sako|e11.4;Omari Moore|72;Josep Puerto|66;Elias Valtonen|68;Dylan Osetkowski|72;Nate Reuvers|70;Jasiel Rivero|68;Mo Gueye|66;Yankuba Sima|64' },
-    { n: 'Paris Basketball', s: 'PBB', c: '#1a3d8f', p: 'Nadir Hifi|e19.0;Alan Dokossi|e11.6;Frank Ntilikina|74;Joel Ayayi|74;Jared Rhoden|72;Tyson Etienne|72;Sebastian Herrera|70;Terry Tarpey|72;T.J. Warren|76;Daulton Hommes|66;Jeremy Morgan|66;Alize Johnson|68;Mãozinha Pereira|64;Léopold Cavalière|66;Mouhamed Faye|62' },
+    { n: 'Valencia Basket', s: 'VAL', c: '#f26b21', p: 'TJ Shorts|e19.2;Nikola Mirotić|e12.6;Armoni Brooks|e12.3;Kameron Taylor|e12.2;Neal Sako|e11.4;Omari Moore|72;Josep Puerto|66;Elias Valtonen|68;Dylan Osetkowski|72;Nate Reuvers|70;Jasiel Rivero|68;Mo Gueye|66;Yankuba Sima|64;Lucas Marí|66;Gonzalo Corbalán|64' },
+    { n: 'Paris Basketball', s: 'PBB', c: '#1a3d8f', p: 'Nadir Hifi|e19.0;Alan Dokossi|e11.6;Frank Ntilikina|74;Joel Ayayi|74;Jared Rhoden|72;Tyson Etienne|72;Sebastian Herrera|70;Terry Tarpey|72;T.J. Warren|76;Daulton Hommes|66;Jeremy Morgan|66;Alize Johnson|68;Mãozinha Pereira|64;Léopold Cavalière|66;Mouhamed Faye|62;Nobel Boungou-Colo|72' },
     { n: 'ASVEL', s: 'ASV', c: '#0b8a8a', p: 'Patty Mills|e13.1;TyTy Washington Jr.|e11.9;Tremont Waters|74;Hugo Besson|68;Edwin Jackson|70;Marc-Owen Fodzo Dada|64;Both Gach|70;David Lighty|68;Jae Crowder|74;Myles Cale|66;Yves Pons|72;Nate Sestina|72;Joel Bolomboy|70;Mathis Dossou-Yovo|66;Bodian Massa|62' },
     { n: 'Žalgiris', s: 'ZAL', c: '#1b7a3a', p: 'Jonas Valančiūnas|e18.7;Ąžuolas Tubelis|e16.5;Carsen Edwards|e11.6;Maodo Lo|76;Nigel Williams-Goss|72;Saben Lee|74;Dovydas Giedraitis|68;Deividas Sirvydis|68;Sterling Brown|72;Marius Grigonis|72;Edgaras Ulanovas|66;Arnas Butkevičius|64;Dustin Sleva|68;Marek Blaževič|66;Kaodirichi Akobundu-Ehiogu|62' },
-    { n: 'Dubai Basketball', s: 'DUB', c: '#b8860b', p: 'Mfiondu Kabengele|e17.3;Dwayne Bacon|e15.6;Filip Petrušev|e12.2;Elie Okobo|e12.1;Thomas Walkup|74;McKinley Wright IV|74;Klemen Prepelič|72;Dzanan Musa|76;Jaron Blossomgame|70;Justin Anderson|70;Awudu Abass|64;Tornike Shengelia|76;Davis Bertans|70;Mamadi Diakite|64;Mam Jaiteh|66;Kenan Kamenjaš|60' }
+    { n: 'Dubai Basketball', s: 'DUB', c: '#b8860b', p: 'Mfiondu Kabengele|e17.3;Dwayne Bacon|e15.6;Filip Petrušev|e12.2;Elie Okobo|e12.1;Thomas Walkup|74;McKinley Wright IV|74;Klemen Prepelič|72;Dzanan Musa|76;Jaron Blossomgame|70;Justin Anderson|70;Awudu Abass|64;Tornike Shengelia|76;Davis Bertans|70;Mamadi Diakite|64;Mam Jaiteh|66;Kenan Kamenjaš|60;Davion Mintz|72' }
   ];
   var TEAMS_NBA = [
     { n: "Atlanta Hawks", s: "ATL", c: "#e03a3e", p: "Trae Young|88;Jalen Johnson|88;Dyson Daniels|82;Kristaps Porziņģis|80;CJ McCollum|77;Onyeka Okongwu|77;Jonathan Kuminga|76;Nickeil Alexander-Walker|75;Zaccharie Risacher|72;Luke Kennard|70;Vit Krejci|68;Asa Newell|68;Mouhamed Gueye|66" },
@@ -893,7 +900,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   }
   var saving = false, pending = false;
   function autosave() {
-    if (!S) return;
+    if (!S || FPON) return;
     if (saving) { pending = true; return; }
     saving = true;
     Store.put('a_' + LG, pack()).then(function () { saving = false; if (pending) { pending = false; autosave(); } else refreshMetas(); });
@@ -920,6 +927,45 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   /* ---------- live match ---------- */
   var L = null, lvTimer = null, LIVE_OV = null;
   var HB = 3.2, KADV = 0.0042, OPPB = 4;
+  var FPON = false, TOLM = 1, DEFS = 1, HSCR = 'splash';
+  var FPD = [
+    { n: 'Beginner', d: 'Huge green zone. Bots defend slowly and shoot badly.', o: -6, t: 1.6, s: 0.84 },
+    { n: 'Amateur', d: 'Wide green zone. Bots are a bit clumsy.', o: -1, t: 1.3, s: 0.92 },
+    { n: 'Semi pro', d: 'A little easier than the real thing.', o: 2, t: 1.12, s: 0.97 },
+    { n: 'Pro', d: 'The same challenge as BBM.', o: 4, t: 1, s: 1 },
+    { n: 'World class', d: 'Smaller green zone, sharper bots.', o: 9, t: 0.82, s: 1.07 },
+    { n: 'Legendary', d: 'Tiny green zone, fast defenders, bots hit tough shots.', o: 16, t: 0.66, s: 1.14 },
+    { n: 'Ultimate', d: 'Almost impossible. The bots rarely miss and never slow down.', o: 26, t: 0.5, s: 1.22 }
+  ];
+  var FPS = { lg: 'nba', diff: 3, me: -1, opp: -1 };
+  function fpRand(w) { var n = T.length, i = Math.floor(Math.random() * n); if (w === 'me') { FPS.me = i; if (FPS.opp === i || FPS.opp < 0) fpRand('opp'); } else { if (i === FPS.me) i = (i + 1) % n; FPS.opp = i; } }
+  function fpInit() { setLeague(FPS.lg); FPS.me = -1; FPS.opp = -1; fpRand('me'); }
+  function fpHTML() {
+    var order2 = T.map(function (_, i) { return i; }).sort(function (a, b) { return T[b].r - T[a].r; });
+    function sel(id, v) { return '<select class="in" id="' + id + '">' + order2.map(function (i) { return '<option value="' + i + '"' + (i === v ? ' selected' : '') + '>' + esc(T[i].n) + ' (' + Math.round(T[i].r) + ')</option>'; }).join('') + '</select>'; }
+    return head() + '<div class="main picks"><div class="pickbar"><button data-act="home">\u2039 Home</button><b>Freeplay</b></div>' +
+      '<p class="sub">One game against a bot. Nothing is saved and there is no season.</p>' +
+      '<div class="tierh">League</div><div class="seg"><button data-act="fplg" data-v="nba" class="' + (FPS.lg === 'nba' ? 'on' : '') + '">NBA</button><button data-act="fplg" data-v="el" class="' + (FPS.lg === 'el' ? 'on' : '') + '">Euroleague</button></div>' +
+      '<div class="tierh">Difficulty</div><div class="tier">' + FPD.map(function (d, i) { return '<button class="pick" data-act="fpd" data-v="' + i + '" style="' + (FPS.diff === i ? 'border:2px solid var(--accent)' : '') + '"><span class="pn"><b>' + d.n + '</b><span>' + d.d + '</span></span><span class="pr">' + (FPS.diff === i ? '\u2713' : '') + '</span></button>'; }).join('') + '</div>' +
+      '<div class="tierh">Your team</div><div class="row">' + sel('fpMe', FPS.me) + '<button data-act="fpr" data-v="me" style="flex:none">Random</button></div>' +
+      '<div class="tierh">Bot team</div><div class="row">' + sel('fpOpp', FPS.opp) + '<button data-act="fpr" data-v="opp" style="flex:none">Random</button></div>' +
+      '<button class="primary" data-act="fpgo" style="margin-top:14px;width:100%">Tip off: ' + esc(T[FPS.me].s) + ' vs ' + esc(T[FPS.opp].s) + '</button></div>';
+  }
+  function splashHTML() {
+    return '<div class="splash"><svg class="sball" viewBox="0 0 28 28" width="84" height="84" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#fff" stroke-width="1.2"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.3"/></svg>' +
+      '<div class="stitle"><span>BASKETBALL</span><span class="s2">LIFE</span></div><p class="ssub">NBA \u00b7 Euroleague \u00b7 Manage it. Play it.</p><button class="sstart" data-act="splash">START</button></div>';
+  }
+  function homeHTML() {
+    return head() + '<div class="main picks"><h2>Basketball Life</h2><p class="sub">Pick how you want to play.</p><div class="lgrow">' +
+      '<div class="lgcol"><button class="lgcard nba" data-act="bbm"><b>BBM</b><span>Basketball Manager</span><small>Run a real NBA or Euroleague club through full seasons, transfers and playoffs</small><i>Open \u203a</i></button></div>' +
+      '<div class="lgcol"><button class="lgcard el" data-act="fphome"><b>Freeplay</b><span>You against a bot</span><small>One quick game. Pick the teams and a difficulty from Beginner to Ultimate</small><i>Open \u203a</i></button></div></div></div>';
+  }
+  function fpStart() {
+    setLeague(FPS.lg); buildWorld(); var d = FPD[FPS.diff];
+    begin(FPS.me); S.int = 1; FPON = true; OPPB = d.o; TOLM = d.t; DEFS = d.s;
+    L = lvNew({ h: FPS.me, a: FPS.opp, neutral: false, label: 'Freeplay \u00b7 ' + d.n }); renderLive(); window.scrollTo(0, 0);
+  }
+  function fpExit() { FPON = false; OPPB = 4; TOLM = 1; DEFS = 1; S = null; HSCR = 'fp'; buildWorld(); }
   var BIGS = {}, GUARDS = {};
   ['walter tavares', 'nikola milutinov', 'mathias lessort', 'josh nebo', 'jaime pradilla', 'usman garuba', 'olek balcerowski', 'yoan makoundou', 'donta hall', 'tyrique jones', 'moustapha fall', 'damian jones', 'olivier sarr', 'johannes thiemann', 'jonas valanciunas', 'daniel theis', 'alex len', 'ante zizic', 'kevarrius hayes', 'aliou diarra', 'moses wright', 'bruno fernando', 'daniel oturu', 'mfiondu kabengele', 'kenneth faried', 'johannes voigtmann', 'austin wiley', 'mam jaiteh', 'chris silva', 'armando bacot'].forEach(function (n) { BIGS[n] = 1; });
   ['theo maledon', 'andres feliz', 'facundo campazzo', 'sergio llull', 'kevin punter', 'justin robinson', 'juan nunez', 'dario brizuela', 'jean montero', 'tyler dorsey', 'cory joseph', 'kostas sloukas', 'sylvain francisco', 'kendrick nunn', 'jerian grant', 'shane larkin', 'wade baldwin iv', 'mike james', 'matthew strazel', 'patty mills', 'yam madar', 'vasilije micic', 'tj shorts', 'nadir hifi', 'markus howard', 'carlik jones', 'luca vildoza', 'marcus carr', 'rokas jokubaitis', 'lorenzo brown', 'jared butler', 'maodo lo', 'tremont waters', 'scottie wilbekin', 'devon dotson', 'frank ntilikina'].forEach(function (n) { GUARDS[n] = 1; });
@@ -1142,10 +1188,17 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   var PLY = true, DEFN = true, METER = true; try { METER = localStorage.getItem('els_met') !== '0'; PLY = localStorage.getItem('els_ply') !== '0'; DEFN = localStorage.getItem('els_def') !== '0'; } catch (e) {}
   var GS = 2.5, RIM = [869, 320], IJ = { x: 0, y: 0, sprint: false, keys: {} }, SLOTS = [[735, 190], [735, 450], [858, 122], [822, 335]];
   function lvIThree(x, y) { return x <= 850 ? Math.hypot(869 - x, 320 - y) >= 214 : Math.abs(y - 320) >= 211; }
+  var HAIRN = ['Short', 'Bald', 'Afro', 'Long', 'Buzz cut', 'High top', 'Braids', 'Man bun', 'Curly top'], HOV = {};
+  try { HOV = JSON.parse(localStorage.getItem('bbm_hair') || '{}') || {}; } catch (e) { HOV = {}; }
+  var HK = {'rudy gobert':[1,1],'jarrett allen':[2,0],'steven adams':[3,1],'tobias harris':[0,0],'russell westbrook':[0,1],'klay thompson':[0,0],'kyle lowry':[1,1],'aaron gordon':[4,1],'brook lopez':[1,1],'jonas valanciunas':[0,1],'walter tavares':[4,0],'sergio llull':[0,1],'facundo campazzo':[0,1],'sasha vezenkov':[0,1],'mike james':[0,1],'nikola mirotic':[0,1],'vasilije micic':[0,1],'kostas sloukas':[0,1],'tornike shengelia':[0,1],'nicolas batum':[0,1],'evan fournier':[0,1],'dennis schroder':[0,1],'moritz wagner':[8,0],'franz wagner':[0,0],'jaren jackson jr.':[6,0],'mitchell robinson':[6,0],'trey murphy iii':[0,0],'tyler herro':[0,0],'tyrese maxey':[0,0],'kelly oubre jr.':[6,0],'lonzo ball':[0,0],'lauri markkanen':[0,1],'bradley beal':[0,0],'desmond bane':[0,0],'donte divincenzo':[0,0],'josh hart':[0,0],'mikal bridges':[0,0],'jordan poole':[0,0],'bones hyland':[6,0],'cj mccollum':[0,1],'josh giddey':[0,0],'alex caruso':[4,1],'cooper flagg':[0,0],'ace bailey':[6,0],'bronny james':[0,0],'dereck lively ii':[0,0],'daniel gafford':[0,0],'nikola vucevic':[0,0],'jusuf nurkic':[0,1],'bobby portis':[0,1],'marcus smart':[1,1],'malcolm brogdon':[0,1],'dillon brooks':[0,1],'fred vanvleet':[0,1],'derrick white':[4,0],'isaiah stewart':[4,1],'naz reid':[2,0],'andre drummond':[0,1],'jimmy butler':[0,0],'pascal siakam':[4,0],'og anunoby':[4,0],'julius randle':[0,1],'scottie barnes':[0,0],'immanuel quickley':[0,0],'rj barrett':[0,0],'jalen johnson':[0,0],'deni avdija':[0,0],'kevin huerter':[0,0],'jamal murray':[0,0],'michael porter jr.':[0,0],'christian braun':[0,0],'aaron nesmith':[0,0],'jaden mcdaniels':[4,0],'rui hachimura':[0,0],'austin reaves':[0,0],'deandre ayton':[0,0],'jalen suggs':[0,0],'wendell carter jr.':[0,0],'paul george':[0,0],'norman powell':[0,1],'ivica zubac':[0,1],'bennedict mathurin':[0,0],'miles bridges':[0,0],'mark williams':[0,0],'keegan murray':[0,0],'dejounte murray':[0,1],'jakob poeltl':[0,1],'chris duarte':[0,0],'jerami grant':[0,1],'matisse thybulle':[0,0],'zach edey':[0,1],'jarace walker':[0,0],'jaden ivey':[0,0],'jalen duren':[0,0],'ausar thompson':[6,0],'toumani camara':[6,0],'brandon clarke':[0,0],'jaylen wells':[0,0],'gradey dick':[0,0],'ryan dunn':[0,0],'zaccharie risacher':[0,0],'alex sarr':[0,0],'donovan clingan':[0,0],'reed sheppard':[0,0],'rob dillingham':[0,0],'matas buzelis':[0,0],'jeremy sochan':[2,0],'taurean prince':[0,1],'gary trent jr.':[0,0],'harrison barnes':[0,1],'kyle kuzma':[0,0],'andrew wiggins':[0,0],'moses moody':[0,0],'brandin podziemski':[0,0],'jonathan kuminga':[0,0],'buddy hield':[0,1],'gary payton ii':[0,0],'derrick jones jr.':[4,0],'kevin durant':[0,0],'stephen curry':[0,0],'giannis antetokounmpo':[4,0],'nikola jokic':[0,1],'luka doncic':[0,1],'shai gilgeous-alexander':[0,0],'kevin durant':[0,0],'joel embiid':[4,1],'jayson tatum':[0,0],'devin booker':[0,0],'jimmy butler':[0,0],'victor wembanyama':[0,0],'anthony edwards':[0,0],'james harden':[0,1],'kawhi leonard':[6,0],'draymond green':[0,0],'ja morant':[0,0],'cade cunningham':[0,0],'lamelo ball':[6,0],'brandon ingram':[0,0],'tyrese haliburton':[8,0],'trae young':[0,0],'damian lillard':[0,1],'anthony davis':[0,0],'kyrie irving':[0,1],'jaylen brown':[0,0],'lebron james':[0,1],'karl-anthony towns':[0,1],'donovan mitchell':[0,1],'jalen brunson':[0,0],'de\'aaron fox':[0,0],'paolo banchero':[0,0],'zion williamson':[0,0],'bam adebayo':[1,0],'rudy gobert':[1,1],'chet holmgren':[0,0],'jalen williams':[0,0],'myles turner':[0,0],'al horford':[1,1],'jrue holiday':[1,1],'alperen sengun':[0,1],'amen thompson':[6,0],'ausar thompson':[6,0],'kristaps porzingis':[0,0],'domantas sabonis':[0,1],'lauri markkanen':[0,1],'evan mobley':[0,0],'darius garland':[0,0]};
+  function kn(n) { var k = n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); return HK[k]; }
+  function hairOf(n) { var o = HOV[n]; if (o && typeof o.s === 'number') return o.s; var k0 = kn(n); if (k0) return k0[0]; return hh(n, 6) < 0.18 ? 1 : [0, 0, 0, 2, 3, 4, 5, 6, 7, 8, 0][Math.floor(hh(n, 8) * 11)]; }
+  function beardOf(n) { var o = HOV[n]; if (o && typeof o.b === 'boolean') return o.b; var k1 = kn(n); if (k1) return !!k1[1]; return hh(n, 11) > 0.66; }
+  function hairSet(n, s2, b2) { var o = HOV[n] || {}; if (s2 !== undefined) o.s = s2; if (b2 !== undefined) o.b = b2; HOV[n] = o; try { localStorage.setItem('bbm_hair', JSON.stringify(HOV)); } catch (e) {} }
   function lvIdent(g, x) {
     if (g.__n === x.n) return; g.__n = x.n; var ne = g.querySelector('.no'); if (ne) ne.textContent = String(1 + Math.floor(hh(x.n, 3) * 30)); var pn = g.querySelector('.pn'); if (pn) pn.textContent = surname(x.n);
     var sk = skinOf(x.n), sl = g.querySelectorAll('.skn'); for (var z = 0; z < sl.length; z++) sl[z].setAttribute('fill', sk);
-    var hr = g.querySelector('.hair'); if (hr) hr.setAttribute('opacity', hh(x.n, 6) < 0.18 ? 0 : 1);
+    var hr = g.querySelector('.hair'); if (hr) hr.setAttribute('opacity', hairOf(x.n) === 1 ? 0 : 1);
   }
   function lvPadHTML() {
     return '<div id="lvPad" hidden><div id="lvHud"><b id="lvMsg"></b><b id="lvMini"></b><b id="lvSc"></b><button id="lvFsGo" data-act="lv-go"></button></div><div id="lvJoy"><div id="lvKnob"></div></div>' +
@@ -1371,7 +1424,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     var ia = L.ia; if (!ia || ia.def || ia.st !== 'live') return;
     var p = ia.p[ia.h], sh = ia.ou[ia.h], dist = Math.hypot(RIM[0] - p[0], RIM[1] - p[1]), cd = ia.cd;
     ia.tgt = 0.62 + clamp(dist / 260, 0, 1) * 0.22;
-    var df = dist > 330 ? 0.3 : dist > 250 ? 0.5 : dist > 200 ? 0.7 : dist > 150 ? 0.85 : 1; ia.df = df; ia.tol = 0.12 * df * (cd < 20 ? 0.55 : cd < 38 ? 0.75 : cd < 65 ? 0.9 : 1) * clamp(1 + (lr(sh) - 70) * 0.008, 0.8, 1.25);
+    var df = dist > 330 ? 0.3 : dist > 250 ? 0.5 : dist > 200 ? 0.7 : dist > 150 ? 0.85 : 1; ia.df = df; ia.tol = 0.12 * TOLM * df * (cd < 20 ? 0.55 : cd < 38 ? 0.75 : cd < 65 ? 0.9 : 1) * clamp(1 + (lr(sh) - 70) * 0.008, 0.8, 1.25);
     ia.st = 'aim'; ia.am = 0; ia.nx = 0;
     var mt = $('lvMeter'), mb = document.querySelector('#lvMeter b'), mi = document.querySelector('#lvMeter i');
     if (mb) { mb.style.left = ((ia.tgt - ia.tol) * 100).toFixed(0) + '%'; mb.style.width = (ia.tol * 200).toFixed(0) + '%'; }
@@ -1401,7 +1454,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       var man = ia.p[j], vx = RIM[0] - man[0], vy = RIM[1] - man[1], n = Math.hypot(vx, vy) || 1, gap = j === h ? 24 : 34, tx = man[0] + vx / n * gap, ty = man[1] + vy / n * gap;
       if (j !== h) { tx += (hp[0] - tx) * 0.12; ty += (hp[1] - ty) * 0.12; }
       tx = Math.max(tx, 495);
-      var sp = clamp(108 + (lr(ia.du[j]) - 70) * 0.9, 98, 138) * [0.96, 1, 1.06][ia.d.tac[2]];
+      var sp = clamp(108 + (lr(ia.du[j]) - 70) * 0.9, 98, 138) * [0.96, 1, 1.06][ia.d.tac[2]] * DEFS;
       lvIMove(ia.q[j], tx, ty, sp, dt);
     }
   }
@@ -1635,11 +1688,11 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
         var el = ik(sh, tgt, 11, 10.5, [-cf * 0.3 + rx * l * 0.8, -sf * 0.3 + ry * l * 0.8, -1]);
         seg(sh, el[0], 4, skin, 0); seg(el[0], el[1], 3.4, skin, 0); handP.push(el[1]);
       }
-      seg(hipC, shC, 12, jer, 0.02); seg(J(2 + lean, 8, shZ), J(2 + lean, -8, shZ), 6, jer, 0.02);
+      seg(hipC, shC, 12, jer, 0.02); seg(J(2 + lean, 8, shZ), J(2 + lean, -8, shZ), 6, jer, 0.02); seg(J(2 + lean, 9, shZ + 2.6), J(2 + lean, -9, shZ + 2.6), 1.7, o.trim, 0.01); seg(J(0.5, 6.2, hipZ + 1), J(0.5, -6.2, hipZ + 1), 1.6, o.trim, 0.01);
       var hd = J(3 + lean * 1.2, 0, 59 - cr * 1.3), chd = cs(hd[0], hd[1], hd[2]);
       var cam = cf * cyw + sf * syw, tdd = (cs(hipC[0], hipC[1], hipC[2])[1] + cs(shC[0], shC[1], shC[2])[1]) / 2;
-      if (chd[1] >= NEAR) pr.push({ d: chd[1] - 0.3, k: 1, a: sc(chd), r: 4.9 * f / chd[1], skin: skin, hair: o.hair, hc: o.hc, vis: cam });
-      if (Math.abs(cam) > 0.12 && tdd > NEAR) { var back = cam > 0, nb = J(back ? -6.2 : 6.2, 0, 43 - cr), cn = cs(nb[0], nb[1], nb[2]); if (cn[1] >= NEAR) pr.push({ d: tdd - 0.06, k: 2, a: sc(cn), n: o.num, t: (back ? 8 : 5.2) * f / cn[1], c: o.numc, al: clamp((Math.abs(cam) - 0.12) / 0.3, 0, 1) }); }
+      if (chd[1] >= NEAR) pr.push({ d: chd[1] - 0.3, k: 1, a: sc(chd), r: 4.9 * f / chd[1], skin: skin, hair: o.hair, hc: o.hc, vis: cam, st: o.hst, bd: o.beard, bn: o.band, tc: o.trim });
+      if (Math.abs(cam) > 0.12 && tdd > NEAR) { var back = cam > 0, nb = J(back ? -6.2 : 6.2, 0, 43 - cr), cn = cs(nb[0], nb[1], nb[2]); if (cn[1] >= NEAR) { var alx = clamp((Math.abs(cam) - 0.12) / 0.3, 0, 1); pr.push({ d: tdd - 0.06, k: 2, a: sc(cn), n: o.num, t: (back ? 8 : 5.2) * f / cn[1], c: o.numc, al: alx }); var tz = J(back ? -6.2 : 6.2, 0, back ? 50 - cr : 48.5 - cr), tc2 = cs(tz[0], tz[1], tz[2]); if (tc2[1] >= NEAR) pr.push({ d: tdd - 0.07, k: 2, a: sc(tc2), n: back ? o.sur : o.ab, t: (back ? 3.5 : 3.3) * f / tc2[1], c: o.numc, al: alx, mt: 4 }); } }
       pr.sort(function (a, b) { return b.d - a.d; });
       return { pr: pr, hands: handP };
     }
@@ -1649,8 +1702,24 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
         if (p.k === 0) { g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = p.w + 1.6; g.beginPath(); g.moveTo(p.a[0], p.a[1]); g.lineTo(p.b[0], p.b[1]); g.stroke(); g.strokeStyle = p.c; g.lineWidth = p.w; g.beginPath(); g.moveTo(p.a[0], p.a[1]); g.lineTo(p.b[0], p.b[1]); g.stroke(); }
         else if (p.k === 1) {
           g.fillStyle = p.vis > 0.25 ? p.hc : p.skin; g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 1.4; g.beginPath(); g.arc(p.a[0], p.a[1], p.r, 0, 6.2832); g.fill(); g.stroke();
-          if (p.hair && p.vis <= 0.25) { g.fillStyle = p.hc; g.beginPath(); g.arc(p.a[0], p.a[1], p.r, Math.PI, 0); if (p.vis > -0.25) g.lineTo(p.a[0], p.a[1] + p.r * 0.1); g.closePath(); g.fill(); }
-        } else if (p.t >= 5) { g.globalAlpha = p.al * clamp((p.t - 5) / 3, 0, 1); g.fillStyle = p.c; g.font = '800 ' + p.t.toFixed(1) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.n, p.a[0], p.a[1]); g.globalAlpha = 1; }
+          if (p.hair && p.st !== 1 && p.vis <= 0.25) {
+            var hr = p.r * (p.st === 2 ? 1.28 : 1), hy = p.a[1] - (p.st === 2 ? p.r * 0.12 : 0);
+            g.fillStyle = p.hc; g.globalAlpha = p.st === 4 ? 0.55 : 1; g.beginPath(); g.arc(p.a[0], hy, hr, Math.PI, 0); if (p.vis > -0.25) g.lineTo(p.a[0], p.a[1] + p.r * 0.1); g.closePath(); g.fill(); g.globalAlpha = 1;
+            if (p.st === 5) g.fillRect(p.a[0] - p.r * 0.8, hy - hr * 1.5, p.r * 1.6, p.r * 0.55);
+            if (p.st === 6) for (var q = -1; q <= 1; q += 2) for (var q2 = 0; q2 < 3; q2++) g.fillRect(p.a[0] + q * p.r * (0.55 + q2 * 0.16) - p.r * 0.05, p.a[1] - p.r * 0.2, p.r * 0.1, p.r * (1.1 + q2 * 0.25));
+            if (p.st === 7) { g.beginPath(); g.arc(p.a[0], hy - hr * 1.1, p.r * 0.38, 0, 6.2832); g.fill(); }
+            if (p.st === 8) for (var q3 = -2; q3 <= 2; q3++) { g.beginPath(); g.arc(p.a[0] + q3 * p.r * 0.38, hy - hr * (0.95 + (q3 % 2 ? 0 : 0.12)), p.r * 0.3, 0, 6.2832); g.fill(); }
+            if (p.st === 3) { g.fillRect(p.a[0] - p.r, p.a[1] - p.r * 0.1, p.r * 0.38, p.r * 1.1); g.fillRect(p.a[0] + p.r * 0.62, p.a[1] - p.r * 0.1, p.r * 0.38, p.r * 1.1); }
+          }
+          if (p.bn && p.vis <= 0.25) { g.fillStyle = p.tc; g.fillRect(p.a[0] - p.r, p.a[1] - p.r * 0.42, p.r * 2, p.r * 0.3); }
+          if (p.vis < -0.3 && p.r > 3.2) {
+            var fx = p.r * 0.38, fy = p.a[1] - p.r * 0.05, er = Math.max(0.7, p.r * 0.13);
+            if (p.bd) { g.fillStyle = p.hc; g.globalAlpha = 0.85; g.beginPath(); g.arc(p.a[0], p.a[1] + p.r * 0.1, p.r * 0.93, 0.15, Math.PI - 0.15); g.closePath(); g.fill(); g.globalAlpha = 1; }
+            g.fillStyle = '#fff'; g.beginPath(); g.arc(p.a[0] - fx, fy, er * 1.5, 0, 6.2832); g.arc(p.a[0] + fx, fy, er * 1.5, 0, 6.2832); g.fill();
+            g.fillStyle = '#1a1210'; g.beginPath(); g.arc(p.a[0] - fx, fy, er, 0, 6.2832); g.arc(p.a[0] + fx, fy, er, 0, 6.2832); g.fill();
+            g.strokeStyle = p.bd ? '#f2d6c4' : 'rgba(60,20,15,0.8)'; g.lineWidth = Math.max(0.7, p.r * 0.09); g.beginPath(); g.moveTo(p.a[0] - p.r * 0.28, p.a[1] + p.r * 0.5); g.lineTo(p.a[0] + p.r * 0.28, p.a[1] + p.r * 0.5); g.stroke();
+          }
+        } else if (p.t >= (p.mt || 5)) { var mt0 = p.mt || 5; g.globalAlpha = p.al * clamp((p.t - mt0) / 3, 0, 1); g.fillStyle = p.c; g.font = '800 ' + p.t.toFixed(1) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.n, p.a[0], p.a[1]); g.globalAlpha = 1; }
       });
     }
     var sides = [[ia.att, ia.ou, ia.p, 'o'], [1 - ia.att, ia.du, ia.q, 'd']], scr = [], bh = null, k;
@@ -1680,7 +1749,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
         else tf = E.v > 70 ? Math.atan2(dy, dx) : Math.atan2((isU || i === ia.h ? hp[1] : man[1]) - p[1], (isU || i === ia.h ? hp[0] : man[0]) - p[0]);
         E.fa += wrapA(tf - E.fa) * Math.min(1, dt * 9); E.ph += E.v * dt * 0.085;
         var mode = sd[3] === 'd' ? 'def' : 'run', side0 = sd[0];
-        var o = { x: p[0], y: p[1], fa: E.fa, ph: E.ph, amp: clamp(E.v / 130, 0, 1.25), hs: 0.93 + hh(x.n, 9) * 0.13, jer: lvCol(side0), sho: lvCol(side0), skin: skinOf(x.n), hair: hh(x.n, 6) >= 0.18, hc: ['#1b1410', '#2a1a10', '#3b2a1a', '#101010'][Math.floor(hh(x.n, 7) * 4)], shoe: lum(lvCol(side0)) > 0.6 ? '#222' : '#fafafa', num: String(1 + Math.floor(hh(x.n, 3) * 30)), numc: lum(lvCol(side0)) > 0.6 ? '#111' : '#fff', mode: 'run', prog: 0, jz: 0, crouch: 0, lean: clamp(E.v / 130, 0, 1) * 3, stance: false };
+        var o = { x: p[0], y: p[1], fa: E.fa, ph: E.ph, amp: clamp(E.v / 130, 0, 1.25), hs: 0.93 + hh(x.n, 9) * 0.13, jer: lvCol(side0), sho: lvCol(side0), skin: skinOf(x.n), hair: true, hc: ['#1b1410', '#2a1a10', '#3b2a1a', '#101010'][Math.floor(hh(x.n, 7) * 4)], shoe: lum(lvCol(side0)) > 0.6 ? '#222' : '#fafafa', trim: lum(lvCol(side0)) > 0.6 ? '#111' : '#fff', ab: T[L.sd[side0].ti].s, sur: surname(x.n).toUpperCase().slice(0, 9), hst: hairOf(x.n), beard: beardOf(x.n), band: hh(x.n, 12) > 0.86, num: String(1 + Math.floor(hh(x.n, 3) * 30)), numc: lum(lvCol(side0)) > 0.6 ? '#111' : '#fff', mode: 'run', prog: 0, jz: 0, crouch: 0, lean: clamp(E.v / 130, 0, 1) * 3, stance: false };
         o.sho = '#' + [1, 3, 5].map(function (q) { var v = parseInt(o.jer.slice(q, q + 2), 16); return ('0' + Math.round(v * 0.78).toString(16)).slice(-2); }).join('');
         if (sd[3] === 'd') { o.mode = 'def'; o.crouch = E.v < 80 ? 6 : 1; o.stance = E.v < 50; o.swipe = isU && ia.sCd > 0.7; o.lean = E.v < 80 ? 4 : o.lean; }
         else if (isH) { o.mode = handlerMode; o.prog = prog; o.jz = jz; if (handlerMode === 'dribble') o.hz = 22 + 14 * Math.abs(Math.sin(C3.t * 7.3)); if (handlerMode === 'dribble' && E.v < 30) o.lean = 1; }
@@ -1846,8 +1915,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     else if (a === 'lv-leave') { lvIAbort(); lvStop(); L.confirm = true; renderLive(); }
     else if (a === 'lv-stay') { L.confirm = false; renderLive(); }
     else if (a === 'lv-snd') { SND.on = !SND.on; try { localStorage.setItem('els_snd', SND.on ? '1' : '0'); } catch (e) {} if (SND.on) { sndInit(); sndBed(L.run ? lvBedLevel() : 0.012); } else sndBed(0); lvUpdate(); }
-    else if (a === 'lv-quit') { lvIAbort(); lvStop(); sndBed(0); L = null; render(); window.scrollTo(0, 0); }
-    else if (a === 'lv-done') { sndBed(0); lvCommit(); render(); autosave(); window.scrollTo(0, 0); }
+    else if (a === 'lv-quit') { lvIAbort(); lvStop(); sndBed(0); L = null; if (FPON) fpExit(); render(); window.scrollTo(0, 0); }
+    else if (a === 'lv-done') { sndBed(0); if (FPON) { L = null; fpExit(); render(); window.scrollTo(0, 0); return; } lvCommit(); render(); autosave(); window.scrollTo(0, 0); }
   }
   function lvUser() { return L.sd[0].user ? L.sd[0] : L.sd[1]; }
   var TACS = [['Pace', ['Slow', 'Normal', 'Fast']], ['Offence', ['Inside', 'Balanced', 'Threes']], ['Defence', ['Safe', 'Standard', 'Aggressive']]];
@@ -2009,7 +2078,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   /* Skin tones: NBA players are dark-skinned unless listed here, Euroleague players are light-skinned unless listed. */
   var SK_WHITE = nset('Kristaps Porziņģis;Luke Kennard;Vit Krejci;Sam Hauser;Luka Garza;Baylor Scheierman;Hugo González;Danny Wolf;Ben Saraf;Kon Knueppel;Ryan Kalkbrenner;Liam McNeeley;Josh Giddey;Nikola Vučević;Matas Buzelis;Kevin Huerter;Zach Collins;Sam Merrill;Max Strus;Dean Wade;Ty Jerome;Luka Dončić;Nikola Jokić;Christian Braun;Cameron Johnson;Jonas Valančiūnas;Julian Strawther;Hunter Tyson;Spencer Jones;Duncan Robinson;Brandin Podziemski;Quinten Post;Alperen Şengün;Reed Sheppard;T.J. McConnell;Jay Huff;Johnny Furphy;Ivica Zubac;Brook Lopez;Bogdan Bogdanović;Austin Reaves;Jake LaRavia;Dalton Knecht;Maxi Kleber;Zach Edey;Santi Aldama;Jock Landale;Cam Spencer;Tyler Herro;Nikola Jović;Simone Fontecchio;Pelle Larsson;Vladislav Goldin;AJ Green;Cormac Ryan;Donte DiVincenzo;Karlo Matković;Tyler Kolek;Isaiah Hartenstein;Alex Caruso;Nikola Topić;Franz Wagner;Moritz Wagner;Goga Bitadze;Collin Gillespie;Deni Avdija;Domantas Sabonis;Maxime Raynaud;Doug McDermott;Luke Kornet;Kelly Olynyk;Jakob Poeltl;Gradey Dick;Sandro Mamukelashvili;Lauri Markkanen;Jusuf Nurkić;Kyle Filipowski;Svi Mykhailiuk;John Konchar;Corey Kispert;Egor Dëmin;Ben Sheppard;Payton Pritchard;Cooper Flagg;Yang Hansen;Georgios Papagiannis;Max Heidegger;Patrick Baldwin Jr.;T.J. Leaf;Garrison Mathews;Alec Peters;Nikola Mirotić;Tamir Blatt;Hugo Besson;Nate Sestina;Davis Bertans;Dzanan Musa;Tornike Shengelia;Dustin Sleva;Klemen Prepelič;Thomas Walkup;Nate Reuvers;Terry Tarpey;Josep Puerto;Dylan Osetkowski;Nick Weiler-Babb;Conor Morgan;Kristaps Porzingis');
   var SK_MED = nset('Gui Santos;Will Richard;Jaime Jaquez Jr.;Jose Alvarado;Jeremy Sochan;Ajay Mitchell;Tristan da Silva;Lindy Waters III;Steven Adams;Walker Kessler;Johnny Juzang;Tyler Dorsey;Jasiel Rivero;Nadir Hifi;Sebastian Herrera;Mãozinha Pereira;Patty Mills;Juancho Hernangómez;Alberto Abalde;Rui Hachimura;Dennis Schröder;Niels Giffey;Theo Maledon');
-  var SK_DARK_EL = nset('Walter Tavares;Andrés Feliz;Nick Smith Jr.;Timothé Luwawu-Cabarrot;Usman Garuba;Chuma Okeke;Damian Jones;Olivier Sarr;Kevin Punter;Justin Robinson;Josh Nebo;Tyrese Martin;Justin Minaya;Stanley Umude;Tosan Evbuomwan;Olivier Nkamhoua;Yoan Makoundou;Jean Montero;Cory Joseph;Codi Miller-McIntyre;Tyson Ward;Mbaye Ndiaye;Tyrique Jones;Donta Hall;Mathias Lessort;Kendrick Nunn;Sylvain Francisco;Jerian Grant;Brancou Badio;Nigel Hayes-Davis;Isaac Bonga;Guerschon Yabusele;Moustapha Fall;Shavon Shields;Talen Horton-Tucker;Wade Baldwin IV;Will Clyburn;Shane Larkin;Trent Forrest;Braxton Key;Chris Silva;Marcus Bingham;Bruno Fernando;Jordan Loyd;Mike James;Daron Russell;P.J. Dozier;Isaïa Cordinier;Kai Jones;Scottie Wilbekin;Lonnie Walker IV;Devon Dotson;DaQuan Jeffries;Anthony Brown;Eugene Omoruyi;Wenyen Gabriel;Mady Sissoko;Kenneth Faried;Chris Duarte;Markus Howard;Kobi Simmons;Damion Baugh;A.J. Lawson;D.J. Stewart;Carlik Jones;Kevarrius Hayes;Kyle Allman;Ethan Thompson;Lamar Stevens;Derek Willis;Jabari Parker;Tonye Jekiri;Jordan Nwora;Chris Jones;Chima Moneke;Jared Butler;Tyson Carter;Semi Ojeleye;Johnathan Motley;Ebuka Izundu;Oshae Brissett;Jimmy Clark III;Keaton Wallace;Bonzie Colson;Jaylen Hoard;Daniel Oturu;Zach LeDay;Antonio Blakeney;Khadeen Carrington;Tyler Ennis;Amir Coffey;Bruno Caboclo;Jacob Toppin;Ish Wainright;Duane Washington Jr.;Kamar Baldwin;MarJon Beauchamp;Austin Wiley;Wendell Moore Jr.;Marcus Carr;Rasheed Bello;Trent Frazier;Kessler Edwards;Derrick Alston Jr.;Mouhamet Diouf;Kevin Kokila;Moses Wright;Lorenzo Brown;Darius Thompson;RJ Cole;Devon Hall;Jason Burnell;Nicola Akele;Devin Booker;Ousmane Diop;TJ Shorts;Armoni Brooks;Kameron Taylor;Neal Sako;Omari Moore;Mo Gueye;Yankuba Sima;Alan Dokossi;Frank Ntilikina;Joel Ayayi;Jared Rhoden;Tyson Etienne;Jeremy Morgan;Alize Johnson;Léopold Cavalière;Mouhamed Faye;TyTy Washington Jr.;Tremont Waters;Edwin Jackson;Marc-Owen Fodzo Dada;Both Gach;David Lighty;Jae Crowder;Myles Cale;Yves Pons;Joel Bolomboy;Mathis Dossou-Yovo;Bodian Massa;Carsen Edwards;Maodo Lo;Nigel Williams-Goss;Saben Lee;Sterling Brown;Kaodirichi Akobundu-Ehiogu;Mfiondu Kabengele;Dwayne Bacon;Elie Okobo;McKinley Wright IV;Jaron Blossomgame;Justin Anderson;Awudu Abass;Mamadi Diakite;Mam Jaiteh;Jaylen Nowell;Metecan Birsen;Collin Malcolm;Mouhamed Gueye;Brice Dessert;Aliou Diarra;Iffe Lundberg;Armando Bacot');
+  var SK_DARK_EL = nset('Christian Koloko;Davion Mintz;David DeJulius;Umoja Gibson;Eugene German;Eli Ndiaye;Nobel Boungou-Colo;Walter Tavares;Andrés Feliz;Nick Smith Jr.;Timothé Luwawu-Cabarrot;Usman Garuba;Chuma Okeke;Damian Jones;Olivier Sarr;Kevin Punter;Justin Robinson;Josh Nebo;Tyrese Martin;Justin Minaya;Stanley Umude;Tosan Evbuomwan;Olivier Nkamhoua;Yoan Makoundou;Jean Montero;Cory Joseph;Codi Miller-McIntyre;Tyson Ward;Mbaye Ndiaye;Tyrique Jones;Donta Hall;Mathias Lessort;Kendrick Nunn;Sylvain Francisco;Jerian Grant;Brancou Badio;Nigel Hayes-Davis;Isaac Bonga;Guerschon Yabusele;Moustapha Fall;Shavon Shields;Talen Horton-Tucker;Wade Baldwin IV;Will Clyburn;Shane Larkin;Trent Forrest;Braxton Key;Chris Silva;Marcus Bingham;Bruno Fernando;Jordan Loyd;Mike James;Daron Russell;P.J. Dozier;Isaïa Cordinier;Kai Jones;Scottie Wilbekin;Lonnie Walker IV;Devon Dotson;DaQuan Jeffries;Anthony Brown;Eugene Omoruyi;Wenyen Gabriel;Mady Sissoko;Kenneth Faried;Chris Duarte;Markus Howard;Kobi Simmons;Damion Baugh;A.J. Lawson;D.J. Stewart;Carlik Jones;Kevarrius Hayes;Kyle Allman;Ethan Thompson;Lamar Stevens;Derek Willis;Jabari Parker;Tonye Jekiri;Jordan Nwora;Chris Jones;Chima Moneke;Jared Butler;Tyson Carter;Semi Ojeleye;Johnathan Motley;Ebuka Izundu;Oshae Brissett;Jimmy Clark III;Keaton Wallace;Bonzie Colson;Jaylen Hoard;Daniel Oturu;Zach LeDay;Antonio Blakeney;Khadeen Carrington;Tyler Ennis;Amir Coffey;Bruno Caboclo;Jacob Toppin;Ish Wainright;Duane Washington Jr.;Kamar Baldwin;MarJon Beauchamp;Austin Wiley;Wendell Moore Jr.;Marcus Carr;Rasheed Bello;Trent Frazier;Kessler Edwards;Derrick Alston Jr.;Mouhamet Diouf;Kevin Kokila;Moses Wright;Lorenzo Brown;Darius Thompson;RJ Cole;Devon Hall;Jason Burnell;Nicola Akele;Devin Booker;Ousmane Diop;TJ Shorts;Armoni Brooks;Kameron Taylor;Neal Sako;Omari Moore;Mo Gueye;Yankuba Sima;Alan Dokossi;Frank Ntilikina;Joel Ayayi;Jared Rhoden;Tyson Etienne;Jeremy Morgan;Alize Johnson;Léopold Cavalière;Mouhamed Faye;TyTy Washington Jr.;Tremont Waters;Edwin Jackson;Marc-Owen Fodzo Dada;Both Gach;David Lighty;Jae Crowder;Myles Cale;Yves Pons;Joel Bolomboy;Mathis Dossou-Yovo;Bodian Massa;Carsen Edwards;Maodo Lo;Nigel Williams-Goss;Saben Lee;Sterling Brown;Kaodirichi Akobundu-Ehiogu;Mfiondu Kabengele;Dwayne Bacon;Elie Okobo;McKinley Wright IV;Jaron Blossomgame;Justin Anderson;Awudu Abass;Mamadi Diakite;Mam Jaiteh;Jaylen Nowell;Metecan Birsen;Collin Malcolm;Mouhamed Gueye;Brice Dessert;Aliou Diarra;Iffe Lundberg;Armando Bacot');
   function skinOf(n) {
     var h = hh(n, 5);
     if (SK_WHITE[n]) return SKIN[h < 0.55 ? 0 : 1];
@@ -2154,7 +2223,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
           var g = $('d' + s + '_' + i), x = list[i], p = pos[i]; if (!g) continue;
           if (!x || !p) { g.style.display = 'none'; continue; }
           var px = mx(p[0]), py = p[1]; g.style.display = ''; g.style.transform = 'translate(' + px.toFixed(0) + 'px,' + py.toFixed(0) + 'px)';
-          if (g.__n !== x.n) { g.__n = x.n; var ne = g.querySelector('.no'); if (ne) ne.textContent = String(1 + Math.floor(hh(x.n, 3) * 30)); var pn = g.querySelector('.pn'); if (pn) pn.textContent = surname(x.n); var sk = skinOf(x.n), sl = g.querySelectorAll('.skn'); for (var z = 0; z < sl.length; z++) sl[z].setAttribute('fill', sk); var hr = g.querySelector('.hair'); if (hr) hr.setAttribute('opacity', hh(x.n, 6) < 0.18 ? 0 : 1); }
+          if (g.__n !== x.n) { g.__n = x.n; var ne = g.querySelector('.no'); if (ne) ne.textContent = String(1 + Math.floor(hh(x.n, 3) * 30)); var pn = g.querySelector('.pn'); if (pn) pn.textContent = surname(x.n); var sk = skinOf(x.n), sl = g.querySelectorAll('.skn'); for (var z = 0; z < sl.length; z++) sl[z].setAttribute('fill', sk); var hr = g.querySelector('.hair'); if (hr) hr.setAttribute('opacity', hairOf(x.n) === 1 ? 0 : 1); }
           var tx = hs === 0 ? mx(869) : mx(f.ball[0]), ty = hs === 0 ? 320 : f.ball[1], ang = Math.atan2(ty - py, tx - px) * 180 / Math.PI, pa = g.__a == null ? ang : g.__a, dg = ((ang - pa + 540) % 360) - 180; g.__a = pa + dg;
           var fc = g.querySelector('.fc'); if (fc) fc.style.transform = 'rotate(' + g.__a.toFixed(0) + 'deg)';
           var rg = g.querySelector('.hl'), hl = ev && f.mark && ev.sh === x ? (f.mark === 2 ? (ev.made ? '#2ecc71' : '#e74c3c') : '#ffd60a') : ev && ev.f === x ? '#ffd60a' : null;
@@ -2275,8 +2344,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
       s.games.map(function (g) { return gameRow(g); }).join('') + '</div>';
   }
   function head() {
-    if (!S) return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>BBM</h1></div></header>';
-    return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>BBM</h1></div>' +
+    if (!S) return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>BBL</h1></div></header>';
+    return '<header><div class="brand"><svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#f07a1a" stroke="#0a1630" stroke-width="1.5"/><path d="M14 1.5V26.5M1.5 14H26.5M5 5.5C9 9 9 19 5 22.5M23 5.5C19 9 19 19 23 22.5" fill="none" stroke="#0a1630" stroke-width="1.5"/></svg><h1>BBL</h1></div>' +
       '<div class="meta">' + seasonLabel() + '<br>Budget <b>' + fmt(S.money) + '</b><br>Titles <b>' + S.titles + '</b></div></header>';
   }
   function flashHTML() { return flash ? '<div class="note">' + esc(flash) + '</div>' : ''; }
@@ -2298,7 +2367,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     }
     if (!pickLg) {
       var oth = SAVE_SLOTS.filter(function (sl) { return metas[sl] && sl !== latest('nba') && sl !== latest('el'); });
-      return h + '<h2>Play</h2><p class="sub">Pick a league. Your last saved game for that league is right under it.</p><div class="lgrow">' +
+      return h + '<div class="pickbar"><button data-act="home">\u2039 Home</button><b>BBM</b></div><h2>Play</h2><p class="sub">Pick a league. Your last saved game for that league is right under it.</p><div class="lgrow">' +
         '<div class="lgcol"><button class="lgcard nba" data-act="lg" data-v="nba"><b>NBA</b><span>The best league in the world</span><small>East and West \u00b7 82 games \u00b7 play-in, best-of-7 playoffs and Finals</small><i>New NBA career \u203a</i></button>' + cont('nba') + '</div>' +
         '<div class="lgcol"><button class="lgcard el" data-act="lg" data-v="el"><b>Euroleague</b><span>Europe\u2019s top clubs</span><small>20 clubs \u00b7 38 rounds \u00b7 play-in, playoffs and Final Four</small><i>New Euroleague career \u203a</i></button>' + cont('el') + '</div></div>' +
         (oth.length ? '<details class="oldsaves"><summary>Other saves (' + oth.length + ')</summary>' + oth.map(function (sl) { return '<button class="pick" data-act="load" data-slot="' + sl + '"><span class="pn">' + slotLabel(sl) + '<span>' + metaText(metas[sl]) + '</span></span></button>'; }).join('') + '</details>' : '') +
@@ -2441,6 +2510,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
         if (windowOpen()) {
           h += '<div class="row"><button data-act="ask4" data-n="' + esc(f.p.n) + '">Ask clubs for offers</button><button class="danger" data-act="qsell" data-n="' + esc(f.p.n) + '">Sell now ' + fmt(round50(value(cur(f.p)) * 0.8)) + '</button></div><p class="sub">Asking brings bids you can accept, counter or reject. A quick sale pays 80% of market value.</p>';
         } else h += '<p class="sub">The transfer window is closed during the playoffs.</p>';
+        h += '<div class="row"><button data-act="hair" data-n="' + esc(f.p.n) + '">Haircut: ' + HAIRN[hairOf(f.p.n)] + '</button><button data-act="beard" data-n="' + esc(f.p.n) + '">Beard: ' + (beardOf(f.p.n) ? 'yes' : 'no') + '</button></div><p class="sub">Shown on the court in 3D. Tap to change.</p>';
         h += '<button data-act="sel" data-n="">Close</button></div>';
       }
     }
@@ -2593,7 +2663,7 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
   function render() {
     var el = $('app');
     if (L) return;
-    if (!S) { el.innerHTML = pickHTML(); return; }
+    if (!S) { el.innerHTML = HSCR === 'splash' ? splashHTML() : HSCR === 'home' ? homeHTML() : HSCR === 'fp' ? fpHTML() : pickHTML(); return; }
     var views = { play: playHTML, table: tableHTML, squad: squadHTML, market: marketHTML, offers: offersHTML, menu: menuHTML };
     el.innerHTML = head() + '<div class="shell">' + tabsHTML() + '<div class="main v-' + tab + '">' + (views[tab] || playHTML)() + '</div></div>';
   }
@@ -2618,7 +2688,15 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (a === 'load') { loadSlot(slot); return; }
     if (a === 'save') { saveSlot(slot); return; }
     if (a === 'del') { deleteSlot(slot); return; }
-    if (a === 'lg') { setLeague(b.getAttribute('data-v')); pickLg = true; }
+    if (a === 'splash') { HSCR = 'home'; }
+    else if (a === 'home') { HSCR = 'home'; pickLg = false; }
+    else if (a === 'bbm') { HSCR = 'bbm'; pickLg = false; }
+    else if (a === 'fphome') { HSCR = 'fp'; fpInit(); }
+    else if (a === 'fplg') { FPS.lg = b.getAttribute('data-v'); fpInit(); }
+    else if (a === 'fpd') { FPS.diff = parseInt(b.getAttribute('data-v'), 10); top = false; }
+    else if (a === 'fpr') { fpRand(b.getAttribute('data-v')); top = false; }
+    else if (a === 'fpgo') { fpStart(); return; }
+    else if (a === 'lg') { setLeague(b.getAttribute('data-v')); pickLg = true; }
     else if (a === 'lgback') { pickLg = false; }
     else if (a === 'pick') { buildWorld(); begin(parseInt(b.getAttribute('data-i'), 10)); }
     else if (a === 'tab') { tab = b.getAttribute('data-v'); clubV = null; navPush(); }
@@ -2631,9 +2709,11 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     else if (a === 'simseason') { S.int = 1; while (S.stage === 'regular') playRound(); }
     else if (a === 'simall') { S.int = 1; while (S.stage !== 'done') next(); }
     else if (a === 'newseason') nextSeason();
-    else if (a === 'change') { S = null; pickLg = false; }
+    else if (a === 'change') { S = null; pickLg = false; HSCR = 'home'; }
     else if (a === 'auto') { S.auto = true; recompute(); flash = 'Auto lineup is on. The best rested players start.'; top = false; }
     else if (a === 'mv') { moveLineup(n, parseInt(b.getAttribute('data-d'), 10)); top = false; }
+    else if (a === 'hair') { hairSet(n, (hairOf(n) + 1) % HAIRN.length); }
+    else if (a === 'beard') { hairSet(n, undefined, !beardOf(n)); }
     else if (a === 'sel') { sel = n === sel ? '' : n; top = false; }
     else if (a === 'ask4') {
       var made = 0; if (makeOffer(n)) made++; if (makeOffer(n)) made++;
@@ -2674,6 +2754,8 @@ textarea.in { min-height: 110px; resize: vertical; font-size: 13px; }
     if (e.target.id === 'mq') { mq = e.target.value; $('mlist').innerHTML = mlistHTML(); }
   });
   $('app').addEventListener('change', function (e) {
+    if (e.target.id === 'fpMe') { FPS.me = parseInt(e.target.value, 10); if (FPS.opp === FPS.me) fpRand('opp'); render(); return; }
+    if (e.target.id === 'fpOpp') { FPS.opp = parseInt(e.target.value, 10); if (FPS.opp === FPS.me) fpRand('opp'); render(); return; }
     if (e.target.id === 'mc') { mc = e.target.value; $('mlist').innerHTML = mlistHTML(); }
   });
 
